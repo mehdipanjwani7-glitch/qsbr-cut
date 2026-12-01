@@ -79,7 +79,14 @@ class MatrixQualificationTests(unittest.TestCase):
                                     "arm": arm,
                                     "returncode": 0,
                                     "gil_enabled": False,
-                                    "build": {"Py_GIL_DISABLED": 1, "Py_DEBUG": 0},
+                                    "build": {
+                                        "Py_GIL_DISABLED": 1,
+                                        "Py_DEBUG": 0,
+                                        "CONFIG_ARGS": "--disable-gil",
+                                        "CC": "clang",
+                                        "CFLAGS": "-O3",
+                                        "LDFLAGS": "",
+                                    },
                                     "config": {
                                         "kind": kind,
                                         "operation": operation,
@@ -208,6 +215,13 @@ class MatrixQualificationTests(unittest.TestCase):
             if sample["arm"] == "patched" and sample["config"]["mode"] == "performance":
                 sample["result"] = {"seconds": [0.02] * 5, "median_seconds": 0.02}
         with self.assertRaisesRegex(ValueError, "slowdown"):
+            run_matrix.qualify(report)
+
+    def test_missing_build_settings_cannot_hide_a_configuration_mismatch(self):
+        report = self.report()
+        for sample in report["samples"]:
+            del sample["build"]["CFLAGS"]
+        with self.assertRaisesRegex(ValueError, "build"):
             run_matrix.qualify(report)
 
     def test_no_memory_improvement_fails(self):

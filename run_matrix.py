@@ -51,6 +51,18 @@ def qualify(report):
     for sample in report["samples"]:
         if sample["returncode"] != 0 or sample.get("timed_out"):
             raise ValueError("A subprocess failed or timed out")
+        settings = sample["build"]
+        if set(settings) != {
+            "Py_GIL_DISABLED",
+            "Py_DEBUG",
+            "CONFIG_ARGS",
+            "CC",
+            "CFLAGS",
+            "LDFLAGS",
+        }:
+            raise ValueError("Incomplete build configuration")
+        if any(type(settings[k]) is not str for k in ("CONFIG_ARGS", "CC", "CFLAGS", "LDFLAGS")):
+            raise ValueError("Invalid build configuration")
         if sample["gil_enabled"] is not False or sample["build"]["Py_GIL_DISABLED"] != 1:
             raise ValueError("Both binaries must run with the GIL disabled")
         if build is None:
