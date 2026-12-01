@@ -1,0 +1,68 @@
+name: Native runtime qualification
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [free-optimized, free-debug, gil-debug]
+    steps:
+      - name: Fetch exact research revision
+        run: |
+          git init .
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          git fetch --depth=1 origin "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+      - name: Fetch the measured CPython base
+        run: |
+          git init .local/cpython
+          git -C .local/cpython fetch --depth=1 https://github.com/python/cpython.git ce50df41e3b9aa68b10bbe49cbb57382d6201ec8
+          git -C .local/cpython checkout --detach FETCH_HEAD
+          mkdir .local/cpython/build-native
+      - name: Build baseline with Clang
+        env:
+          VARIANT: ${{ matrix.variant }}
+        run: |
+          cd .local/cpython/build-native
+          options=(--without-static-libpython --with-ensurepip=no)
+          if [[ "$VARIANT" != gil-debug ]]; then options+=(--disable-gil); fi
+          if [[ "$VARIANT" != free-optimized ]]; then options+=(--with-pydebug); fi
+          ../configure CC=clang "${options[@]}"
+          make -j2
+          cp python python.baseline
+          ./python -c 'import sys,sysconfig; print(sys.version); print(sysconfig.get_config_vars("CONFIG_ARGS", "CFLAGS", "Py_DEBUG", "Py_GIL_DISABLED"))'
+      - name: Baseline behavior and negative progress control
+        env:
+          VARIANT: ${{ matrix.variant }}
+        run: |
+          .local/cpython/build-native/python.baseline native_correctness.py
+          if [[ "$VARIANT" != gil-debug ]]; then
+            python3 build_probe.py .local/cpython .local/cpython/build-native --output .local/probe
+            .local/cpython/build-native/python.baseline progress_probe.py .local/probe
+          fi
+      - name: Apply the exact research patch and rebuild
+        run: |
+          echo 'dcc23501cbaf3f7f4a59b81e1d4ef688942eaa9ad325ae718250daaafc7a9a98  results/upstream-2026-12-01/upstream.patch' | sha256sum --check
+          git -C .local/cpython apply --check "$GITHUB_WORKSPACE/results/upstream-2026-12-01/upstream.patch"
+          git -C .local/cpython apply "$GITHUB_WORKSPACE/results/upstream-2026-12-01/upstream.patch"
+          make -C .local/cpython/build-native -j2
+      - name: Candidate behavior and positive progress control
+        env:
+          VARIANT: ${{ matrix.variant }}
+        run: |
+          .local/cpython/build-native/python native_correctness.py
+          if [[ "$VARIANT" != gil-debug ]]; then
+            .local/cpython/build-native/python progress_probe.py .local/probe --expect-progress
+          fi
+      - name: Run the complete default CPython test suite
+        run: |
+          cd .local/cpython/build-native
+          ./python -m test -j2 --timeout=180
