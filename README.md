@@ -113,9 +113,9 @@ equivalent. All pressure workloads have fixed allocation-work limits.
 
 The generated [patch](results/release-generated/cpython.patch) and
 [source-check report](results/release-generated/certificates.json) are public
-for examination. [UPSTREAM_REVIEW.md](UPSTREAM_REVIEW.md) explains the proposed
-change and remaining review requirements. No upstream issue or PR has been
-automatically submitted by this project.
+for examination. [UPSTREAM_REVIEW.md](UPSTREAM_REVIEW.md) explains the submitted
+change and remaining review requirements. The existing upstream issue is
+referenced; no duplicate issue was created.
 
 ## Limits and attribution
 
