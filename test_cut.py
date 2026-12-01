@@ -151,6 +151,39 @@ class SourceTests(unittest.TestCase):
         )
         self.assertEqual(len(SourcePlan(text, "list_probe").certificate()["selected_points"]), 1)
 
+    def test_acquisition_arguments_require_live_references(self):
+        consumed = """static int list_probe(PyObject *self, PyObject *value) {
+        for(Py_ssize_t i=0;;i++) {
+            PyObject *prior=list_get_item_ref((PyListObject *)self,i);
+            if(prior==NULL) return 0;
+            Py_DECREF(prior);
+            PyObject *obj=list_get_item_ref((PyListObject *)prior,i);
+            if(obj==NULL) return 0;
+            Py_DECREF(obj);
+        }
+        }"""
+        variants = {
+            "uninitialized receiver": self.SOURCE.replace(
+                "(PyListObject *)self,i", "(PyListObject *)obj,i"
+            ),
+            "consumed receiver": consumed,
+            "consumed index argument": consumed.replace(
+                "list_get_item_ref((PyListObject *)prior,i)",
+                "list_get_item_ref((PyListObject *)self,"
+                "PyObject_RichCompareBool(prior,value,Py_EQ))",
+            ),
+        }
+        for name, source in variants.items():
+            with self.subTest(case=name), self.assertRaises(Unsupported):
+                SourcePlan(source, "list_probe").edits()
+
+        # A live owned receiver is allowed. The acquisition must inspect its
+        # inputs before replacing its output slot, then release both references.
+        valid = consumed.replace("            Py_DECREF(prior);\n", "").replace(
+            "            if(obj==NULL)", "            Py_DECREF(prior);\n            if(obj==NULL)"
+        )
+        SourcePlan(valid, "list_probe").edits()
+
     def test_nested_loops_cannot_reset_the_reporting_budget(self):
         text = """static int list_probe(PyObject *self, PyObject *value) {
         for(Py_ssize_t i=1;i<3000;i++) {

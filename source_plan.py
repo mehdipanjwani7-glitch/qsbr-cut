@@ -192,7 +192,16 @@ class SourcePlan:
 
     def simple(self, n, following):
         if n.start_byte in self.acquisitions:
-            return self.add(Node("acquire", (following,), slot=self.acquisitions[n.start_byte]))
+            slot = self.acquisitions[n.start_byte]
+            initializer = next(
+                child.child_by_field_name("value")
+                for child in n.named_children
+                if child.type == "init_declarator"
+                and name_of(child.child_by_field_name("declarator"), self.text) == slot
+            )
+            return self.add(
+                Node("acquire", (following,), slot=slot, required=self.uses(initializer))
+            )
         if n.type == "expression_statement" and len(n.named_children) == 1:
             expression = n.named_children[0]
             if (
