@@ -1,0 +1,36 @@
+name: CPython proposal lint
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Fetch exact research revision
+        run: |
+          git init .
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          git fetch --depth=1 origin "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+      - name: Fetch CPython and apply the exact proposal
+        run: |
+          echo 'dcc23501cbaf3f7f4a59b81e1d4ef688942eaa9ad325ae718250daaafc7a9a98  results/upstream-2026-12-01/upstream.patch' | sha256sum --check
+          git init .local/cpython
+          git -C .local/cpython fetch --depth=1 https://github.com/python/cpython.git ce50df41e3b9aa68b10bbe49cbb57382d6201ec8
+          git -C .local/cpython checkout --detach FETCH_HEAD
+          git -C .local/cpython apply --check "$GITHUB_WORKSPACE/results/upstream-2026-12-01/upstream.patch"
+          git -C .local/cpython apply "$GITHUB_WORKSPACE/results/upstream-2026-12-01/upstream.patch"
+      - name: Install the upstream lint runner
+        run: |
+          python3 -m venv .local/lint-env
+          .local/lint-env/bin/pip install prek==0.6.0
+      - name: Run all standard CPython hooks
+        run: |
+          export PATH="$GITHUB_WORKSPACE/.local/lint-env/bin:$PATH"
+          cd .local/cpython
+          prek run --all-files --color=never --show-diff-on-failure
