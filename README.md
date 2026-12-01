@@ -1,5 +1,7 @@
 # QSBR Cut
 
+[![Source checks](https://github.com/mehdipanjwani7-glitch/qsbr-cut/actions/workflows/checks.yml/badge.svg)](https://github.com/mehdipanjwani7-glitch/qsbr-cut/actions/workflows/checks.yml)
+
 **Checked cooperative reclamation points for free-threaded CPython.**
 
 A research project by **Muhammad Mehdi**, developed with Codex assistance.
@@ -87,6 +89,10 @@ The source adapter alone is not a safe interface for patching arbitrary C.
 The epoch probe observes progress, not complete memory safety. The checks do
 not replace a runtime expert's review, sanitizers or broader platform testing.
 Logs and native observations are in [results/](results/).
+
+GitHub Actions runs the checker tests and replays both pinned-source artifacts
+on Ubuntu 24.04. It also checks rejection of the corrupted artifacts. This CI
+job does not rerun the native macOS memory or timing experiments.
 
 ## Reproduce and review
 
