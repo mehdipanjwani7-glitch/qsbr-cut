@@ -107,6 +107,10 @@ class SourcePlan:
                 ):
                     if name in self.slots:
                         raise Unsupported("Shadowed owned slot")
+                    if declaration.start_byte in self.acquisitions:
+                        raise Unsupported(
+                            "Multiple acquisitions in one declaration are not modeled"
+                        )
                     self.slots.append(name)
                     self.acquisitions[declaration.start_byte] = name
                 elif callee == "_PyTuple_CAST":
@@ -130,6 +134,22 @@ class SourcePlan:
                 call = self.text(n.child_by_field_name("function"))
                 if call not in self.APIS:
                     raise Unsupported("Missing API contract: " + call)
+                parent = n.parent
+                if call == "Py_DECREF" and (
+                    parent.type != "expression_statement" or parent.named_children != [n]
+                ):
+                    raise Unsupported("Reference release must be a standalone statement")
+                if call == "list_get_item_ref" and (
+                    parent.type != "init_declarator"
+                    or parent.child_by_field_name("value") != n
+                    or parent.parent.type != "declaration"
+                    or parent.parent.start_byte not in self.acquisitions
+                ):
+                    raise Unsupported("Reference acquisition must be a tracked declaration")
+                if call == "PyLong_FromSsize_t" and (
+                    parent.type != "return_statement" or parent.named_children != [n]
+                ):
+                    raise Unsupported("The modeled integer factory must return its owned result")
             if n.type == "field_expression":
                 receiver = n.child_by_field_name("argument")
                 field = n.child_by_field_name("field")

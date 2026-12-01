@@ -1,0 +1,16 @@
+{
+  "previous_release": "v0.2.0a1",
+  "previous_commit": "ea4e187c4a390738efe01dc25996d1bdf66a942c",
+  "scope": "Reject ownership operations outside the explicitly modeled syntactic contexts. All six pinned plans and the generated C patch are unchanged. No new upstream PR submitted.",
+  "source_sha256": {
+    "source_plan.py": "8141a5cc6f657875ffab06cf5f486c796cdc9ee6a5a60c5c9154006bb10d50b3",
+    "test_cut.py": "3e1bdee661e383a28dc54ce01a7dcd4c9f32e06f9a7d29c9408bdc785e725e3c"
+  },
+  "artifacts_sha256": {
+    "legacy-replay.log": "27641143f830e4d15706573b0420fe8308e4357be7e6926d84bb9b6f31ff9967",
+    "frontier-replay.log": "6848cbe923993e2b0aae0d11830fa25a60b7467e8a8eb03239e9334a6793ae19",
+    "before.log": "ad3e0366d7ae537066dde3800f85904aabe8de132cdfc36f669d31dafb21dc62",
+    "after.log": "f2589883f4c75133fa5e9de53e57dd86845b4a721f8fbd92bf6b596495014497"
+  },
+  "unchanged_native_patch_sha256": "0f136363bd26bca4a08d1076e9b254cffe1ad99f814fefa96cd5d2382a00c68d"
+}

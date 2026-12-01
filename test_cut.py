@@ -125,6 +125,26 @@ class SourceTests(unittest.TestCase):
             with self.subTest(text=text), self.assertRaises(Unsupported):
                 SourcePlan(text, "list_probe").edits()
 
+    def test_ownership_effects_cannot_hide_in_unmodeled_expressions(self):
+        variants = {
+            "nested release": self.SOURCE.replace(
+                "Py_DECREF(obj);", "(Py_DECREF(obj), 0); Py_DECREF(obj);"
+            ),
+            "nested acquisition": self.SOURCE.replace(
+                "PyObject_RichCompareBool(obj,value,Py_EQ)",
+                "PyObject_RichCompareBool(list_get_item_ref((PyListObject *)self,i),value,Py_EQ)",
+            ),
+            "multiple acquisitions": self.SOURCE.replace(
+                "PyObject *obj=", "PyObject *spare=list_get_item_ref((PyListObject *)self,i), *obj="
+            ),
+            "discarded owned result": self.SOURCE.replace(
+                "int cmp=", "PyLong_FromSsize_t(i); int cmp="
+            ),
+        }
+        for name, source in variants.items():
+            with self.subTest(name=name), self.assertRaises(Unsupported):
+                SourcePlan(source, "list_probe").edits()
+
     def test_continue_keeps_progress_and_ownership(self):
         text = self.SOURCE.replace(
             "int cmp=", "if(obj==value) { Py_DECREF(obj); continue; } int cmp="

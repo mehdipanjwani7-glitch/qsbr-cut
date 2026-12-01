@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "qsbr-cut"
-version = "0.2.0a1"
+version = "0.2.0a2"
 description = "Experimental ownership-checked cooperative QSBR point placement for pinned CPython scans"
 readme = "README.md"
 requires-python = ">=3.12"

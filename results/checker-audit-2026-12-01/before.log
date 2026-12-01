@@ -1,0 +1,46 @@
+test_ownership_effects_cannot_hide_in_unmodeled_expressions (test_cut.SourceTests.test_ownership_effects_cannot_hide_in_unmodeled_expressions) ... 
+  test_ownership_effects_cannot_hide_in_unmodeled_expressions (test_cut.SourceTests.test_ownership_effects_cannot_hide_in_unmodeled_expressions) (name='nested release') ... FAIL
+  test_ownership_effects_cannot_hide_in_unmodeled_expressions (test_cut.SourceTests.test_ownership_effects_cannot_hide_in_unmodeled_expressions) (name='nested acquisition') ... FAIL
+  test_ownership_effects_cannot_hide_in_unmodeled_expressions (test_cut.SourceTests.test_ownership_effects_cannot_hide_in_unmodeled_expressions) (name='multiple acquisitions') ... FAIL
+  test_ownership_effects_cannot_hide_in_unmodeled_expressions (test_cut.SourceTests.test_ownership_effects_cannot_hide_in_unmodeled_expressions) (name='discarded owned result') ... FAIL
+
+======================================================================
+FAIL: test_ownership_effects_cannot_hide_in_unmodeled_expressions (test_cut.SourceTests.test_ownership_effects_cannot_hide_in_unmodeled_expressions) (name='nested release')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-01/invention-lab.nosync/qsbr-cut/test_cut.py", line 145, in test_ownership_effects_cannot_hide_in_unmodeled_expressions
+    with self.subTest(name=name), self.assertRaises(Unsupported):
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Unsupported not raised
+
+======================================================================
+FAIL: test_ownership_effects_cannot_hide_in_unmodeled_expressions (test_cut.SourceTests.test_ownership_effects_cannot_hide_in_unmodeled_expressions) (name='nested acquisition')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-01/invention-lab.nosync/qsbr-cut/test_cut.py", line 145, in test_ownership_effects_cannot_hide_in_unmodeled_expressions
+    with self.subTest(name=name), self.assertRaises(Unsupported):
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Unsupported not raised
+
+======================================================================
+FAIL: test_ownership_effects_cannot_hide_in_unmodeled_expressions (test_cut.SourceTests.test_ownership_effects_cannot_hide_in_unmodeled_expressions) (name='multiple acquisitions')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-01/invention-lab.nosync/qsbr-cut/test_cut.py", line 145, in test_ownership_effects_cannot_hide_in_unmodeled_expressions
+    with self.subTest(name=name), self.assertRaises(Unsupported):
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Unsupported not raised
+
+======================================================================
+FAIL: test_ownership_effects_cannot_hide_in_unmodeled_expressions (test_cut.SourceTests.test_ownership_effects_cannot_hide_in_unmodeled_expressions) (name='discarded owned result')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-01/invention-lab.nosync/qsbr-cut/test_cut.py", line 145, in test_ownership_effects_cannot_hide_in_unmodeled_expressions
+    with self.subTest(name=name), self.assertRaises(Unsupported):
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Unsupported not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.050s
+
+FAILED (failures=4)

@@ -63,6 +63,18 @@ reloads the thread's current QSBR record through an out-of-line getter.
 
 ## Evidence and prior art
 
+The latest checker audit also rejects ownership effects hidden outside the
+modeled statement forms: nested releases, acquisitions inside call arguments,
+multiple acquisitions in one declaration and discarded owned integer results.
+The new negative cases failed before the checks were added. All 23 checker
+tests now pass. This narrows the experimental adapter's accepted input; the six
+pinned plans and generated C patch replay unchanged. The native results below
+remain evidence for that identical C patch, not a new runtime experiment.
+
+[Before/after audit and replay logs](results/checker-audit-2026-12-01/manifest.json)
+record the correction. The caller/API contracts still require review, and the
+adapter remains unsuitable for certifying arbitrary C.
+
 [Generated patch and certificates](results/frontier-generated/certificates.json)
 are separate from both v0.1.0 and the closed upstream proposal.
 [Native build and test evidence](results/frontier-native/manifest.json) describes
