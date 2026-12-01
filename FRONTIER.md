@@ -63,7 +63,7 @@ reloads the thread's current QSBR record through an out-of-line getter.
 
 ## Evidence and prior art
 
-The latest checker audit also rejects ownership effects hidden outside the
+The a2 checker audit also rejects ownership effects hidden outside the
 modeled statement forms: nested releases, acquisitions inside call arguments,
 multiple acquisitions in one declaration and discarded owned integer results.
 The new negative cases failed before the checks were added. All 23 checker
@@ -74,6 +74,14 @@ remain evidence for that identical C patch, not a new runtime experiment.
 [Before/after audit and replay logs](results/checker-audit-2026-12-01/manifest.json)
 record the correction. The caller/API contracts still require review, and the
 adapter remains unsuitable for certifying arbitrary C.
+
+The a3 audit additionally checks live tracked references used inside an
+acquisition's arguments, before assigning its result. It rejects uninitialized
+and consumed receivers and nested uses that were previously omitted from
+the acquisition node. All 30 checker/qualification tests pass, and both sets
+of six pinned plans replay unchanged. The [readiness review](RUNTIME_READINESS.md)
+also records corrected benchmark qualification, stronger native tests and
+the outstanding runtime design questions.
 
 [Generated patch and certificates](results/frontier-generated/certificates.json)
 are separate from both v0.1.0 and the closed upstream proposal.

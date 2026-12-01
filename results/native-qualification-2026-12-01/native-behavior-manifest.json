@@ -1,0 +1,27 @@
+[
+  {
+    "name": "build-opt-baseline",
+    "sha256": "49891042d386fa73af3e8a004ec40c023ad8b29010472459026bb84452c33bf7",
+    "returncode": 0
+  },
+  {
+    "name": "build-opt-candidate",
+    "sha256": "d8dcc97d85f93745949f640d4ef46207cb5085b78f53679341242fe1058f7c09",
+    "returncode": 0
+  },
+  {
+    "name": "build-free-baseline",
+    "sha256": "a47ce83411c140c8ec116256219cc401a3b2a185efbf9a4b5a07107c9c3f8817",
+    "returncode": 0
+  },
+  {
+    "name": "build-free-candidate",
+    "sha256": "c1ed9569681a716094396dec1f3cef67d7ca4078e8e234eb1dc1fb094dbabd91",
+    "returncode": 0
+  },
+  {
+    "name": "build-gil-candidate",
+    "sha256": "3961bf35edf1e71a8da304a899ebcb7b0bbca6bc5e9e3ebc70e0d2e1668d9f07",
+    "returncode": 0
+  }
+]

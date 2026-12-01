@@ -115,3 +115,25 @@ native and CPython correctness checks had finished, with no concurrent build.
 The package does not claim that a passing local matrix establishes production
 safety or performance. Sanitizers, PGO builds, other architectures and a broad
 application benchmark suite remain outside this release's validation.
+
+## Current native qualification
+
+The current runner exits unsuccessfully unless every expected observation is
+present, both arms use matching build settings and work, and both retirement
+workers start and finish within their scan. It rejects nonfinite data and
+incorrect timing medians. It also enforces this experiment's 10% maximum
+long-scan slowdown and 50% minimum incremental-memory reduction for all six
+paths. Failure records and timeouts remain in the output. Those thresholds
+are local experiment criteria, not CPython's approval requirements.
+
+The old published matrices predate this qualification format and are retained
+unchanged. The [readiness review](RUNTIME_READINESS.md) links the new matrix
+and documents the coverage corrections and outstanding upstream questions.
+
+The manual `Native runtime qualification` workflow builds the refined
+upstream candidate on Linux in three configurations and runs native controls
+and the complete default test suite. It uses the separate, hash-checked
+`results/upstream-2026-12-01/upstream.patch` against its recorded base; it does
+not silently substitute the original generator's patch. The probe driver
+accepts Linux's preserved `python.baseline` executable name as well as
+macOS's `python.baseline.exe`.

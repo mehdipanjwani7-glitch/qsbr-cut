@@ -31,6 +31,10 @@ refined proposal on a newer CPython base. The results below describe the
 original **v0.1.0** experiment. Its pinned generator does not produce the
 manually refined upstream variant.
 
+[The runtime readiness review](RUNTIME_READINESS.md) records a later audit of
+the native test coverage and benchmark qualification, fresh controlled
+measurements, and the outstanding reasons this is not ready for resubmission.
+
 ## Statement-boundary placement
 
 Current development adds a separate, bounded search over statement boundaries.

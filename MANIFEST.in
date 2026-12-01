@@ -1,4 +1,4 @@
-include FRONTIER.md DESIGN.md RELATED_WORK.md UPSTREAM_REVIEW.md CITATION.cff
+include FRONTIER.md DESIGN.md RELATED_WORK.md UPSTREAM_REVIEW.md RUNTIME_READINESS.md CITATION.cff
 include test_*.py integration_check.py native_correctness.py
 include progress_probe.py progress_probe.c build_probe.py native_bench.py run_matrix.py
 recursive-include benchmarks *.py

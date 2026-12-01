@@ -1,0 +1,15 @@
+test_runner_does_not_succeed_with_incomplete_overlap (test_matrix.MatrixQualificationTests.test_runner_does_not_succeed_with_incomplete_overlap) ... FAIL
+
+======================================================================
+FAIL: test_runner_does_not_succeed_with_incomplete_overlap (test_matrix.MatrixQualificationTests.test_runner_does_not_succeed_with_incomplete_overlap)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<qsbr-cut>/test_matrix.py", line 81, in test_runner_does_not_succeed_with_incomplete_overlap
+    contextlib.redirect_stdout(io.StringIO()), self.assertRaises(ValueError):
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.114s
+
+FAILED (failures=1)

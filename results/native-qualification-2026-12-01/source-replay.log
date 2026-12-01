@@ -1,0 +1,5 @@
+Rejected patch-with-updated-digest: Patch does not match the checked source insertions
+Rejected source-digest: Source digest mismatch
+Rejected removed-poll: A reachable cycle can avoid every selected point
+Rejected contract-digest: Contract digest mismatch
+Replayed six valid plans and rejected 4 corrupted artifacts

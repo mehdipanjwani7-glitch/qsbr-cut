@@ -6,6 +6,10 @@ said the proposal was premature with nothing actionable yet. It is not an
 accepted change. The repository preserves the proposal and its evidence;
 closure is not a validation of its safety or performance claims.
 
+The later [runtime readiness review](RUNTIME_READINESS.md) records additional
+evidence defects, their corrections and the remaining caller-contract and
+design questions. It does not claim the closed proposal is now accepted.
+
 Author: Muhammad Mehdi. Codex assisted with implementation, technical review
 and the supporting test/benchmark scripts. The account owner confirmed review
 and authorized submission. The original retention report and manual

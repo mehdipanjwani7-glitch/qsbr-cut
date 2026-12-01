@@ -1,0 +1,8 @@
+Explicit measured proposal base: ce50df41e3b9aa68b10bbe49cbb57382d6201ec8
+Getting the list of files that have been added/changed ... 5 files
+Docs modified ... NO
+Misc/NEWS.d updated with `blurb` ... yes
+configure regenerated ... not needed
+pyconfig.h.in regenerated ... not needed
+
+Did you run the test suite and check for refleaks?

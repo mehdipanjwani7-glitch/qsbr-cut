@@ -1,0 +1,133 @@
+Completed paired trial 1/5
+Completed paired trial 2/5
+Completed paired trial 3/5
+Completed paired trial 4/5
+Completed paired trial 5/5
+[
+  {
+    "kind": "list",
+    "operation": "contains",
+    "baseline": {
+      "memory_peak_mib": 178.53125,
+      "memory_increment_mib": 96.890625,
+      "all_workers_completed_during_scan": true,
+      "median_seconds_256": 2.375e-06,
+      "median_seconds_1000000": 0.00856725
+    },
+    "patched": {
+      "memory_peak_mib": 87.75,
+      "memory_increment_mib": 6.09375,
+      "all_workers_completed_during_scan": true,
+      "median_seconds_256": 2.417e-06,
+      "median_seconds_1000000": 0.008931
+    },
+    "large_scan_slowdown_percent": 4.245819837170606,
+    "performance_gate_passed": true,
+    "memory_gate_passed": true
+  },
+  {
+    "kind": "list",
+    "operation": "index",
+    "baseline": {
+      "memory_peak_mib": 178.515625,
+      "memory_increment_mib": 96.875,
+      "all_workers_completed_during_scan": true,
+      "median_seconds_256": 2.667e-06,
+      "median_seconds_1000000": 0.009040875
+    },
+    "patched": {
+      "memory_peak_mib": 87.75,
+      "memory_increment_mib": 6.09375,
+      "all_workers_completed_during_scan": true,
+      "median_seconds_256": 2.75e-06,
+      "median_seconds_1000000": 0.009224375
+    },
+    "large_scan_slowdown_percent": 2.029670800669181,
+    "performance_gate_passed": true,
+    "memory_gate_passed": true
+  },
+  {
+    "kind": "list",
+    "operation": "count",
+    "baseline": {
+      "memory_peak_mib": 178.53125,
+      "memory_increment_mib": 96.890625,
+      "all_workers_completed_during_scan": true,
+      "median_seconds_256": 2.5e-06,
+      "median_seconds_1000000": 0.009159334
+    },
+    "patched": {
+      "memory_peak_mib": 87.8125,
+      "memory_increment_mib": 6.09375,
+      "all_workers_completed_during_scan": true,
+      "median_seconds_256": 2.5e-06,
+      "median_seconds_1000000": 0.009152542
+    },
+    "large_scan_slowdown_percent": -0.07415386315205996,
+    "performance_gate_passed": true,
+    "memory_gate_passed": true
+  },
+  {
+    "kind": "tuple",
+    "operation": "contains",
+    "baseline": {
+      "memory_peak_mib": 178.59375,
+      "memory_increment_mib": 96.890625,
+      "all_workers_completed_during_scan": true,
+      "median_seconds_256": 1.917e-06,
+      "median_seconds_1000000": 0.006979291
+    },
+    "patched": {
+      "memory_peak_mib": 87.78125,
+      "memory_increment_mib": 6.09375,
+      "all_workers_completed_during_scan": true,
+      "median_seconds_256": 2e-06,
+      "median_seconds_1000000": 0.007253167
+    },
+    "large_scan_slowdown_percent": 3.9241235248680617,
+    "performance_gate_passed": true,
+    "memory_gate_passed": true
+  },
+  {
+    "kind": "tuple",
+    "operation": "index",
+    "baseline": {
+      "memory_peak_mib": 178.515625,
+      "memory_increment_mib": 96.890625,
+      "all_workers_completed_during_scan": true,
+      "median_seconds_256": 2.209e-06,
+      "median_seconds_1000000": 0.007249958
+    },
+    "patched": {
+      "memory_peak_mib": 87.71875,
+      "memory_increment_mib": 6.09375,
+      "all_workers_completed_during_scan": true,
+      "median_seconds_256": 2.292e-06,
+      "median_seconds_1000000": 0.007338125
+    },
+    "large_scan_slowdown_percent": 1.2161035967380718,
+    "performance_gate_passed": true,
+    "memory_gate_passed": true
+  },
+  {
+    "kind": "tuple",
+    "operation": "count",
+    "baseline": {
+      "memory_peak_mib": 178.546875,
+      "memory_increment_mib": 96.875,
+      "all_workers_completed_during_scan": true,
+      "median_seconds_256": 2e-06,
+      "median_seconds_1000000": 0.007142958
+    },
+    "patched": {
+      "memory_peak_mib": 87.734375,
+      "memory_increment_mib": 6.09375,
+      "all_workers_completed_during_scan": true,
+      "median_seconds_256": 2.042e-06,
+      "median_seconds_1000000": 0.007414916
+    },
+    "large_scan_slowdown_percent": 3.807358240101655,
+    "performance_gate_passed": true,
+    "memory_gate_passed": true
+  }
+]

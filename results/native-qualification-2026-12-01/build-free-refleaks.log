@@ -1,0 +1,25 @@
+Using random seed: 3676708104
+0:00:00 load avg: 3.41 mem:   36.1 MiB Run 3 tests in parallel using 2 worker processes (timeout: 3 min, worker timeout: 4 min 30 sec)
+0:00:04 load avg: 3.85 mem:  141.8 MiB [1/3] test_list passed
+beginning 6 repetitions. Showing number of leaks (. for 0 or less, X for 10 or more)
+123:456
+X41 1..
+test_list leaked [1, 0, 0] memory blocks, sum=1 (this is fine)
+0:00:05 load avg: 3.85 mem:  108.5 MiB [2/3] test_free_threading.test_qsbr passed
+beginning 6 repetitions. Showing number of leaks (. for 0 or less, X for 10 or more)
+123:456
+X41 1..
+test_free_threading.test_qsbr leaked [1, 0, 0] memory blocks, sum=1 (this is fine)
+0:00:06 load avg: 3.85 mem:   33.0 MiB [3/3] test_tuple passed
+beginning 6 repetitions. Showing number of leaks (. for 0 or less, X for 10 or more)
+123:456
+X41 ...
+
+== Tests result: SUCCESS ==
+
+All 3 tests OK.
+
+Total duration: 6.4 sec
+Total tests: run=119
+Total test files: run=3/3
+Result: SUCCESS

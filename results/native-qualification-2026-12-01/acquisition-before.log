@@ -1,0 +1,36 @@
+test_acquisition_arguments_require_live_references (test_cut.SourceTests.test_acquisition_arguments_require_live_references) ... 
+  test_acquisition_arguments_require_live_references (test_cut.SourceTests.test_acquisition_arguments_require_live_references) (case='uninitialized receiver') ... FAIL
+  test_acquisition_arguments_require_live_references (test_cut.SourceTests.test_acquisition_arguments_require_live_references) (case='consumed receiver') ... FAIL
+  test_acquisition_arguments_require_live_references (test_cut.SourceTests.test_acquisition_arguments_require_live_references) (case='consumed index argument') ... FAIL
+
+======================================================================
+FAIL: test_acquisition_arguments_require_live_references (test_cut.SourceTests.test_acquisition_arguments_require_live_references) (case='uninitialized receiver')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<qsbr-cut>/test_cut.py", line 177, in test_acquisition_arguments_require_live_references
+    with self.subTest(case=name), self.assertRaises(Unsupported):
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Unsupported not raised
+
+======================================================================
+FAIL: test_acquisition_arguments_require_live_references (test_cut.SourceTests.test_acquisition_arguments_require_live_references) (case='consumed receiver')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<qsbr-cut>/test_cut.py", line 177, in test_acquisition_arguments_require_live_references
+    with self.subTest(case=name), self.assertRaises(Unsupported):
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Unsupported not raised
+
+======================================================================
+FAIL: test_acquisition_arguments_require_live_references (test_cut.SourceTests.test_acquisition_arguments_require_live_references) (case='consumed index argument')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<qsbr-cut>/test_cut.py", line 177, in test_acquisition_arguments_require_live_references
+    with self.subTest(case=name), self.assertRaises(Unsupported):
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Unsupported not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.068s
+
+FAILED (failures=3)

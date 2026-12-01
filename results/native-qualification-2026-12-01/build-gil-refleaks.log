@@ -1,0 +1,20 @@
+Using random seed: 221553129
+0:00:00 load avg: 3.85 mem:   31.7 MiB Run 2 tests in parallel using 2 worker processes (timeout: 3 min, worker timeout: 4 min 30 sec)
+0:00:05 load avg: 4.03 mem:  101.4 MiB [1/2] test_list passed
+beginning 6 repetitions. Showing number of leaks (. for 0 or less, X for 10 or more)
+123:456
+X41 1..
+test_list leaked [1, 0, 0] memory blocks, sum=1 (this is fine)
+0:00:05 load avg: 4.03 mem:   28.6 MiB [2/2] test_tuple passed
+beginning 6 repetitions. Showing number of leaks (. for 0 or less, X for 10 or more)
+123:456
+X41 ...
+
+== Tests result: SUCCESS ==
+
+All 2 tests OK.
+
+Total duration: 5.5 sec
+Total tests: run=112
+Total test files: run=2/2
+Result: SUCCESS
