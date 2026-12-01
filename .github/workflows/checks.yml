@@ -1,0 +1,33 @@
+name: Source checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Fetch exact repository revision
+        run: |
+          git init .
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          git fetch --depth=1 origin "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+      - name: Install tool and test checker
+        run: |
+          python3 --version
+          python3 -m venv .venv
+          .venv/bin/pip install -e .
+          .venv/bin/python -m unittest -v
+      - name: Fetch pinned CPython source and replay artifacts
+        run: |
+          git init .local/cpython
+          git -C .local/cpython fetch --depth=1 https://github.com/python/cpython.git d0a6d4da5009a2faa47f4c0a8b5a60065f8b32b0
+          .venv/bin/python verify.py .local/cpython results/generated/certificates.json
+          .venv/bin/python integration_check.py .local/cpython results/release-generated/certificates.json
