@@ -1,0 +1,10 @@
+{
+  "base_commit": "d0a6d4da5009a2faa47f4c0a8b5a60065f8b32b0",
+  "builds": {
+    "build-release": {
+      "sha256": "eae32ec457fdf16299442a2203b4e144f8b5f36b3a165b6d2e580c5dca426094",
+      "executable": "python.frontier.exe",
+      "version": "Python 3.16.0a2+dev free-threading build (heads/main-dirty:d0a6d4d, Dec  1 2026, 17:52:23) [Clang 21.0.0 (clang-2100.3.34.2)]"
+    }
+  }
+}

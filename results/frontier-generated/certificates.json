@@ -1,0 +1,607 @@
+{
+  "schema": 2,
+  "base_commit": "d0a6d4da5009a2faa47f4c0a8b5a60065f8b32b0",
+  "author": "Muhammad Mehdi",
+  "ai_assistance": "Codex implementation and validation",
+  "status": "Research candidate; not accepted upstream",
+  "contracts_sha256": {
+    "Include/internal/pycore_qsbr.h": "d63e0279ee76ae7f41c63c10909c74d02ad6b1a4dec7cdd8a820444bb2967c4b",
+    "Include/internal/pycore_tstate.h": "bee30f4bc9f9375541f3b6cff01f5aebe4f05793656a3e64d20e6cda5d0a2253",
+    "Include/internal/pycore_pystate.h": "10fe09dc81f7f977553d4a66b994ca54a59b4f4641e241b690a3d50cf657c224",
+    "Include/cpython/listobject.h": "01db083043a33e64b99e8d8ac7da1862042a0e56e2899b5856662e2080faffe9",
+    "Include/cpython/tupleobject.h": "75b0883057abdeda45858390562d97d5e28b75dcea4870268fd45525cdd91518",
+    "Include/refcount.h": "96487de2a147f0b02b2314898b63d705dadaecdd94268af4130ae06add8e441d",
+    "Objects/clinic/listobject.c.h": "40fadd8d0845b5fbe924a899c29a13e36bbfff74e620189ce929ef8e832b6fd6",
+    "Objects/clinic/tupleobject.c.h": "4b8d3a37a03bc490a4370aee4412856690d3deaf9a2391d632d77bda3eb1a7d4",
+    "Objects/listobject.c": "357fe380782dd6c223f6e511db7cd3c5e02fe6be8c9feb77a0832084eb901ec7",
+    "Objects/tupleobject.c": "b2a1150bfd53550e5d48a3ff04659c1acbabf1f524fd3e2261722e8965c4b070"
+  },
+  "certificates": [
+    {
+      "graph_sha256": "378e7da29cb6dd421e27da7078f6870a9b0d4502540857df50ccec1fce14fe2d",
+      "selected_points": [
+        4
+      ],
+      "tracked_slots": [
+        "item"
+      ],
+      "lifetime_states": 25,
+      "progress": {
+        "topological_order": [
+          3,
+          22,
+          2,
+          21,
+          20,
+          19,
+          18,
+          17,
+          16,
+          13,
+          15,
+          12,
+          11,
+          10,
+          9,
+          8,
+          4,
+          7,
+          6
+        ],
+        "maximum_abstract_steps_between_candidate_visits": 15,
+        "reachable_nodes": 19
+      },
+      "function": "list_contains",
+      "source_sha256": "357fe380782dd6c223f6e511db7cd3c5e02fe6be8c9feb77a0832084eb901ec7",
+      "function_sha256": "2edd53fc3e5ac4052f1765c947d943c263b365ce9960c1e89e10f13b1cdbc117",
+      "entry_assumptions": [
+        "Caller permits reentry/quiescence and keeps object parameters alive",
+        "Tuple entrypoints receive an immutable tuple as their receiver"
+      ],
+      "trusted_api_contracts": [
+        "PyErr_SetString",
+        "PyLong_FromSsize_t",
+        "PyObject_RichCompareBool",
+        "PyTuple_GET_ITEM",
+        "PyTuple_GET_SIZE",
+        "Py_DECREF",
+        "Py_SIZE",
+        "_PyTuple_CAST",
+        "list_get_item_ref"
+      ],
+      "scope": "Local source lifetime and abstract cycle-progress checks; not arbitrary C verification or a wall-time/RSS bound",
+      "placement_policy": "statement-frontier-v1",
+      "prefix_objective": [
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "abstract_prefixes": 3,
+      "objective_scope": "Unweighted entry-to-exit/first-repeat prefixes; not measured frequency",
+      "poll_interval_candidate_visits": 1024,
+      "maximum_abstract_steps_between_reports": 15360,
+      "insertion_offsets": [
+        20188
+      ],
+      "reused_monotone_loop_indices": {
+        "4": "i"
+      },
+      "index_report_phase": 1023,
+      "thread_state_getter": "_PyThreadState_GetCurrent",
+      "source_path": "Objects/listobject.c",
+      "compiler_expanded_calls": [
+        "PyObject_RichCompareBool",
+        "Py_DECREF",
+        "list_get_item_ref"
+      ],
+      "entry_binding": "Reviewed pinned sequence slot / clinic wrapper; immutable tuple or strong list acquisition"
+    },
+    {
+      "graph_sha256": "062cdbe44ce1d79a8f772f8a89a880f16bd607cda22eba4d5030deaf0c45fee3",
+      "selected_points": [
+        5
+      ],
+      "tracked_slots": [
+        "obj"
+      ],
+      "lifetime_states": 40,
+      "progress": {
+        "topological_order": [
+          4,
+          31,
+          30,
+          29,
+          28,
+          27,
+          26,
+          25,
+          24,
+          23,
+          3,
+          22,
+          21,
+          20,
+          19,
+          18,
+          17,
+          14,
+          16,
+          13,
+          2,
+          12,
+          1,
+          11,
+          10,
+          9,
+          8,
+          6,
+          5,
+          7
+        ],
+        "maximum_abstract_steps_between_candidate_visits": 23,
+        "reachable_nodes": 30
+      },
+      "function": "list_index_impl",
+      "source_sha256": "357fe380782dd6c223f6e511db7cd3c5e02fe6be8c9feb77a0832084eb901ec7",
+      "function_sha256": "8f565447a0be468f032c14842a48fed63834b30134f3696a36a602d26ad6e692",
+      "entry_assumptions": [
+        "Caller permits reentry/quiescence and keeps object parameters alive",
+        "Tuple entrypoints receive an immutable tuple as their receiver"
+      ],
+      "trusted_api_contracts": [
+        "PyErr_SetString",
+        "PyLong_FromSsize_t",
+        "PyObject_RichCompareBool",
+        "PyTuple_GET_ITEM",
+        "PyTuple_GET_SIZE",
+        "Py_DECREF",
+        "Py_SIZE",
+        "_PyTuple_CAST",
+        "list_get_item_ref"
+      ],
+      "scope": "Local source lifetime and abstract cycle-progress checks; not arbitrary C verification or a wall-time/RSS bound",
+      "placement_policy": "statement-frontier-v1",
+      "prefix_objective": [
+        1,
+        0,
+        0,
+        1,
+        9
+      ],
+      "abstract_prefixes": 45,
+      "objective_scope": "Unweighted entry-to-exit/first-repeat prefixes; not measured frequency",
+      "poll_interval_candidate_visits": 1024,
+      "maximum_abstract_steps_between_reports": 23552,
+      "insertion_offsets": [
+        101486
+      ],
+      "reused_monotone_loop_indices": {
+        "5": "i"
+      },
+      "index_report_phase": 1023,
+      "thread_state_getter": "_PyThreadState_GetCurrent",
+      "source_path": "Objects/listobject.c",
+      "compiler_expanded_calls": [
+        "PyErr_SetString",
+        "PyLong_FromSsize_t",
+        "PyObject_RichCompareBool",
+        "Py_DECREF",
+        "_Py_SIZE_impl",
+        "list_get_item_ref"
+      ],
+      "entry_binding": "Reviewed pinned sequence slot / clinic wrapper; immutable tuple or strong list acquisition"
+    },
+    {
+      "graph_sha256": "4aa95ad02ef6b1269b73b1143fdf5a78af7e296ab123adb5e109ce69ffb9a906",
+      "selected_points": [
+        22
+      ],
+      "tracked_slots": [
+        "obj"
+      ],
+      "lifetime_states": 36,
+      "progress": {
+        "topological_order": [
+          21,
+          32,
+          20,
+          13,
+          31,
+          19,
+          12,
+          18,
+          11,
+          17,
+          10,
+          16,
+          9,
+          15,
+          8,
+          5,
+          7,
+          4,
+          6,
+          3,
+          2,
+          30,
+          29,
+          28,
+          27,
+          26,
+          25,
+          22,
+          24,
+          1
+        ],
+        "maximum_abstract_steps_between_candidate_visits": 19,
+        "reachable_nodes": 30
+      },
+      "function": "list_count_impl",
+      "source_sha256": "357fe380782dd6c223f6e511db7cd3c5e02fe6be8c9feb77a0832084eb901ec7",
+      "function_sha256": "884fcf1b560c5196cb422f559870bb3d7e119d91357b3233622e58b6e8765be0",
+      "entry_assumptions": [
+        "Caller permits reentry/quiescence and keeps object parameters alive",
+        "Tuple entrypoints receive an immutable tuple as their receiver"
+      ],
+      "trusted_api_contracts": [
+        "PyErr_SetString",
+        "PyLong_FromSsize_t",
+        "PyObject_RichCompareBool",
+        "PyTuple_GET_ITEM",
+        "PyTuple_GET_SIZE",
+        "Py_DECREF",
+        "Py_SIZE",
+        "_PyTuple_CAST",
+        "list_get_item_ref"
+      ],
+      "scope": "Local source lifetime and abstract cycle-progress checks; not arbitrary C verification or a wall-time/RSS bound",
+      "placement_policy": "statement-frontier-v1",
+      "prefix_objective": [
+        1,
+        1,
+        1,
+        1,
+        4
+      ],
+      "abstract_prefixes": 5,
+      "objective_scope": "Unweighted entry-to-exit/first-repeat prefixes; not measured frequency",
+      "poll_interval_candidate_visits": 1024,
+      "maximum_abstract_steps_between_reports": 19456,
+      "insertion_offsets": [
+        102063
+      ],
+      "reused_monotone_loop_indices": {
+        "22": "i"
+      },
+      "index_report_phase": 1023,
+      "thread_state_getter": "_PyThreadState_GetCurrent",
+      "source_path": "Objects/listobject.c",
+      "compiler_expanded_calls": [
+        "PyLong_FromSsize_t",
+        "PyObject_RichCompareBool",
+        "Py_DECREF",
+        "list_get_item_ref"
+      ],
+      "entry_binding": "Reviewed pinned sequence slot / clinic wrapper; immutable tuple or strong list acquisition"
+    },
+    {
+      "graph_sha256": "2a7ac7052297b9dd3d152c265558028df7e8445068255e510476d8ed183d1ecc",
+      "selected_points": [
+        4
+      ],
+      "tracked_slots": [],
+      "lifetime_states": 10,
+      "progress": {
+        "topological_order": [
+          3,
+          10,
+          9,
+          8,
+          2,
+          1,
+          7,
+          6,
+          5,
+          4
+        ],
+        "maximum_abstract_steps_between_candidate_visits": 8,
+        "reachable_nodes": 10
+      },
+      "function": "tuple_contains",
+      "source_sha256": "b2a1150bfd53550e5d48a3ff04659c1acbabf1f524fd3e2261722e8965c4b070",
+      "function_sha256": "f34159699d08198c548c39c528ec4d9d96d828e6b75255f67ba3489022adfd50",
+      "entry_assumptions": [
+        "Caller permits reentry/quiescence and keeps object parameters alive",
+        "Tuple entrypoints receive an immutable tuple as their receiver"
+      ],
+      "trusted_api_contracts": [
+        "PyErr_SetString",
+        "PyLong_FromSsize_t",
+        "PyObject_RichCompareBool",
+        "PyTuple_GET_ITEM",
+        "PyTuple_GET_SIZE",
+        "Py_DECREF",
+        "Py_SIZE",
+        "_PyTuple_CAST",
+        "list_get_item_ref"
+      ],
+      "scope": "Local source lifetime and abstract cycle-progress checks; not arbitrary C verification or a wall-time/RSS bound",
+      "placement_policy": "statement-frontier-v1",
+      "prefix_objective": [
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "abstract_prefixes": 2,
+      "objective_scope": "Unweighted entry-to-exit/first-repeat prefixes; not measured frequency",
+      "poll_interval_candidate_visits": 1024,
+      "maximum_abstract_steps_between_reports": 8192,
+      "insertion_offsets": [
+        11820
+      ],
+      "reused_monotone_loop_indices": {
+        "4": "i"
+      },
+      "index_report_phase": 1023,
+      "thread_state_getter": "_PyThreadState_GetCurrent",
+      "source_path": "Objects/tupleobject.c",
+      "compiler_expanded_calls": [
+        "PyObject_RichCompareBool",
+        "_Py_SIZE_impl"
+      ],
+      "entry_binding": "Reviewed pinned sequence slot / clinic wrapper; immutable tuple or strong list acquisition"
+    },
+    {
+      "graph_sha256": "57a900301df64d20b9851438476bfcd4d739f579f7ed477916a7655761303ca4",
+      "selected_points": [
+        5
+      ],
+      "tracked_slots": [],
+      "lifetime_states": 23,
+      "progress": {
+        "topological_order": [
+          4,
+          23,
+          22,
+          21,
+          20,
+          19,
+          18,
+          17,
+          15,
+          16,
+          14,
+          3,
+          2,
+          13,
+          1,
+          12,
+          11,
+          10,
+          9,
+          8,
+          6,
+          5,
+          7
+        ],
+        "maximum_abstract_steps_between_candidate_visits": 17,
+        "reachable_nodes": 23
+      },
+      "function": "tuple_index_impl",
+      "source_sha256": "b2a1150bfd53550e5d48a3ff04659c1acbabf1f524fd3e2261722e8965c4b070",
+      "function_sha256": "d5b645e950b13ba0ff41f8df01b759a4cdf06b64d5467c4440b2bcbbfcec10df",
+      "entry_assumptions": [
+        "Caller permits reentry/quiescence and keeps object parameters alive",
+        "Tuple entrypoints receive an immutable tuple as their receiver"
+      ],
+      "trusted_api_contracts": [
+        "PyErr_SetString",
+        "PyLong_FromSsize_t",
+        "PyObject_RichCompareBool",
+        "PyTuple_GET_ITEM",
+        "PyTuple_GET_SIZE",
+        "Py_DECREF",
+        "Py_SIZE",
+        "_PyTuple_CAST",
+        "list_get_item_ref"
+      ],
+      "scope": "Local source lifetime and abstract cycle-progress checks; not arbitrary C verification or a wall-time/RSS bound",
+      "placement_policy": "statement-frontier-v1",
+      "prefix_objective": [
+        1,
+        0,
+        0,
+        1,
+        9
+      ],
+      "abstract_prefixes": 36,
+      "objective_scope": "Unweighted entry-to-exit/first-repeat prefixes; not measured frequency",
+      "poll_interval_candidate_visits": 1024,
+      "maximum_abstract_steps_between_reports": 17408,
+      "insertion_offsets": [
+        18542
+      ],
+      "reused_monotone_loop_indices": {
+        "5": "i"
+      },
+      "index_report_phase": 1023,
+      "thread_state_getter": "_PyThreadState_GetCurrent",
+      "source_path": "Objects/tupleobject.c",
+      "compiler_expanded_calls": [
+        "PyErr_SetString",
+        "PyLong_FromSsize_t",
+        "PyObject_RichCompareBool",
+        "_Py_SIZE_impl"
+      ],
+      "entry_binding": "Reviewed pinned sequence slot / clinic wrapper; immutable tuple or strong list acquisition"
+    },
+    {
+      "graph_sha256": "493cefbe640fa342b213f40ccf6909c7039b74b50e84d6d910c60e948c33f205",
+      "selected_points": [
+        4
+      ],
+      "tracked_slots": [],
+      "lifetime_states": 15,
+      "progress": {
+        "topological_order": [
+          3,
+          15,
+          14,
+          13,
+          2,
+          1,
+          12,
+          11,
+          10,
+          9,
+          8,
+          5,
+          7,
+          4,
+          6
+        ],
+        "maximum_abstract_steps_between_candidate_visits": 11,
+        "reachable_nodes": 15
+      },
+      "function": "tuple_count_impl",
+      "source_sha256": "b2a1150bfd53550e5d48a3ff04659c1acbabf1f524fd3e2261722e8965c4b070",
+      "function_sha256": "12363787f4529bcd18c7952abce10241f858b86eb7e49bbdf673f4249838cde5",
+      "entry_assumptions": [
+        "Caller permits reentry/quiescence and keeps object parameters alive",
+        "Tuple entrypoints receive an immutable tuple as their receiver"
+      ],
+      "trusted_api_contracts": [
+        "PyErr_SetString",
+        "PyLong_FromSsize_t",
+        "PyObject_RichCompareBool",
+        "PyTuple_GET_ITEM",
+        "PyTuple_GET_SIZE",
+        "Py_DECREF",
+        "Py_SIZE",
+        "_PyTuple_CAST",
+        "list_get_item_ref"
+      ],
+      "scope": "Local source lifetime and abstract cycle-progress checks; not arbitrary C verification or a wall-time/RSS bound",
+      "placement_policy": "statement-frontier-v1",
+      "prefix_objective": [
+        1,
+        0,
+        0,
+        1,
+        2
+      ],
+      "abstract_prefixes": 4,
+      "objective_scope": "Unweighted entry-to-exit/first-repeat prefixes; not measured frequency",
+      "poll_interval_candidate_visits": 1024,
+      "maximum_abstract_steps_between_reports": 11264,
+      "insertion_offsets": [
+        19181
+      ],
+      "reused_monotone_loop_indices": {
+        "4": "i"
+      },
+      "index_report_phase": 1023,
+      "thread_state_getter": "_PyThreadState_GetCurrent",
+      "source_path": "Objects/tupleobject.c",
+      "compiler_expanded_calls": [
+        "PyLong_FromSsize_t",
+        "PyObject_RichCompareBool",
+        "_Py_SIZE_impl"
+      ],
+      "entry_binding": "Reviewed pinned sequence slot / clinic wrapper; immutable tuple or strong list acquisition"
+    }
+  ],
+  "patch_sha256": "0f136363bd26bca4a08d1076e9b254cffe1ad99f814fefa96cd5d2382a00c68d",
+  "compiler_checks": {
+    "Objects/listobject.c": {
+      "argv": [
+        "gcc",
+        "-fno-omit-frame-pointer",
+        "-mno-omit-leaf-frame-pointer",
+        "-fno-strict-overflow",
+        "-Wsign-compare",
+        "-Wunreachable-code",
+        "-DNDEBUG",
+        "-g",
+        "-O3",
+        "-Wall",
+        "-std=c11",
+        "-Wextra",
+        "-Wno-unused-parameter",
+        "-Wno-missing-field-initializers",
+        "-Wstrict-prototypes",
+        "-Werror=implicit-function-declaration",
+        "-fvisibility=hidden",
+        "-Werror=unguarded-availability",
+        "-I../Include/internal",
+        "-I../Include/internal/mimalloc",
+        "-IObjects",
+        "-IInclude",
+        "-IPython",
+        "-I.",
+        "-I../Include",
+        "-DPy_BUILD_CORE",
+        "-I",
+        "/Users/muhammadmehdi/Documents/Codex/2026-12-01/invention-lab.nosync/cpython-qsbr.nosync/Objects",
+        "-x",
+        "c",
+        "-",
+        "-fsyntax-only"
+      ],
+      "version": "Apple clang version 21.0.0 (clang-2100.3.34.2)\nTarget: arm64-apple-darwin27.0.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n",
+      "stderr": "",
+      "source_sha256": "01ce2edd54e3318d5c9fb143b0d676c8ece85fe1c25057293ef793c7ce8a0740"
+    },
+    "Objects/tupleobject.c": {
+      "argv": [
+        "gcc",
+        "-fno-omit-frame-pointer",
+        "-mno-omit-leaf-frame-pointer",
+        "-fno-strict-overflow",
+        "-Wsign-compare",
+        "-Wunreachable-code",
+        "-DNDEBUG",
+        "-g",
+        "-O3",
+        "-Wall",
+        "-std=c11",
+        "-Wextra",
+        "-Wno-unused-parameter",
+        "-Wno-missing-field-initializers",
+        "-Wstrict-prototypes",
+        "-Werror=implicit-function-declaration",
+        "-fvisibility=hidden",
+        "-Werror=unguarded-availability",
+        "-I../Include/internal",
+        "-I../Include/internal/mimalloc",
+        "-IObjects",
+        "-IInclude",
+        "-IPython",
+        "-I.",
+        "-I../Include",
+        "-DPy_BUILD_CORE",
+        "-I",
+        "/Users/muhammadmehdi/Documents/Codex/2026-12-01/invention-lab.nosync/cpython-qsbr.nosync/Objects",
+        "-x",
+        "c",
+        "-",
+        "-fsyntax-only"
+      ],
+      "version": "Apple clang version 21.0.0 (clang-2100.3.34.2)\nTarget: arm64-apple-darwin27.0.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n",
+      "stderr": "",
+      "source_sha256": "dad24176199e05dbb4272e81ca58806cec030083b1c5f02fb8040cbfb866f354"
+    }
+  },
+  "pyconfig_sha256": "f785a71575d936bc9a2594d486bda20888af0ff8417e45fe5f3394722315f6ad",
+  "limitations": [
+    "Source/API/caller contracts are trusted assumptions, not arbitrary C safety proofs",
+    "Cost minimizes abstract prefix counts, not measured runtime overhead",
+    "Reports do not bound opaque calls, other stalled threads, wall time or RSS",
+    "Replay verifies artifact consistency, not whether compiler or benchmark commands ran",
+    "No control-flow normalization: tuple_contains retains its original combined exit condition"
+  ]
+}

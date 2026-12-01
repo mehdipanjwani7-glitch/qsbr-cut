@@ -66,5 +66,6 @@
     "reviewed_head": "15cc191e7056e74b44624e969d5257335967d1ed",
     "closed_at": "2026-12-01T17:26:44Z",
     "reason": "AI guidelines flagged; maintainer states proposal premature and nothing actionable yet"
-  }
+  },
+  "cla_signed": "2026-12-01; official dashboard confirmed no pending agreements"
 }

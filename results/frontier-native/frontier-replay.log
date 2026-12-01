@@ -1,0 +1,7 @@
+Rejected patch-with-updated-digest: Patch does not match the replayed frontier insertions
+Rejected source-digest: Frontier certificate replay mismatch
+Rejected removed-poll: Frontier selection does not match exhaustive replay
+Rejected contract-digest: Contract digest mismatch
+Rejected forged-cost: Frontier certificate replay mismatch
+Rejected duplicate-sites: Frontier selection does not match exhaustive replay
+Replayed six valid plans and rejected 6 corrupted artifacts

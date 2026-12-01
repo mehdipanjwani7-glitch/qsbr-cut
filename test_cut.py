@@ -90,11 +90,33 @@ class SourceTests(unittest.TestCase):
         self.assertEqual(set(cert["reused_monotone_loop_indices"].values()), {None})
         self.assertTrue(any("uint32_t _qsbr_cut_budget" in text for _, text in edits))
 
+    def test_nonlocal_counter_is_not_assumed_immune_to_callbacks(self):
+        global_counter = "static Py_ssize_t i;\n" + self.SOURCE.replace("Py_ssize_t i=0", "i=0")
+        variants = [
+            global_counter,
+            self.SOURCE.replace("for (Py_ssize_t i=0;", "static Py_ssize_t i;\n    for (i=0;"),
+            global_counter.replace("    for (i=0;", "    { int i=0; (void)i; }\n    for (i=0;"),
+        ]
+        for text in variants:
+            with self.subTest(source=text):
+                edits, cert = SourcePlan(text, "list_probe").edits()
+                self.assertEqual(set(cert["reused_monotone_loop_indices"].values()), {None})
+                self.assertTrue(any("++_qsbr_cut_budget" in s for _, s in edits))
+
+    def test_scalar_pointer_parameters_are_not_scalar_indices(self):
+        text = """static int list_probe(int *i) {
+        for(;;i++) { int scalar=0; }
+        }"""
+        with self.assertRaises(Unsupported):
+            SourcePlan(text, "list_probe").edits()
+
     def test_unsafe_variants_rejected(self):
         variants = [
             self.SOURCE.replace("if (obj == NULL) return 0;", ""),
             self.SOURCE.replace("Py_DECREF(obj);", ""),
             self.SOURCE.replace("int cmp=", "Py_DECREF(obj); int cmp="),
+            self.SOURCE.replace("int cmp=", "obj++; int cmp="),
+            self.SOURCE.replace("int cmp=", "self++; int cmp="),
             self.SOURCE.replace("int cmp=", "unknown_native_call(); int cmp="),
             self.SOURCE.replace("int cmp=", "PyObject *alias=obj; int cmp="),
             self.SOURCE.replace("int cmp=", "PyObject **raw=self->ob_item; int cmp="),

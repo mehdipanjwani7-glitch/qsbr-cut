@@ -58,6 +58,7 @@ class SourcePlan:
             raise Unsupported("Function body has a parse error")
         self.held = set()
         self.immutable = set()
+        self.scalar_parameters = set()
         self.slots = []
         declarator = self.fn.child_by_field_name("declarator")
         while declarator.type != "function_declarator":
@@ -77,6 +78,10 @@ class SourcePlan:
                     self.immutable.add(name)
             elif typ not in {"Py_ssize_t", "int", "long"}:
                 raise Unsupported("Unmodeled parameter type")
+            elif d.type != "identifier":
+                raise Unsupported("Non-object pointer/array parameters are not modeled")
+            else:
+                self.scalar_parameters.add(name)
         if function.startswith("tuple_"):
             # This must additionally be bound to the actual tuple method/slot by
             # the driver. A function name alone is not an immutable-type proof.
@@ -136,6 +141,10 @@ class SourcePlan:
                 left = n.child_by_field_name("left")
                 if self.text(left) in self.held | set(self.slots):
                     raise Unsupported("Pointer reassignment is not modeled")
+            if n.type == "update_expression" and any(
+                self.text(child) in self.held | set(self.slots) for child in n.named_children
+            ):
+                raise Unsupported("Object pointer increments/decrements are not modeled")
         self.nodes = []
         self.breaks = []
         self.continues = []
@@ -175,6 +184,46 @@ class SourcePlan:
                     raise Unsupported("Unmodeled DECREF target")
                 return self.add(Node("release", (following,), slot=self.text(args[0])))
         return self.add(Node("normal", (following,), required=self.uses(n)))
+
+    def local_scalar_index(self, loop, candidate):
+        """Resolve an automatic scalar binding, rather than trusting its name.
+
+        A callback can change a global/static counter without a visible write
+        in this function. Its mask would not be an aggregate visit counter.
+        """
+
+        def binding(declaration):
+            if declaration is None or declaration.type != "declaration":
+                return None
+            for child in declaration.named_children:
+                declarator = child.child_by_field_name("declarator") or child
+                if name_of(declarator, self.text) != candidate:
+                    continue
+                return (
+                    declarator.type == "identifier"
+                    and self.text(declaration.child_by_field_name("type"))
+                    in {"Py_ssize_t", "int", "long"}
+                    and not any(
+                        n.type == "storage_class_specifier" for n in declaration.named_children
+                    )
+                )
+            return None
+
+        own = binding(loop.child_by_field_name("initializer"))
+        if own is not None:
+            return own
+        current = loop
+        while current.parent is not None and current != self.body:
+            parent = current.parent
+            if parent.type == "compound_statement":
+                for sibling in reversed(parent.named_children):
+                    if sibling.start_byte >= current.start_byte:
+                        continue
+                    found = binding(sibling)
+                    if found is not None:
+                        return found
+            current = parent
+        return candidate in self.scalar_parameters
 
     def lower(self, n, following):
         if n.type == "comment":
@@ -252,7 +301,12 @@ class SourcePlan:
                     ]
                     # An enclosing loop can restart this index before the mask
                     # ever reaches its reporting phase, even in a one-site plan.
-                    if not writes and not shadows and not self.breaks:
+                    if (
+                        not writes
+                        and not shadows
+                        and not self.breaks
+                        and self.local_scalar_index(n, candidate)
+                    ):
                         index = candidate
             self.loop_indices[point] = index
             condition = n.child_by_field_name("condition")

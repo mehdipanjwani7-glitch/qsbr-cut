@@ -61,6 +61,8 @@ Other stalled threads and opaque native comparisons remain outside the
 progress guarantee. The proposal does not close the broader issue.
 
 At submission the CLA bot requested a PSF Contributor License Agreement for
-the author email. This did not cause the closure described above.
+the author email. The author subsequently authorized and signed it on
+1 December 2026; the official dashboard confirmed success and no pending CLAs.
+The agreement does not reopen the PR or resolve the maintainer's objection.
 The current [PR checks](https://github.com/python/cpython/pull/162942/checks)
 are authoritative; no upstream approval or acceptance is claimed here.

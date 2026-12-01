@@ -31,6 +31,19 @@ refined proposal on a newer CPython base. The results below describe the
 original **v0.1.0** experiment. Its pinned generator does not produce the
 manually refined upstream variant.
 
+## Statement-boundary placement
+
+Current development adds a separate, bounded search over statement boundaries.
+It can choose a continuing path after early returns, or a shared point before
+an identity `continue`, rather than always instrumenting the loop entry.
+The generated six-function candidate is compiler-checked and replayable.
+Its cost score counts abstract prefixes; it does not predict real runtime cost.
+
+The checker also now refuses pointer parameters posing as scalar indices,
+and uses a private reporting budget when an index is nonlocal, static, or
+restarted by an enclosing loop. These corrections leave the original six
+pinned release plans unchanged. [Use the new generator and verifier](FRONTIER.md).
+
 ## Measured result
 
 On the tested macOS arm64 machine, an optimized, non-PGO CPython build
@@ -84,9 +97,9 @@ The source adapter alone is not a safe interface for patching arbitrary C.
 
 ## Validation
 
-* Twelve checker tests cover ownership failures, null paths, continued loops,
-  nested-loop budget resets (including a single selected inner site), invalid graphs and solver results compared with
-  exhaustive cycle cuts.
+* The current checker suite covers ownership failures, null paths, continued
+  loops, counter binding and nested resets, invalid graphs, optimal placement
+  replay, and emitted C executed against observable reporting stubs.
 * Six real-source plans replay successfully. Four corrupted artifacts are
   rejected, including a changed reporting interval with an updated digest.
 * A test-only native epoch probe observes progress in **0/160** calls

@@ -1,0 +1,15 @@
+{
+  "base_commit": "d0a6d4da5009a2faa47f4c0a8b5a60065f8b32b0",
+  "builds": {
+    "build-release": {
+      "sha256": "fa8bd6c9d7acc94488c1d4be7d7112e250ec35a44d542b85e30dc2f955a887d9",
+      "executable": "python.frontier.exe",
+      "version": "Python 3.16.0a2+dev free-threading build (heads/main-dirty:d0a6d4d, Dec  1 2026, 17:53:41) [Clang 21.0.0 (clang-2100.3.34.2)]"
+    },
+    "build-qsbr": {
+      "sha256": "c0cedeeb722d982da175b1276a5f80a0f2eaec4bcf812938ddbfd2963f2879d7",
+      "executable": "python.frontier.exe",
+      "version": "Python 3.16.0a2+dev free-threading build (heads/main-dirty:d0a6d4d, Dec  1 2026, 17:54:04) [Clang 21.0.0 (clang-2100.3.34.2)]"
+    }
+  }
+}

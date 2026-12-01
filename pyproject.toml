@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "qsbr-cut"
-version = "0.1.0"
+version = "0.2.0a1"
 description = "Experimental ownership-checked cooperative QSBR point placement for pinned CPython scans"
 readme = "README.md"
 requires-python = ">=3.12"
@@ -16,8 +16,11 @@ dependencies = ["z3-solver==5.4.1.0", "tree-sitter==0.27.0", "tree-sitter-c==0.2
 Repository = "https://github.com/mehdipanjwani7-glitch/qsbr-cut"
 Documentation = "https://github.com/mehdipanjwani7-glitch/qsbr-cut/blob/main/README.md"
 
+[project.scripts]
+qsbr-cut-frontier = "frontier_experiment:main"
+
 [tool.setuptools]
-py-modules = ["cut", "source_plan", "experiment", "verify"]
+py-modules = ["cut", "source_plan", "experiment", "verify", "frontier", "frontier_experiment"]
 
 [tool.ruff]
 line-length = 100

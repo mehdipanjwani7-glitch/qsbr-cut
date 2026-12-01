@@ -1,0 +1,77 @@
+{
+  "patch_sha256": "0f136363bd26bca4a08d1076e9b254cffe1ad99f814fefa96cd5d2382a00c68d",
+  "sources_sha256": {
+    "Objects/listobject.c": "01ce2edd54e3318d5c9fb143b0d676c8ece85fe1c25057293ef793c7ce8a0740",
+    "Objects/tupleobject.c": "dad24176199e05dbb4272e81ca58806cec030083b1c5f02fb8040cbfb866f354"
+  },
+  "base_commit": "d0a6d4da5009a2faa47f4c0a8b5a60065f8b32b0",
+  "builds": {
+    "build-release": {
+      "sha256": "69021f8a20d8a936903c898155087eb4eb71bc7109ec22141330807e6be129df",
+      "executable": "python.frontier.exe",
+      "version": "Python 3.16.0a2+dev free-threading build (heads/main-dirty:d0a6d4d, Dec  1 2026, 17:56:07) [Clang 21.0.0 (clang-2100.3.34.2)]"
+    },
+    "build-qsbr": {
+      "sha256": "2743f17e5b23b5a1ad7e1980dd01b6a3fb0d8970e859c3cdf27aeba510fb75e5",
+      "executable": "python.frontier.exe",
+      "version": "Python 3.16.0a2+dev free-threading build (heads/main-dirty:d0a6d4d, Dec  1 2026, 17:56:29) [Clang 21.0.0 (clang-2100.3.34.2)]"
+    }
+  },
+  "artifacts_sha256": {
+    "build-release-build.log": "71ef414f8474e5e6a71492b14d15c4372ea20f21a54b89a87878ac4702035318",
+    "build-qsbr-frontier-progress.json": "153f107a6977e43ceaa3ec12830274c32222ce2fd862574f32f2d1378f92b91c",
+    "build-qsbr-restore.log": "f4e031b709cd1917cec6f43e2acc773e5b265c5b72b032a62d3b808eeb8bf9f4",
+    "legacy-replay.log": "27641143f830e4d15706573b0420fe8308e4357be7e6926d84bb9b6f31ff9967",
+    "build-release-core-tests.log": "cc6d5f77921fc5e286fc4e2324479a4440c7842f1d2206e34174f8acdafdf430",
+    "build-qsbr-core-tests.log": "930c8ca24b9e4f55dd1769f8792f647af35a0898e117da57c1d928b75cf4d8b8",
+    "build-release-baseline-progress.json": "33f8bb8a52e72a1a1a395378b7f26df970895820ab00f09e9be9616931cf351e",
+    "checker-tests.log": "4645478c49e5013dcf9dbef882a5bed191e79b2b161f5b202c990421b58de56e",
+    "frontier-replay.log": "6848cbe923993e2b0aae0d11830fa25a60b7467e8a8eb03239e9334a6793ae19",
+    "build-release-restore.log": "71ef414f8474e5e6a71492b14d15c4372ea20f21a54b89a87878ac4702035318",
+    "build-release-frontier-progress.json": "512e391cd154030dfa7ba35e8910309d7dc5a64660542f9a60656db06128ec28",
+    "matrix.json": "153541afb15e5bcbe4395dde3979a331bbb153c2288f80b2b418d3b7b01692d3",
+    "build-release-baseline-behavior.log": "fd98c93f6eac7f1d9c31cecad98c28d3a4a4f35eec4b1d1296f1bee59647dce8",
+    "small-sequences.json": "29fef4ca519c307937c7fa08291205a6210cbcb0d573790258923dbc6363f9c6",
+    "build-release-frontier-behavior.log": "fd98c93f6eac7f1d9c31cecad98c28d3a4a4f35eec4b1d1296f1bee59647dce8",
+    "build-qsbr-baseline-progress.json": "552976f06b3db5f606a6c0060f25be7b21239662482a538f1bdc0e71fc713f0a",
+    "build-qsbr-build.log": "f4e031b709cd1917cec6f43e2acc773e5b265c5b72b032a62d3b808eeb8bf9f4",
+    "build-qsbr-frontier-behavior.log": "807e04c6be376460a35e5f16c848410aaff7c3c7fd40f4861c4b482739d7822f",
+    "build-qsbr-baseline-behavior.log": "3dc14cf3dd84b40b69dda84fa1b58e25b0925e0cd4c0d0d34df6e30bde0dd7b2",
+    "pre-header-order/build-release-build.log": "71ef414f8474e5e6a71492b14d15c4372ea20f21a54b89a87878ac4702035318",
+    "pre-header-order/build-qsbr-restore.log": "f4e031b709cd1917cec6f43e2acc773e5b265c5b72b032a62d3b808eeb8bf9f4",
+    "pre-header-order/build-release-core-tests.log": "609fc8e019a57098ab2c2b64c13f7059843e7140f3289c4d47f9c815ed5f9396",
+    "pre-header-order/build-qsbr-core-tests.log": "36ec597a1d30912bff96bf8dfca60440d66c9d986186bc73012b9d289eafb1e6",
+    "pre-header-order/build-release-restore.log": "71ef414f8474e5e6a71492b14d15c4372ea20f21a54b89a87878ac4702035318",
+    "pre-header-order/build-release-baseline-behavior.log": "fd98c93f6eac7f1d9c31cecad98c28d3a4a4f35eec4b1d1296f1bee59647dce8",
+    "pre-header-order/build-release-frontier-behavior.log": "be7c517e3562010e52091b286cbdb018326e80aab0088f8bc1e11f1aff54f295",
+    "pre-header-order/build-qsbr-build.log": "f4e031b709cd1917cec6f43e2acc773e5b265c5b72b032a62d3b808eeb8bf9f4",
+    "pre-header-order/build-qsbr-frontier-behavior.log": "48f65ea4debc672bcd9856a283caf2813d7163d34f7bc93f7738f1847a920412",
+    "pre-header-order/build-qsbr-baseline-behavior.log": "0d453e952087509aa6ea56134a755fd5a398681a386706ed8e60e4780db9b7a4",
+    "setup-attempt-1/build-release-build.log": "8d774e4fad19a9a020c5f70c04b7794a9cc180ad4217fd4db004da45faf795d9",
+    "setup-attempt-1/build-qsbr-restore.log": "49fa674cf82afb25e522516cf2c558689e4579383c610cc4b886647a6b2bf1fb",
+    "setup-attempt-1/build-release-restore.log": "8d774e4fad19a9a020c5f70c04b7794a9cc180ad4217fd4db004da45faf795d9",
+    "setup-attempt-1/build-release-baseline-behavior.log": "c1396223db457a3449060066f26501244eca63f3fa11f949290ce11648215d2f"
+  },
+  "configuration": {
+    "build-release": {
+      "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no'",
+      "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+      "CC": "gcc",
+      "Py_DEBUG": 0,
+      "Py_GIL_DISABLED": 1
+    },
+    "build-qsbr": {
+      "CONFIG_ARGS": "'--disable-gil' '--with-pydebug' '--without-static-libpython' '--with-ensurepip=no'",
+      "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -g -Og -Wall",
+      "CC": "gcc",
+      "Py_DEBUG": 1,
+      "Py_GIL_DISABLED": 1
+    }
+  },
+  "notes": [
+    "Original measured v0.1 executables and source files were preserved and restored after native validation.",
+    "No builds or test suites ran concurrently with the timing matrix; small-sequence and main matrices ran sequentially.",
+    "Local macOS arm64, Apple Clang 21, no PGO/LTO. Not a proof of arbitrary C safety or production performance.",
+    "The setup-attempt-1 and pre-header-order directories retain superseded harness and candidate results. Final results are the top-level files."
+  ]
+}

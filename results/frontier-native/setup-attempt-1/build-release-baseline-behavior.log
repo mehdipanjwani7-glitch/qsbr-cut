@@ -1,0 +1,7 @@
+WARN: Could not find the platform standard library directory! sys.exec_prefix is set to /Users/muhammadmehdi/Documents/Codex/2026-12-01/invention-lab.nosync/cpython-qsbr.nosync, is this correct?
+Traceback (most recent call last):
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-01/invention-lab.nosync/qsbr-cut/native_correctness.py", line 4, in <module>
+    import random
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-01/invention-lab.nosync/cpython-qsbr.nosync/Lib/random.py", line 53, in <module>
+    from math import log as _log, exp as _exp, pi as _pi, e as _e, ceil as _ceil
+ModuleNotFoundError: Standard library module 'math' was not found
