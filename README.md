@@ -18,6 +18,17 @@ check local reference lifetimes, choose sites covering the modeled loops,
 bind them to pinned source and actual compiler expansion, generate a patch,
 and measure the unchanged and modified interpreters doing identical work.
 
+## Upstream proposal
+
+[CPython PR #162942](https://github.com/python/cpython/pull/162942) is open for
+review, with maintainer edits enabled. It includes native regression tests,
+backedge placement for early-return paths, and an out-of-line thread-state
+getter that avoids eager TLS resolution in the tested Clang build.
+[Current validation](results/upstream-2026-12-01/manifest.json) covers the
+refined proposal on a newer CPython base. The results below describe the
+original **v0.1.0** experiment. Its pinned generator does not produce the
+manually refined upstream variant.
+
 ## Measured result
 
 On the tested macOS arm64 machine, an optimized, non-PGO CPython build
