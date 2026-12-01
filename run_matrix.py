@@ -243,7 +243,10 @@ def main():
                     }
                     if process.returncode == 0:
                         try:
-                            sample.update(json.loads(process.stdout))
+                            payload = json.loads(process.stdout)
+                            if not isinstance(payload, dict):
+                                raise ValueError("Native benchmark output must be a JSON object")
+                            sample.update(payload)
                         except (ValueError, TypeError) as exc:
                             sample["stdout"] = process.stdout
                             report["samples"].append(sample)

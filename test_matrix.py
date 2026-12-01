@@ -19,6 +19,7 @@ class MatrixQualificationTests(unittest.TestCase):
         for failure in (
             subprocess.TimeoutExpired("native_bench.py", 60, output="partial"),
             SimpleNamespace(returncode=0, stdout="not-json", stderr="diagnostic"),
+            SimpleNamespace(returncode=0, stdout="[]", stderr="diagnostic"),
         ):
             with self.subTest(failure=type(failure).__name__), tempfile.TemporaryDirectory() as tmp:
                 root = Path(tmp)
@@ -51,7 +52,7 @@ class MatrixQualificationTests(unittest.TestCase):
                 self.assertEqual(len(saved["samples"]), 1)
                 self.assertEqual(
                     saved["samples"][0]["stdout"],
-                    "partial" if isinstance(failure, BaseException) else "not-json",
+                    "partial" if isinstance(failure, BaseException) else failure.stdout,
                 )
 
     def report(self):
