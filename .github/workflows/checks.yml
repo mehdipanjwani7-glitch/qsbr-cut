@@ -31,3 +31,4 @@ jobs:
           git -C .local/cpython fetch --depth=1 https://github.com/python/cpython.git d0a6d4da5009a2faa47f4c0a8b5a60065f8b32b0
           .venv/bin/python verify.py .local/cpython results/generated/certificates.json
           .venv/bin/python integration_check.py .local/cpython results/release-generated/certificates.json
+          .venv/bin/python integration_check.py .local/cpython results/frontier-generated/certificates.json
