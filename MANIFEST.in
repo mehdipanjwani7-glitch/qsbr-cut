@@ -2,4 +2,5 @@ include FRONTIER.md DESIGN.md RELATED_WORK.md UPSTREAM_REVIEW.md CITATION.cff
 include test_*.py integration_check.py native_correctness.py
 include progress_probe.py progress_probe.c build_probe.py native_bench.py run_matrix.py
 recursive-include benchmarks *.py
+recursive-include licenses *.txt
 recursive-include results *.json *.patch *.log *.txt
