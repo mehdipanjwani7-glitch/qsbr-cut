@@ -6,6 +6,12 @@ said the proposal was premature with nothing actionable yet. It is not an
 accepted change. The repository preserves the proposal and its evidence;
 closure is not a validation of its safety or performance claims.
 
+A [later maintainer response](https://github.com/python/cpython/pull/162942#issuecomment-7326757691)
+requires human discussion before further work and explicitly declines
+autonomous agent contributions on this proposal. The PR remains closed;
+no replacement or repeated review request is being made.
+
+
 The later [runtime readiness review](RUNTIME_READINESS.md) records additional
 evidence defects, their corrections and the remaining caller-contract and
 design questions. It does not claim the closed proposal is now accepted.

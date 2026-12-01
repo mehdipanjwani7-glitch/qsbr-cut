@@ -114,12 +114,24 @@ dependencies, so tests for those extensions are skipped. Its optimized run
 also reports `test_warnings` changing `warnings.filters`, while returning
 SUCCESS. That is not a strict clean-environment CI pass. The unmodified
 [official CPython Tests workflow](https://github.com/mehdipanjwani7-glitch/cpython/actions/runs/46744495423)
-is therefore also running on the exact fork candidate, including the upstream
-dependency setup, CI test options, platform jobs and sanitizer jobs. Its
-outcome must be assessed separately; queued jobs provide no validation.
-Some mobile jobs have reported hosted macOS arm64 capacity failures before
-executing any steps. Those annotations are runner availability diagnostics,
-not a source or test failure; a job that never ran is not counted as passing.
+has now finished on the exact fork candidate, including the upstream
+dependency setup, CI test options, platform jobs and sanitizer jobs.
+Of 48 jobs, 39 succeeded, two were skipped, five were cancelled before any
+steps because hosted macOS arm64 runners were unavailable, and two failed:
+MSan and the final required-checks aggregator. ASan, UBSan and both TSan jobs
+passed. A cancelled job is not counted as passing.
+
+MSan failed in the existing external-inspection exact-location test:
+it sampled `(8, 8, 4, 8)`, while the assertion allows only
+`(7, 7, 4, 26)` or `(8, 8, 4, 22)`. The observed span corresponds to
+the `time` lookup before the sleep call. Source inspection suggests a race
+between readiness signalling and that next opcode, but **baseline
+reproduction has not been established**. The local test skips because the
+OS does not grant remote-debugging permission. No test has been changed or
+weakened to conceal the failure, and the full CI result is not green.
+The [job summary](results/native-qualification-2026-12-01/official-ci-result.json)
+and [MSan job log](results/native-qualification-2026-12-01/official-msan.log)
+preserve the result.
 
 The same warning-filter environment change reproduces under
 `--fail-env-changed test_warnings` on the unchanged and candidate optimized
@@ -151,6 +163,11 @@ compiler/platform coverage remain review questions. The contributor must be
 able to explain the implementation and evidence personally, as required by
 [CPython's AI guidelines](https://devguide.python.org/getting-started/ai-tools/).
 An agent-written claim of personal understanding cannot substitute for that.
+
+A [subsequent maintainer response](https://github.com/python/cpython/pull/162942#issuecomment-7326757691)
+explicitly declined autonomous agent work and required human discussion
+first. No replacement PR or further autonomous upstream follow-up is being
+made. More passing tests cannot resolve that contribution boundary.
 
 The existing PR stays closed. This review improves the evidence and its
 failure handling; it does not imply permission to repeat a declined proposal,

@@ -1,0 +1,323 @@
+{
+  "run_url": "https://github.com/mehdipanjwani7-glitch/cpython/actions/runs/46744495423",
+  "head": "eff3200025a1252bbc1e81b4f965aa9aa2271452",
+  "conclusion": "failure",
+  "jobs": [
+    {
+      "id": 142990366893,
+      "name": "Change detection / Create context from changed files",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 142990638339,
+      "name": "Check if Autoconf files are up to date",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 142990638492,
+      "name": "Check if generated files are up to date",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 142990638865,
+      "name": "Android (aarch64)",
+      "status": "completed",
+      "conclusion": "cancelled"
+    },
+    {
+      "id": 142990638885,
+      "name": "iOS",
+      "status": "completed",
+      "conclusion": "cancelled"
+    },
+    {
+      "id": 142990639012,
+      "name": "Hypothesis tests on Ubuntu",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 142990639085,
+      "name": "Android (x86_64)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 142990639172,
+      "name": "Cross build Linux",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 142990639272,
+      "name": "Ubuntu SSL tests (ubuntu-26.04, openssl, 3.4.8)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 142990639379,
+      "name": "Ubuntu SSL tests (ubuntu-26.04, aws-lc, 5.10.0)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 142990639383,
+      "name": "Ubuntu SSL tests (ubuntu-26.04, openssl, 4.0.3)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 142990639446,
+      "name": "Ubuntu SSL tests (ubuntu-26.04, openssl, 3.6.5)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 142990639456,
+      "name": "Ubuntu SSL tests (ubuntu-26.04, openssl, 1.1.1w)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 142990639466,
+      "name": "Ubuntu SSL tests (ubuntu-26.04, openssl, 3.5.9)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 142990639658,
+      "name": "iOS (free-threading)",
+      "status": "completed",
+      "conclusion": "cancelled"
+    },
+    {
+      "id": 142990639902,
+      "name": "C API Docs / Check if all C APIs are documented",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 142990640254,
+      "name": "Ubuntu (installed) / build, install and test",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 142990640364,
+      "name": "Emscripten / build and test",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 142990640418,
+      "name": "Lazy imports enabled / Run Tests with lazy_imports=all",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 142990640428,
+      "name": "WASI / build and test",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 142990641298,
+      "name": "macOS / build and test (macos-26)",
+      "status": "completed",
+      "conclusion": "cancelled"
+    },
+    {
+      "id": 142990641323,
+      "name": "macOS (free-threading) / build and test (macos-26)",
+      "status": "completed",
+      "conclusion": "cancelled"
+    },
+    {
+      "id": 142990641357,
+      "name": "Ubuntu / build and test (ubuntu-26.04)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 142990641418,
+      "name": "Ubuntu / build and test (ubuntu-26.04-arm)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 142990641463,
+      "name": "macOS / build and test (macos-26-intel)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 142990641547,
+      "name": "Ubuntu  (bolt) / build and test (ubuntu-26.04)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 142990641559,
+      "name": "Windows (free-threading) / Build and test (x64, switch-case)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 142990641745,
+      "name": "Windows / Build and test (arm64, switch-case)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 142990641746,
+      "name": "Windows (free-threading) / Build and test (x64, tail-call)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 142990641781,
+      "name": "Windows (free-threading) / Build and test (arm64, tail-call)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 142990641785,
+      "name": "Ubuntu (free-threading) / build and test (ubuntu-26.04-arm)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 142990641814,
+      "name": "Windows / Build and test (arm64, tail-call)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 142990641817,
+      "name": "Windows / Build and test (Win32, switch-case)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 142990641843,
+      "name": "Ubuntu (free-threading) / build and test (ubuntu-26.04)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 142990641950,
+      "name": "Windows / Build and test (x64, tail-call)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 142990642113,
+      "name": "Windows / Build and test (x64, switch-case)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 142990642118,
+      "name": "Sanitizers / ASan",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 142990642330,
+      "name": "Windows (free-threading) / Build and test (arm64, switch-case)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 142990642341,
+      "name": "Sanitizers / TSan",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 142990642436,
+      "name": "CIFuzz${{ '' }}",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 142990642512,
+      "name": "Docs / Doctest",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 142990642516,
+      "name": "Sanitizers / TSan (free-threading)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 142990642522,
+      "name": "Sanitizers / UBSan",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 142990642529,
+      "name": "Sanitizers / MSan",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 142990642597,
+      "name": "Docs / Check EPUB",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 142990642666,
+      "name": "Docs / Docs",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 142991952515,
+      "name": "Docs / Check for removed HTML IDs",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 143019960948,
+      "name": "All required checks pass",
+      "status": "completed",
+      "conclusion": "failure"
+    }
+  ],
+  "failure": {
+    "job": 142990642529,
+    "test": "test.test_external_inspection.TestGetStackTrace.test_location_tuple_exact_values",
+    "actual": [
+      8,
+      8,
+      4,
+      8
+    ],
+    "accepted": [
+      [
+        7,
+        7,
+        4,
+        26
+      ],
+      [
+        8,
+        8,
+        4,
+        22
+      ]
+    ],
+    "baseline_reproduction": "not established; local remote-inspection test skipped for missing OS debugging permission",
+    "diagnosis": "Source inspection suggests readiness signalling can race the next opcode. Not established as independent of the runtime patch. No test changed to conceal failure."
+  },
+  "maintainer_response": "https://github.com/python/cpython/pull/162942#issuecomment-7326757691",
+  "upstream_action": "No replacement PR or autonomous upstream follow-up; maintainer requires human discussion first."
+}

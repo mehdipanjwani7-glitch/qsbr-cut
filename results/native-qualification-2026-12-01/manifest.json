@@ -14,7 +14,7 @@
     "The 50% memory-reduction requirement was selected before the new qualification runs, after the older research matrices existed. It is not a CPython criterion.",
     "No concurrent builds/tests ran during the local timing matrix. Linux jobs ran on remote hosted runners.",
     "This audit does not overturn the upstream decision that the proposal is premature.",
-    "Initial Linux default-suite SUCCESS is not a strict clean-environment result: optional extensions are missing and test_warnings changes warnings.filters. Official upstream CI is being assessed separately."
+    "Initial Linux default-suite SUCCESS is not a strict clean-environment result: optional extensions are missing and test_warnings changes warnings.filters. Official upstream CI completed with an unresolved MSan assertion failure; see official-ci-result.json."
   ],
   "artifacts_sha256": {
     "progress-candidate.json": "5beccb2cd8e9bb0b4de781ecea840346eff1cbeb9a25330b1eddfd574f037c02",
@@ -46,7 +46,9 @@
     "native-behavior-manifest.json": "054ffba4c6014e5113a9b9bc2d1a67cd70aa6b322db1a427abe316bcec095182",
     "source-replay.log": "27641143f830e4d15706573b0420fe8308e4357be7e6926d84bb9b6f31ff9967",
     "linux-free-optimized.log": "5f018d11e6d6afe02ab62948902722bda561de303c964246f9eef1ee3cd12443",
-    "checker-final.log": "f1d67da42c2937dcccdf54f9b4ddd8dae4489823d305f6ee1382369b8ce21c2d"
+    "checker-final.log": "f1d67da42c2937dcccdf54f9b4ddd8dae4489823d305f6ee1382369b8ce21c2d",
+    "official-ci-result.json": "6aa1eb90ca9c23afcb1137482dd944d3dec776ce99509aa9442e97e4923444de",
+    "official-msan.log": "436452c39a4a45c232a207ead481cbe4c5d2b26b83ff28f28819312eab7ca129"
   },
   "measurement_driver_commit": "d05105e444e330d54dafbd6d1fcbb4be61e4a646",
   "checker_fix_commit": "7c61d34b980292fe4fdd444021f595be94bf6a53",
@@ -54,7 +56,9 @@
   "cpython_standard_lint": "https://github.com/mehdipanjwani7-glitch/qsbr-cut/actions/runs/46742912512",
   "cpython_standard_lint_status": "success",
   "official_cpython_ci_run": "https://github.com/mehdipanjwani7-glitch/cpython/actions/runs/46744495423",
-  "official_cpython_ci_status": "in progress; do not infer success",
+  "official_cpython_ci_status": "completed FAILURE: 39 success, 2 skipped, 5 runner-capacity cancellations, MSan test assertion failure and required-checks aggregator failure; 48 jobs total",
   "qualifier_replay_commit": "f8638e48a603126b6b56ee78d0e450a839831e0a",
-  "scope_question": "https://github.com/python/cpython/pull/162942#issuecomment-7325746451"
+  "scope_question": "https://github.com/python/cpython/pull/162942#issuecomment-7325746451",
+  "maintainer_response": "https://github.com/python/cpython/pull/162942#issuecomment-7326757691",
+  "upstream_action": "No replacement PR or autonomous upstream follow-up; maintainer requires human discussion first."
 }
