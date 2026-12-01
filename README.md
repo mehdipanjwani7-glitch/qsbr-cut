@@ -20,8 +20,10 @@ and measure the unchanged and modified interpreters doing identical work.
 
 ## Upstream proposal
 
-[CPython PR #162942](https://github.com/python/cpython/pull/162942) is open for
-review, with maintainer edits enabled. It includes native regression tests,
+[CPython PR #162942](https://github.com/python/cpython/pull/162942) was closed.
+The project flagged its AI-use guidelines, and a maintainer said the proposal
+was premature with nothing actionable yet. No acceptance is claimed.
+The proposed patch includes native regression tests,
 backedge placement for early-return paths, and an out-of-line thread-state
 getter that avoids eager TLS resolution in the tested Clang build.
 [Current validation](results/upstream-2026-12-01/manifest.json) covers the
@@ -82,8 +84,8 @@ The source adapter alone is not a safe interface for patching arbitrary C.
 
 ## Validation
 
-* Eleven checker tests cover ownership failures, null paths, continued loops,
-  nested-loop budget resets, invalid graphs and solver results compared with
+* Twelve checker tests cover ownership failures, null paths, continued loops,
+  nested-loop budget resets (including a single selected inner site), invalid graphs and solver results compared with
   exhaustive cycle cuts.
 * Six real-source plans replay successfully. Four corrupted artifacts are
   rejected, including a changed reporting interval with an updated digest.

@@ -40,11 +40,12 @@
     "Final benchmarks are fresh-process paired runs on macOS arm64, without PGO/LTO",
     "Superseded variants are exploratory, with binary identities retained; complete source provenance was not captured for every intermediate variant",
     "Checkout paths in test logs were replaced; test outcomes were not changed",
-    "The v0.1.0 source checker remains pinned to its original revision and does not generate this manually refined upstream patch"
+    "The v0.1.0 source checker remains pinned to its original revision and does not generate this manually refined upstream patch",
+    "The fork candidate adds only a NEWS directory rename after the benchmarked source commit; all four runtime/test file Git blobs are identical. The closed PR did not advance to this fork head."
   ],
   "artifacts_sha256": {
     "superseded-loop-entry-small-sequences.json": "a52644c591c260209d1a2c068bedfa67e389108d2fc9018743961c38099e2618",
-    "upstream.patch": "2d5cb252a122b7cf6cd9a609ae43ba559a64b664decac124d721f77325b7feb9",
+    "upstream.patch": "dcc23501cbaf3f7f4a59b81e1d4ef688942eaa9ad325ae718250daaafc7a9a98",
     "superseded-loop-entry-matrix.json": "106ea4d0c39aba0ce0dcb426b6ac1ee98b4ac4dd9c97125c9c308ca0863ebd5d",
     "gil-debug-tests.log": "597fbcde34193e169074e058e3e5c9b607d501980ac568f147ceff7f631a12a5",
     "free-threaded-debug-tests.log": "41a19b0894c6f7ea27c8c4acc350988d84dab4142dcc79c29d246535987c1ed8",
@@ -55,6 +56,15 @@
     "free-threaded-optimized-tests.log": "c3a5f5ae2e62d9d79daab0c3d13297097165e0fd7dd5824bb7d564a1021ea626",
     "tuple-contains-arm64.txt": "b8a9fed448edd163ec5e98276c230307ea19c1772ab916b234f894ff1bbe03d2",
     "superseded-inline-tls-final-optimized-matrix.json": "02738f7938f8884868574b96a40784f5d14ac33cf49212e115d45e410838df8f",
-    "final-optimized-matrix.json": "67a0d4edbeabc20815d2015d7706add37d3580fb800d6ad34f45f058d97c29b7"
+    "final-optimized-matrix.json": "67a0d4edbeabc20815d2015d7706add37d3580fb800d6ad34f45f058d97c29b7",
+    "initial-submission.patch": "2d5cb252a122b7cf6cd9a609ae43ba559a64b664decac124d721f77325b7feb9"
+  },
+  "fork_candidate_head": "eff3200025a1252bbc1e81b4f965aa9aa2271452",
+  "upstream_pr": {
+    "url": "https://github.com/python/cpython/pull/162942",
+    "state": "closed",
+    "reviewed_head": "15cc191e7056e74b44624e969d5257335967d1ed",
+    "closed_at": "2026-12-01T17:26:44Z",
+    "reason": "AI guidelines flagged; maintainer states proposal premature and nothing actionable yet"
   }
 }

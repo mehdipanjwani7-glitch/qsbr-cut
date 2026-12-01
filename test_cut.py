@@ -121,6 +121,25 @@ class SourceTests(unittest.TestCase):
         self.assertEqual(set(cert["reused_monotone_loop_indices"].values()), {None})
         self.assertEqual(sum("++_qsbr_cut_budget" in s for _, s in edits), 2)
 
+    def test_single_inner_point_cannot_reuse_a_restarted_index(self):
+        text = """static int list_probe(PyObject *self, PyObject *value) {
+        for(Py_ssize_t i=0;;i++) {
+            for(Py_ssize_t j=1;;j++) { break; }
+        }
+        }"""
+        source = SourcePlan(text, "list_probe")
+        inner = next(
+            i
+            for i, node in enumerate(source.nodes)
+            if node.poll_allowed and node.anchor == text.index("{ break;") + 1
+        )
+        # This single site cuts the outer cycle, but j is always one there.
+        # A mask of j would never report, regardless of how often it is visited.
+        edits, cert = source.edits(selected_points=[inner])
+        self.assertEqual(cert["reused_monotone_loop_indices"], {str(inner): None})
+        self.assertTrue(any("uint32_t _qsbr_cut_budget" in s for _, s in edits))
+        self.assertEqual(sum("++_qsbr_cut_budget" in s for _, s in edits), 1)
+
 
 if __name__ == "__main__":
     unittest.main()

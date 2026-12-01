@@ -250,7 +250,9 @@ class SourcePlan:
                             if y.type in {"identifier", "init_declarator", "pointer_declarator"}
                         )
                     ]
-                    if not writes and not shadows:
+                    # An enclosing loop can restart this index before the mask
+                    # ever reaches its reporting phase, even in a one-site plan.
+                    if not writes and not shadows and not self.breaks:
                         index = candidate
             self.loop_indices[point] = index
             condition = n.child_by_field_name("condition")

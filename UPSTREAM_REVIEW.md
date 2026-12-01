@@ -1,7 +1,10 @@
 # CPython proposal and review focus
 
-**[PR #162942](https://github.com/python/cpython/pull/162942) is open and ready
-for review. Maintainer edits are enabled.**
+**[PR #162942](https://github.com/python/cpython/pull/162942) was closed on
+1 December 2026.** The project flagged its AI-use guidelines, and a maintainer
+said the proposal was premature with nothing actionable yet. It is not an
+accepted change. The repository preserves the proposal and its evidence;
+closure is not a validation of its safety or performance claims.
 
 Author: Muhammad Mehdi. Codex assisted with implementation, technical review
 and the supporting test/benchmark scripts. The account owner confirmed review
@@ -19,7 +22,12 @@ resolution off short paths in the tested Clang build.
 
 The source is based on `ce50df41e3b9aa68b10bbe49cbb57382d6201ec8`.
 The submitted commit is `15cc191e7056e74b44624e969d5257335967d1ed`.
-See the [full five-file patch](results/upstream-2026-12-01/upstream.patch).
+The fork candidate `eff3200025a1252bbc1e81b4f965aa9aa2271452` additionally renames the NEWS
+directory to `Core_and_Builtins`. The four runtime/test file blobs are
+identical to the benchmarked commit; no measurements were repeated for this
+metadata-only change. The closed PR did not advance to this fork head.
+See the [current fork patch](results/upstream-2026-12-01/upstream.patch) and
+[initial submission](results/upstream-2026-12-01/initial-submission.patch).
 The v0.1.0 generator remains pinned to its original revision and loop-entry
 variant; it does not generate this hand-refined proposal.
 
@@ -53,6 +61,6 @@ Other stalled threads and opaque native comparisons remain outside the
 progress guarantee. The proposal does not close the broader issue.
 
 At submission the CLA bot requested a PSF Contributor License Agreement for
-the author email. Upstream tests are running, and maintainer review is pending.
+the author email. This did not cause the closure described above.
 The current [PR checks](https://github.com/python/cpython/pull/162942/checks)
 are authoritative; no upstream approval or acceptance is claimed here.
