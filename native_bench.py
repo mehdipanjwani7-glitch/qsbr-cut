@@ -82,6 +82,8 @@ def memory(a):
         "peak_mib": rss(),
         "incremental_peak_mib": rss() - before,
         "scan_seconds": (finished - began) / 1e9,
+        "scan_began_ns": began,
+        "scan_finished_ns": finished,
         "retired_array_payload_mib": 2 * a.batch * a.rounds * 8 / 2**20,
         "both_workers_finished_during_scan": all(o["finished_ns"] < finished for o in observations),
         "workers": observations,
@@ -114,12 +116,26 @@ if __name__ == "__main__":
     if a.mode == "memory" and 2 * a.batch * a.rounds * 8 > 128 * 2**20:
         p.error("Retirement budget exceeds 128 MiB")
     result = (memory if a.mode == "memory" else performance)(a)
+    # Query after measuring: configuration imports must not inflate measured RSS.
+    import sysconfig
+
     print(
         json.dumps(
             {
                 "config": vars(a),
                 "python": sys.version,
                 "gil_enabled": sys._is_gil_enabled(),
+                "build": {
+                    key: sysconfig.get_config_var(key)
+                    for key in (
+                        "Py_GIL_DISABLED",
+                        "Py_DEBUG",
+                        "CONFIG_ARGS",
+                        "CC",
+                        "CFLAGS",
+                        "LDFLAGS",
+                    )
+                },
                 "result": result,
             }
         )
