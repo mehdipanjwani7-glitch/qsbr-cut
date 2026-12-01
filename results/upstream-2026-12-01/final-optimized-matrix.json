@@ -1,0 +1,5547 @@
+{
+  "protocol": {
+    "memory": "Fixed 64 MiB total array payload, two workers, 8M-element scan; both workers must complete within scan",
+    "performance": "Five measured scans after three warmups per fresh process, 256 and 1M elements",
+    "order": "Baseline first on even trials; patched first on odd trials",
+    "predeclared_maximum_large_scan_slowdown_percent": 10,
+    "interpretation": "Local build and machine only; no enterprise or wall-time/RSS bound"
+  },
+  "machine": "macOS-27.0.1-arm64-arm-64bit",
+  "samples": [
+    {
+      "trial": 0,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "list",
+        "operation": "contains",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "before_peak_mib": 81.65625,
+        "peak_mib": 178.53125,
+        "incremental_peak_mib": 96.875,
+        "scan_seconds": 0.07409175,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 14796742060291,
+            "finished_ns": 14796772113791,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 14796742051333,
+            "finished_ns": 14796772516958,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 0,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "list",
+        "operation": "contains",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "before_peak_mib": 81.609375,
+        "peak_mib": 87.625,
+        "incremental_peak_mib": 6.015625,
+        "scan_seconds": 0.073369542,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 14796885333333,
+            "finished_ns": 14796893021666,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 14796885354500,
+            "finished_ns": 14796893223416,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 0,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "contains",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          2.625e-06,
+          2.709e-06,
+          2.417e-06,
+          2.375e-06,
+          2.375e-06
+        ],
+        "median_seconds": 2.417e-06
+      }
+    },
+    {
+      "trial": 0,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "contains",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          2.917e-06,
+          2.875e-06,
+          2.709e-06,
+          2.583e-06,
+          2.458e-06
+        ],
+        "median_seconds": 2.709e-06
+      }
+    },
+    {
+      "trial": 0,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "contains",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          0.008849334,
+          0.008691833,
+          0.008792084,
+          0.00872275,
+          0.008842292
+        ],
+        "median_seconds": 0.008792084
+      }
+    },
+    {
+      "trial": 0,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "contains",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          0.009086291,
+          0.009225,
+          0.0089725,
+          0.008971541,
+          0.009203042
+        ],
+        "median_seconds": 0.009086291
+      }
+    },
+    {
+      "trial": 0,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "list",
+        "operation": "index",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "before_peak_mib": 81.625,
+        "peak_mib": 178.53125,
+        "incremental_peak_mib": 96.90625,
+        "scan_seconds": 0.076371792,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 14797304570125,
+            "finished_ns": 14797320301166,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 14797304587208,
+            "finished_ns": 14797321399958,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 0,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "list",
+        "operation": "index",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "before_peak_mib": 81.578125,
+        "peak_mib": 87.6875,
+        "incremental_peak_mib": 6.109375,
+        "scan_seconds": 0.075656209,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 14797446354666,
+            "finished_ns": 14797454336833,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 14797446379666,
+            "finished_ns": 14797454801791,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 0,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "index",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          3.125e-06,
+          3e-06,
+          2.709e-06,
+          2.709e-06,
+          2.625e-06
+        ],
+        "median_seconds": 2.709e-06
+      }
+    },
+    {
+      "trial": 0,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "index",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          3.125e-06,
+          3.042e-06,
+          2.75e-06,
+          2.708e-06,
+          2.708e-06
+        ],
+        "median_seconds": 2.75e-06
+      }
+    },
+    {
+      "trial": 0,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "index",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          0.009259666,
+          0.00911725,
+          0.009217084,
+          0.009119542,
+          0.009222042
+        ],
+        "median_seconds": 0.009217084
+      }
+    },
+    {
+      "trial": 0,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "index",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          0.009361208,
+          0.009387708,
+          0.009341083,
+          0.009482334,
+          0.009250041
+        ],
+        "median_seconds": 0.009361208
+      }
+    },
+    {
+      "trial": 0,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "list",
+        "operation": "count",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "before_peak_mib": 81.609375,
+        "peak_mib": 178.5,
+        "incremental_peak_mib": 96.890625,
+        "scan_seconds": 0.075431625,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 14797870133250,
+            "finished_ns": 14797885166083,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 14797870127333,
+            "finished_ns": 14797886459291,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 0,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "list",
+        "operation": "count",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "before_peak_mib": 81.609375,
+        "peak_mib": 87.25,
+        "incremental_peak_mib": 5.640625,
+        "scan_seconds": 0.075256791,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 14798007159041,
+            "finished_ns": 14798015128208,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 14798007194750,
+            "finished_ns": 14798015171708,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 0,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "count",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          2.834e-06,
+          2.75e-06,
+          2.5e-06,
+          2.416e-06,
+          2.458e-06
+        ],
+        "median_seconds": 2.5e-06
+      }
+    },
+    {
+      "trial": 0,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "count",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          2.792e-06,
+          2.75e-06,
+          2.583e-06,
+          2.5e-06,
+          2.5e-06
+        ],
+        "median_seconds": 2.583e-06
+      }
+    },
+    {
+      "trial": 0,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "count",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          0.009261041,
+          0.009284125,
+          0.009273958,
+          0.00922625,
+          0.009425542
+        ],
+        "median_seconds": 0.009273958
+      }
+    },
+    {
+      "trial": 0,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "count",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          0.00950225,
+          0.009445,
+          0.009271,
+          0.009367875,
+          0.009285958
+        ],
+        "median_seconds": 0.009367875
+      }
+    },
+    {
+      "trial": 0,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "before_peak_mib": 81.703125,
+        "peak_mib": 178.59375,
+        "incremental_peak_mib": 96.890625,
+        "scan_seconds": 0.058180625,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 14798425450416,
+            "finished_ns": 14798439338000,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 14798425459375,
+            "finished_ns": 14798442098166,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 0,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "before_peak_mib": 81.640625,
+        "peak_mib": 87.734375,
+        "incremental_peak_mib": 6.09375,
+        "scan_seconds": 0.059626625,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 14798539355291,
+            "finished_ns": 14798547314166,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 14798539351541,
+            "finished_ns": 14798547332166,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 0,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          2.25e-06,
+          2.25e-06,
+          1.958e-06,
+          1.917e-06,
+          1.875e-06
+        ],
+        "median_seconds": 1.958e-06
+      }
+    },
+    {
+      "trial": 0,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          2.292e-06,
+          2.291e-06,
+          2.125e-06,
+          2.042e-06,
+          1.959e-06
+        ],
+        "median_seconds": 2.125e-06
+      }
+    },
+    {
+      "trial": 0,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          0.007213792,
+          0.007053334,
+          0.007167666,
+          0.007054541,
+          0.007190833
+        ],
+        "median_seconds": 0.007167666
+      }
+    },
+    {
+      "trial": 0,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          0.007394791,
+          0.007619625,
+          0.007210333,
+          0.007455542,
+          0.007345458
+        ],
+        "median_seconds": 0.007394791
+      }
+    },
+    {
+      "trial": 0,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "tuple",
+        "operation": "index",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "before_peak_mib": 81.640625,
+        "peak_mib": 178.515625,
+        "incremental_peak_mib": 96.875,
+        "scan_seconds": 0.060096625,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 14798908695583,
+            "finished_ns": 14798923776458,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 14798908702583,
+            "finished_ns": 14798924854458,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 0,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "tuple",
+        "operation": "index",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "before_peak_mib": 81.640625,
+        "peak_mib": 87.734375,
+        "incremental_peak_mib": 6.09375,
+        "scan_seconds": 0.060002875,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 14799022447750,
+            "finished_ns": 14799030371458,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 14799022441458,
+            "finished_ns": 14799030468083,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 0,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "index",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          2.458e-06,
+          2.5e-06,
+          2.25e-06,
+          2.166e-06,
+          2.208e-06
+        ],
+        "median_seconds": 2.25e-06
+      }
+    },
+    {
+      "trial": 0,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "index",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          2.625e-06,
+          2.625e-06,
+          2.292e-06,
+          2.25e-06,
+          2.208e-06
+        ],
+        "median_seconds": 2.292e-06
+      }
+    },
+    {
+      "trial": 0,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "index",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          0.0074225,
+          0.007350375,
+          0.007486709,
+          0.007359,
+          0.007462375
+        ],
+        "median_seconds": 0.0074225
+      }
+    },
+    {
+      "trial": 0,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "index",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          0.007426,
+          0.007340458,
+          0.007607625,
+          0.0074565,
+          0.007454833
+        ],
+        "median_seconds": 0.007454833
+      }
+    },
+    {
+      "trial": 0,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "tuple",
+        "operation": "count",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "before_peak_mib": 81.609375,
+        "peak_mib": 178.484375,
+        "incremental_peak_mib": 96.875,
+        "scan_seconds": 0.062608,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 14799396319708,
+            "finished_ns": 14799413312000,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 14799396325541,
+            "finished_ns": 14799413617208,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 0,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "tuple",
+        "operation": "count",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "before_peak_mib": 81.703125,
+        "peak_mib": 87.796875,
+        "incremental_peak_mib": 6.09375,
+        "scan_seconds": 0.06080625,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 14799515732416,
+            "finished_ns": 14799524338125,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 14799515736750,
+            "finished_ns": 14799524408958,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 0,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "count",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          2.459e-06,
+          2.416e-06,
+          2.167e-06,
+          2.083e-06,
+          2.084e-06
+        ],
+        "median_seconds": 2.167e-06
+      }
+    },
+    {
+      "trial": 0,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "count",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          2.375e-06,
+          2.291e-06,
+          2.042e-06,
+          2e-06,
+          2e-06
+        ],
+        "median_seconds": 2.042e-06
+      }
+    },
+    {
+      "trial": 0,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "count",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          0.00738075,
+          0.007287584,
+          0.007198792,
+          0.007269084,
+          0.007196667
+        ],
+        "median_seconds": 0.007269084
+      }
+    },
+    {
+      "trial": 0,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "count",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          0.007419917,
+          0.00754625,
+          0.007410625,
+          0.007647833,
+          0.007469834
+        ],
+        "median_seconds": 0.007469834
+      }
+    },
+    {
+      "trial": 1,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "list",
+        "operation": "contains",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "before_peak_mib": 81.78125,
+        "peak_mib": 87.875,
+        "incremental_peak_mib": 6.09375,
+        "scan_seconds": 0.073407709,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 14799896503625,
+            "finished_ns": 14799904895875,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 14799896510500,
+            "finished_ns": 14799905206958,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 1,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "list",
+        "operation": "contains",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "before_peak_mib": 81.703125,
+        "peak_mib": 178.59375,
+        "incremental_peak_mib": 96.890625,
+        "scan_seconds": 0.071807625,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 14800028584041,
+            "finished_ns": 14800044846833,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 14800028614125,
+            "finished_ns": 14800044857083,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 1,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "contains",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          2.667e-06,
+          2.75e-06,
+          2.459e-06,
+          2.417e-06,
+          2.417e-06
+        ],
+        "median_seconds": 2.459e-06
+      }
+    },
+    {
+      "trial": 1,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "contains",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          2.709e-06,
+          2.667e-06,
+          2.417e-06,
+          2.333e-06,
+          2.333e-06
+        ],
+        "median_seconds": 2.417e-06
+      }
+    },
+    {
+      "trial": 1,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "contains",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          0.009114416,
+          0.00903,
+          0.00910375,
+          0.009034166,
+          0.0092135
+        ],
+        "median_seconds": 0.00910375
+      }
+    },
+    {
+      "trial": 1,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "contains",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          0.008703542,
+          0.00888575,
+          0.008710958,
+          0.008780791,
+          0.008701
+        ],
+        "median_seconds": 0.008710958
+      }
+    },
+    {
+      "trial": 1,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "list",
+        "operation": "index",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "before_peak_mib": 81.671875,
+        "peak_mib": 87.765625,
+        "incremental_peak_mib": 6.09375,
+        "scan_seconds": 0.075569958,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 14800451173875,
+            "finished_ns": 14800458974291,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 14800451191000,
+            "finished_ns": 14800459279958,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 1,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "list",
+        "operation": "index",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "before_peak_mib": 81.65625,
+        "peak_mib": 178.546875,
+        "incremental_peak_mib": 96.890625,
+        "scan_seconds": 0.073959875,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 14800585861541,
+            "finished_ns": 14800600261750,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 14800585856416,
+            "finished_ns": 14800601865125,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 1,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "index",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          3e-06,
+          3e-06,
+          2.666e-06,
+          2.667e-06,
+          2.625e-06
+        ],
+        "median_seconds": 2.667e-06
+      }
+    },
+    {
+      "trial": 1,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "index",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          3e-06,
+          3e-06,
+          2.75e-06,
+          2.708e-06,
+          2.667e-06
+        ],
+        "median_seconds": 2.75e-06
+      }
+    },
+    {
+      "trial": 1,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "index",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          0.009332708,
+          0.009452166,
+          0.009414083,
+          0.009565125,
+          0.009439291
+        ],
+        "median_seconds": 0.009439291
+      }
+    },
+    {
+      "trial": 1,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "index",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          0.009384667,
+          0.009235083,
+          0.009125708,
+          0.009203083,
+          0.009096084
+        ],
+        "median_seconds": 0.009203083
+      }
+    },
+    {
+      "trial": 1,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "list",
+        "operation": "count",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "before_peak_mib": 81.640625,
+        "peak_mib": 87.75,
+        "incremental_peak_mib": 6.109375,
+        "scan_seconds": 0.075205334,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 14801016965291,
+            "finished_ns": 14801024916041,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 14801016951541,
+            "finished_ns": 14801025167250,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 1,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "list",
+        "operation": "count",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "before_peak_mib": 81.671875,
+        "peak_mib": 178.5625,
+        "incremental_peak_mib": 96.890625,
+        "scan_seconds": 0.077831584,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 14801152001333,
+            "finished_ns": 14801168586041,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 14801151996583,
+            "finished_ns": 14801169554666,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 1,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "count",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          2.791e-06,
+          2.75e-06,
+          2.5e-06,
+          2.458e-06,
+          2.459e-06
+        ],
+        "median_seconds": 2.5e-06
+      }
+    },
+    {
+      "trial": 1,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "count",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          2.917e-06,
+          2.834e-06,
+          2.5e-06,
+          2.5e-06,
+          2.458e-06
+        ],
+        "median_seconds": 2.5e-06
+      }
+    },
+    {
+      "trial": 1,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "count",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          0.009503167,
+          0.009265583,
+          0.00941775,
+          0.009328166,
+          0.009342167
+        ],
+        "median_seconds": 0.009342167
+      }
+    },
+    {
+      "trial": 1,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "count",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          0.009323583,
+          0.00930275,
+          0.009456041,
+          0.009274708,
+          0.009382791
+        ],
+        "median_seconds": 0.009323583
+      }
+    },
+    {
+      "trial": 1,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "before_peak_mib": 81.65625,
+        "peak_mib": 87.765625,
+        "incremental_peak_mib": 6.109375,
+        "scan_seconds": 0.059604375,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 14801584682375,
+            "finished_ns": 14801592580375,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 14801584652416,
+            "finished_ns": 14801592732958,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 1,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "before_peak_mib": 81.671875,
+        "peak_mib": 178.546875,
+        "incremental_peak_mib": 96.875,
+        "scan_seconds": 0.057806959,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 14801696604125,
+            "finished_ns": 14801711150375,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 14801696614625,
+            "finished_ns": 14801712615291,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 1,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          2.375e-06,
+          2.375e-06,
+          2.083e-06,
+          2.041e-06,
+          2.042e-06
+        ],
+        "median_seconds": 2.083e-06
+      }
+    },
+    {
+      "trial": 1,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          2.209e-06,
+          2.292e-06,
+          2e-06,
+          1.875e-06,
+          1.917e-06
+        ],
+        "median_seconds": 2e-06
+      }
+    },
+    {
+      "trial": 1,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          0.007491708,
+          0.007401542,
+          0.007345042,
+          0.00743875,
+          0.007346333
+        ],
+        "median_seconds": 0.007401542
+      }
+    },
+    {
+      "trial": 1,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          0.007053875,
+          0.007218,
+          0.007063541,
+          0.00710725,
+          0.007117125
+        ],
+        "median_seconds": 0.00710725
+      }
+    },
+    {
+      "trial": 1,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "tuple",
+        "operation": "index",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "before_peak_mib": 81.625,
+        "peak_mib": 87.71875,
+        "incremental_peak_mib": 6.09375,
+        "scan_seconds": 0.060126917,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 14802071401833,
+            "finished_ns": 14802079322791,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 14802071414250,
+            "finished_ns": 14802079502666,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 1,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "tuple",
+        "operation": "index",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "before_peak_mib": 81.65625,
+        "peak_mib": 178.546875,
+        "incremental_peak_mib": 96.890625,
+        "scan_seconds": 0.060202333,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 14802183867875,
+            "finished_ns": 14802199922666,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 14802183894000,
+            "finished_ns": 14802200329166,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 1,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "index",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          2.625e-06,
+          2.5e-06,
+          2.292e-06,
+          2.209e-06,
+          2.208e-06
+        ],
+        "median_seconds": 2.292e-06
+      }
+    },
+    {
+      "trial": 1,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "index",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          2.833e-06,
+          2.542e-06,
+          2.208e-06,
+          2.208e-06,
+          2.208e-06
+        ],
+        "median_seconds": 2.208e-06
+      }
+    },
+    {
+      "trial": 1,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "index",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          0.007410208,
+          0.007629375,
+          0.007415416,
+          0.007514333,
+          0.007412333
+        ],
+        "median_seconds": 0.007415416
+      }
+    },
+    {
+      "trial": 1,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "index",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          0.007420042,
+          0.007387292,
+          0.007438333,
+          0.0073455,
+          0.007515959
+        ],
+        "median_seconds": 0.007420042
+      }
+    },
+    {
+      "trial": 1,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "tuple",
+        "operation": "count",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "before_peak_mib": 81.578125,
+        "peak_mib": 87.6875,
+        "incremental_peak_mib": 6.109375,
+        "scan_seconds": 0.060259958,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 14802568502958,
+            "finished_ns": 14802576218208,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 14802568532958,
+            "finished_ns": 14802576509500,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 1,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "tuple",
+        "operation": "count",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "before_peak_mib": 81.65625,
+        "peak_mib": 178.546875,
+        "incremental_peak_mib": 96.890625,
+        "scan_seconds": 0.058945375,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 14802681430375,
+            "finished_ns": 14802696074791,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 14802681427625,
+            "finished_ns": 14802697611375,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 1,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "count",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          2.333e-06,
+          2.458e-06,
+          2.291e-06,
+          2.167e-06,
+          2.125e-06
+        ],
+        "median_seconds": 2.291e-06
+      }
+    },
+    {
+      "trial": 1,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "count",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          2.583e-06,
+          2.25e-06,
+          2e-06,
+          1.958e-06,
+          1.959e-06
+        ],
+        "median_seconds": 2e-06
+      }
+    },
+    {
+      "trial": 1,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "count",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          0.007586209,
+          0.007415375,
+          0.00747175,
+          0.007406125,
+          0.007456667
+        ],
+        "median_seconds": 0.007456667
+      }
+    },
+    {
+      "trial": 1,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "count",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          0.007243833,
+          0.0073645,
+          0.007235084,
+          0.00728325,
+          0.007198041
+        ],
+        "median_seconds": 0.007243833
+      }
+    },
+    {
+      "trial": 2,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "list",
+        "operation": "contains",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "before_peak_mib": 81.703125,
+        "peak_mib": 178.578125,
+        "incremental_peak_mib": 96.875,
+        "scan_seconds": 0.072191083,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 14803066516583,
+            "finished_ns": 14803082587500,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 14803066403916,
+            "finished_ns": 14803082699958,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 2,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "list",
+        "operation": "contains",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "before_peak_mib": 81.578125,
+        "peak_mib": 87.6875,
+        "incremental_peak_mib": 6.109375,
+        "scan_seconds": 0.073166375,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 14803207006500,
+            "finished_ns": 14803214855958,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 14803207033958,
+            "finished_ns": 14803215080958,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 2,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "contains",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          2.667e-06,
+          2.583e-06,
+          2.375e-06,
+          2.292e-06,
+          2.334e-06
+        ],
+        "median_seconds": 2.375e-06
+      }
+    },
+    {
+      "trial": 2,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "contains",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          2.708e-06,
+          2.75e-06,
+          2.5e-06,
+          2.416e-06,
+          2.416e-06
+        ],
+        "median_seconds": 2.5e-06
+      }
+    },
+    {
+      "trial": 2,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "contains",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          0.008713666,
+          0.008788042,
+          0.008704292,
+          0.008797875,
+          0.008689417
+        ],
+        "median_seconds": 0.008713666
+      }
+    },
+    {
+      "trial": 2,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "contains",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          0.009131167,
+          0.009030084,
+          0.009209542,
+          0.009098166,
+          0.0091
+        ],
+        "median_seconds": 0.0091
+      }
+    },
+    {
+      "trial": 2,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "list",
+        "operation": "index",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "before_peak_mib": 81.65625,
+        "peak_mib": 178.546875,
+        "incremental_peak_mib": 96.890625,
+        "scan_seconds": 0.074364084,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 14803629995500,
+            "finished_ns": 14803644863666,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 14803629981375,
+            "finished_ns": 14803645980750,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 2,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "list",
+        "operation": "index",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "before_peak_mib": 81.734375,
+        "peak_mib": 87.828125,
+        "incremental_peak_mib": 6.09375,
+        "scan_seconds": 0.075833541,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 14803767541166,
+            "finished_ns": 14803775687250,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 14803767532916,
+            "finished_ns": 14803775709208,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 2,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "index",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          3.083e-06,
+          2.959e-06,
+          2.75e-06,
+          2.666e-06,
+          2.625e-06
+        ],
+        "median_seconds": 2.75e-06
+      }
+    },
+    {
+      "trial": 2,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "index",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          3.125e-06,
+          3.083e-06,
+          2.833e-06,
+          2.667e-06,
+          2.708e-06
+        ],
+        "median_seconds": 2.833e-06
+      }
+    },
+    {
+      "trial": 2,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "index",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          0.009149,
+          0.009278666,
+          0.009095959,
+          0.009196541,
+          0.00912475
+        ],
+        "median_seconds": 0.009149
+      }
+    },
+    {
+      "trial": 2,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "index",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          0.009436084,
+          0.009373416,
+          0.009399958,
+          0.0095555,
+          0.009346541
+        ],
+        "median_seconds": 0.009399958
+      }
+    },
+    {
+      "trial": 2,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "list",
+        "operation": "count",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "before_peak_mib": 81.625,
+        "peak_mib": 178.515625,
+        "incremental_peak_mib": 96.890625,
+        "scan_seconds": 0.076841459,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 14804198784666,
+            "finished_ns": 14804214846458,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 14804198775375,
+            "finished_ns": 14804215130041,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 2,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "list",
+        "operation": "count",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "before_peak_mib": 81.578125,
+        "peak_mib": 87.6875,
+        "incremental_peak_mib": 6.109375,
+        "scan_seconds": 0.075235375,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 14804340076833,
+            "finished_ns": 14804347827791,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 14804340100291,
+            "finished_ns": 14804347905875,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 2,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "count",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          2.791e-06,
+          2.792e-06,
+          2.584e-06,
+          2.5e-06,
+          2.458e-06
+        ],
+        "median_seconds": 2.584e-06
+      }
+    },
+    {
+      "trial": 2,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "count",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          2.833e-06,
+          2.75e-06,
+          2.583e-06,
+          2.5e-06,
+          2.5e-06
+        ],
+        "median_seconds": 2.583e-06
+      }
+    },
+    {
+      "trial": 2,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "count",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          0.009461,
+          0.009298292,
+          0.009371833,
+          0.009266125,
+          0.009354875
+        ],
+        "median_seconds": 0.009354875
+      }
+    },
+    {
+      "trial": 2,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "count",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          0.009275375,
+          0.009381416,
+          0.009262791,
+          0.009449792,
+          0.009321292
+        ],
+        "median_seconds": 0.009321292
+      }
+    },
+    {
+      "trial": 2,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "before_peak_mib": 81.640625,
+        "peak_mib": 178.515625,
+        "incremental_peak_mib": 96.875,
+        "scan_seconds": 0.057925625,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 14804763776583,
+            "finished_ns": 14804779092583,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 14804763783041,
+            "finished_ns": 14804780083416,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 2,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "before_peak_mib": 81.671875,
+        "peak_mib": 87.765625,
+        "incremental_peak_mib": 6.09375,
+        "scan_seconds": 0.059845,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 14804876985125,
+            "finished_ns": 14804885708000,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 14804876980125,
+            "finished_ns": 14804885807916,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 2,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          2.25e-06,
+          2.25e-06,
+          1.959e-06,
+          1.917e-06,
+          1.917e-06
+        ],
+        "median_seconds": 1.959e-06
+      }
+    },
+    {
+      "trial": 2,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          2.459e-06,
+          2.333e-06,
+          2e-06,
+          2e-06,
+          2e-06
+        ],
+        "median_seconds": 2e-06
+      }
+    },
+    {
+      "trial": 2,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          0.007056917,
+          0.007172875,
+          0.0070585,
+          0.007252375,
+          0.007056
+        ],
+        "median_seconds": 0.0070585
+      }
+    },
+    {
+      "trial": 2,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          0.00742975,
+          0.007377583,
+          0.007509917,
+          0.007344916,
+          0.007447666
+        ],
+        "median_seconds": 0.00742975
+      }
+    },
+    {
+      "trial": 2,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "tuple",
+        "operation": "index",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "before_peak_mib": 81.65625,
+        "peak_mib": 178.53125,
+        "incremental_peak_mib": 96.875,
+        "scan_seconds": 0.059964,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 14805252492500,
+            "finished_ns": 14805267227791,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 14805252484833,
+            "finished_ns": 14805268618083,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 2,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "tuple",
+        "operation": "index",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "before_peak_mib": 81.6875,
+        "peak_mib": 87.78125,
+        "incremental_peak_mib": 6.09375,
+        "scan_seconds": 0.06009325,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 14805367980750,
+            "finished_ns": 14805375892416,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 14805367974000,
+            "finished_ns": 14805376135041,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 2,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "index",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          2.708e-06,
+          2.542e-06,
+          2.25e-06,
+          2.292e-06,
+          2.167e-06
+        ],
+        "median_seconds": 2.292e-06
+      }
+    },
+    {
+      "trial": 2,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "index",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          2.583e-06,
+          2.5e-06,
+          2.292e-06,
+          2.25e-06,
+          2.25e-06
+        ],
+        "median_seconds": 2.292e-06
+      }
+    },
+    {
+      "trial": 2,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "index",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          0.007469625,
+          0.007350959,
+          0.007453959,
+          0.007346125,
+          0.0075115
+        ],
+        "median_seconds": 0.007453959
+      }
+    },
+    {
+      "trial": 2,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "index",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          0.007512584,
+          0.007421125,
+          0.007495334,
+          0.007404292,
+          0.007434625
+        ],
+        "median_seconds": 0.007434625
+      }
+    },
+    {
+      "trial": 2,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "tuple",
+        "operation": "count",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "before_peak_mib": 81.65625,
+        "peak_mib": 178.546875,
+        "incremental_peak_mib": 96.890625,
+        "scan_seconds": 0.059511833,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 14805746991458,
+            "finished_ns": 14805762050833,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 14805747017291,
+            "finished_ns": 14805763575583,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 2,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "tuple",
+        "operation": "count",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "before_peak_mib": 81.59375,
+        "peak_mib": 87.6875,
+        "incremental_peak_mib": 6.09375,
+        "scan_seconds": 0.06066725,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 14805864954416,
+            "finished_ns": 14805873766250,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 14805864947958,
+            "finished_ns": 14805873770458,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 2,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "count",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          2.5e-06,
+          2.416e-06,
+          2.125e-06,
+          2e-06,
+          2.25e-06
+        ],
+        "median_seconds": 2.25e-06
+      }
+    },
+    {
+      "trial": 2,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "count",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          2.458e-06,
+          2.292e-06,
+          2.042e-06,
+          2e-06,
+          2e-06
+        ],
+        "median_seconds": 2.042e-06
+      }
+    },
+    {
+      "trial": 2,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "count",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          0.007316834,
+          0.0071975,
+          0.007423875,
+          0.007207375,
+          0.007243542
+        ],
+        "median_seconds": 0.007243542
+      }
+    },
+    {
+      "trial": 2,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "count",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          0.007583459,
+          0.007517583,
+          0.007446083,
+          0.00754825,
+          0.007417709
+        ],
+        "median_seconds": 0.007517583
+      }
+    },
+    {
+      "trial": 3,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "list",
+        "operation": "contains",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "before_peak_mib": 81.6875,
+        "peak_mib": 87.796875,
+        "incremental_peak_mib": 6.109375,
+        "scan_seconds": 0.073128541,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 14806252556958,
+            "finished_ns": 14806260435291,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 14806252560208,
+            "finished_ns": 14806260596375,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 3,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "list",
+        "operation": "contains",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "before_peak_mib": 81.59375,
+        "peak_mib": 178.484375,
+        "incremental_peak_mib": 96.890625,
+        "scan_seconds": 0.070897,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 14806385956083,
+            "finished_ns": 14806401107458,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 14806385924250,
+            "finished_ns": 14806402441250,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 3,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "contains",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          2.75e-06,
+          2.708e-06,
+          2.458e-06,
+          2.459e-06,
+          2.416e-06
+        ],
+        "median_seconds": 2.459e-06
+      }
+    },
+    {
+      "trial": 3,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "contains",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          2.667e-06,
+          2.625e-06,
+          2.417e-06,
+          2.333e-06,
+          2.334e-06
+        ],
+        "median_seconds": 2.417e-06
+      }
+    },
+    {
+      "trial": 3,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "contains",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          0.009027833,
+          0.00920975,
+          0.009027959,
+          0.009128459,
+          0.009051792
+        ],
+        "median_seconds": 0.009051792
+      }
+    },
+    {
+      "trial": 3,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "contains",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          0.008900708,
+          0.008703666,
+          0.008806625,
+          0.008705208,
+          0.008882042
+        ],
+        "median_seconds": 0.008806625
+      }
+    },
+    {
+      "trial": 3,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "list",
+        "operation": "index",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "before_peak_mib": 81.6875,
+        "peak_mib": 87.796875,
+        "incremental_peak_mib": 6.109375,
+        "scan_seconds": 0.07581325,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 14806811379750,
+            "finished_ns": 14806819601166,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 14806811373333,
+            "finished_ns": 14806819884958,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 3,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "list",
+        "operation": "index",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "before_peak_mib": 81.578125,
+        "peak_mib": 178.46875,
+        "incremental_peak_mib": 96.890625,
+        "scan_seconds": 0.074308084,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 14806947205500,
+            "finished_ns": 14806962008791,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 14806947212583,
+            "finished_ns": 14806963463208,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 3,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "index",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          3.292e-06,
+          3.209e-06,
+          2.75e-06,
+          2.834e-06,
+          2.75e-06
+        ],
+        "median_seconds": 2.834e-06
+      }
+    },
+    {
+      "trial": 3,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "index",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          2.917e-06,
+          2.958e-06,
+          2.792e-06,
+          2.708e-06,
+          2.708e-06
+        ],
+        "median_seconds": 2.792e-06
+      }
+    },
+    {
+      "trial": 3,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "index",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          0.009387458,
+          0.009477166,
+          0.009401208,
+          0.009456208,
+          0.009360334
+        ],
+        "median_seconds": 0.009401208
+      }
+    },
+    {
+      "trial": 3,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "index",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          0.00922275,
+          0.009127042,
+          0.009269708,
+          0.009225375,
+          0.009121791
+        ],
+        "median_seconds": 0.00922275
+      }
+    },
+    {
+      "trial": 3,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "list",
+        "operation": "count",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "before_peak_mib": 81.578125,
+        "peak_mib": 87.6875,
+        "incremental_peak_mib": 6.109375,
+        "scan_seconds": 0.075451917,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 14807381701083,
+            "finished_ns": 14807389825166,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 14807381692375,
+            "finished_ns": 14807390278583,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 3,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "list",
+        "operation": "count",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "before_peak_mib": 81.625,
+        "peak_mib": 178.515625,
+        "incremental_peak_mib": 96.890625,
+        "scan_seconds": 0.075466833,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 14807517444458,
+            "finished_ns": 14807531408958,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 14807517447791,
+            "finished_ns": 14807534025791,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 3,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "count",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          2.833e-06,
+          2.75e-06,
+          2.542e-06,
+          2.5e-06,
+          2.5e-06
+        ],
+        "median_seconds": 2.542e-06
+      }
+    },
+    {
+      "trial": 3,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "count",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          2.792e-06,
+          2.833e-06,
+          2.541e-06,
+          2.542e-06,
+          2.458e-06
+        ],
+        "median_seconds": 2.542e-06
+      }
+    },
+    {
+      "trial": 3,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "count",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          0.009302417,
+          0.00940425,
+          0.009396583,
+          0.009338958,
+          0.009447166
+        ],
+        "median_seconds": 0.009396583
+      }
+    },
+    {
+      "trial": 3,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "count",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          0.009266584,
+          0.009374792,
+          0.009259208,
+          0.00944,
+          0.009406208
+        ],
+        "median_seconds": 0.009374792
+      }
+    },
+    {
+      "trial": 3,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "before_peak_mib": 81.640625,
+        "peak_mib": 87.75,
+        "incremental_peak_mib": 6.109375,
+        "scan_seconds": 0.059777459,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 14807949272375,
+            "finished_ns": 14807957507166,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 14807949282541,
+            "finished_ns": 14807957644000,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 3,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "before_peak_mib": 81.5625,
+        "peak_mib": 178.46875,
+        "incremental_peak_mib": 96.90625,
+        "scan_seconds": 0.057801625,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 14808062222125,
+            "finished_ns": 14808076184875,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 14808062199875,
+            "finished_ns": 14808078696458,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 3,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          2.25e-06,
+          2.333e-06,
+          2.042e-06,
+          2e-06,
+          2e-06
+        ],
+        "median_seconds": 2.042e-06
+      }
+    },
+    {
+      "trial": 3,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          2.208e-06,
+          2.25e-06,
+          2.041e-06,
+          1.917e-06,
+          1.875e-06
+        ],
+        "median_seconds": 2.041e-06
+      }
+    },
+    {
+      "trial": 3,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          0.007462459,
+          0.007364209,
+          0.007383292,
+          0.007435292,
+          0.007355333
+        ],
+        "median_seconds": 0.007383292
+      }
+    },
+    {
+      "trial": 3,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          0.007039917,
+          0.007256333,
+          0.007077625,
+          0.007266792,
+          0.007067625
+        ],
+        "median_seconds": 0.007077625
+      }
+    },
+    {
+      "trial": 3,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "tuple",
+        "operation": "index",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "before_peak_mib": 81.625,
+        "peak_mib": 87.734375,
+        "incremental_peak_mib": 6.109375,
+        "scan_seconds": 0.060244542,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 14808441440625,
+            "finished_ns": 14808449513583,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 14808441434583,
+            "finished_ns": 14808449545541,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 3,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "tuple",
+        "operation": "index",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "before_peak_mib": 81.640625,
+        "peak_mib": 178.515625,
+        "incremental_peak_mib": 96.875,
+        "scan_seconds": 0.060143917,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 14808554871458,
+            "finished_ns": 14808570266000,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 14808554880875,
+            "finished_ns": 14808571189750,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 3,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "index",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          2.667e-06,
+          2.541e-06,
+          2.334e-06,
+          2.208e-06,
+          2.292e-06
+        ],
+        "median_seconds": 2.334e-06
+      }
+    },
+    {
+      "trial": 3,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "index",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          2.916e-06,
+          2.541e-06,
+          2.291e-06,
+          2.25e-06,
+          2.25e-06
+        ],
+        "median_seconds": 2.291e-06
+      }
+    },
+    {
+      "trial": 3,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "index",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          0.007513833,
+          0.007405625,
+          0.007455583,
+          0.007548333,
+          0.007409208
+        ],
+        "median_seconds": 0.007455583
+      }
+    },
+    {
+      "trial": 3,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "index",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          0.007439916,
+          0.007369459,
+          0.00735075,
+          0.007549792,
+          0.007363875
+        ],
+        "median_seconds": 0.007369459
+      }
+    },
+    {
+      "trial": 3,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "tuple",
+        "operation": "count",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "before_peak_mib": 81.59375,
+        "peak_mib": 87.6875,
+        "incremental_peak_mib": 6.09375,
+        "scan_seconds": 0.060555333,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 14808945385333,
+            "finished_ns": 14808953850875,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 14808945374541,
+            "finished_ns": 14808953896916,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 3,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "tuple",
+        "operation": "count",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "before_peak_mib": 81.5625,
+        "peak_mib": 178.46875,
+        "incremental_peak_mib": 96.90625,
+        "scan_seconds": 0.059101208,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 14809059225833,
+            "finished_ns": 14809075574000,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 14809059252541,
+            "finished_ns": 14809075904583,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 3,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "count",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          2.417e-06,
+          2.334e-06,
+          2.084e-06,
+          2e-06,
+          1.958e-06
+        ],
+        "median_seconds": 2.084e-06
+      }
+    },
+    {
+      "trial": 3,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "count",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          2.375e-06,
+          2.333e-06,
+          2.083e-06,
+          2e-06,
+          1.959e-06
+        ],
+        "median_seconds": 2.083e-06
+      }
+    },
+    {
+      "trial": 3,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "count",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          0.00757525,
+          0.00742775,
+          0.007440041,
+          0.007516291,
+          0.007444917
+        ],
+        "median_seconds": 0.007444917
+      }
+    },
+    {
+      "trial": 3,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "count",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          0.007230834,
+          0.007291583,
+          0.0072125,
+          0.007388584,
+          0.007198167
+        ],
+        "median_seconds": 0.007230834
+      }
+    },
+    {
+      "trial": 4,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "list",
+        "operation": "contains",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "before_peak_mib": 81.71875,
+        "peak_mib": 178.59375,
+        "incremental_peak_mib": 96.875,
+        "scan_seconds": 0.071005916,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 14809450350750,
+            "finished_ns": 14809465059583,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 14809450365083,
+            "finished_ns": 14809466346916,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 4,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "list",
+        "operation": "contains",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "before_peak_mib": 81.640625,
+        "peak_mib": 87.75,
+        "incremental_peak_mib": 6.109375,
+        "scan_seconds": 0.073202208,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 14809587536125,
+            "finished_ns": 14809595463416,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 14809587509833,
+            "finished_ns": 14809595634458,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 4,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "contains",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          2.667e-06,
+          2.625e-06,
+          2.333e-06,
+          2.333e-06,
+          2.334e-06
+        ],
+        "median_seconds": 2.334e-06
+      }
+    },
+    {
+      "trial": 4,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "contains",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          2.75e-06,
+          2.708e-06,
+          2.5e-06,
+          2.417e-06,
+          2.417e-06
+        ],
+        "median_seconds": 2.5e-06
+      }
+    },
+    {
+      "trial": 4,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "contains",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          0.008892458,
+          0.009347625,
+          0.045940292,
+          0.043223042,
+          0.011017875
+        ],
+        "median_seconds": 0.011017875
+      }
+    },
+    {
+      "trial": 4,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "contains",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          0.009051334,
+          0.009192833,
+          0.009062125,
+          0.009104041,
+          0.009127542
+        ],
+        "median_seconds": 0.009104041
+      }
+    },
+    {
+      "trial": 4,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "list",
+        "operation": "index",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "before_peak_mib": 81.671875,
+        "peak_mib": 178.578125,
+        "incremental_peak_mib": 96.90625,
+        "scan_seconds": 0.07995975,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 14810106810875,
+            "finished_ns": 14810128270875,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 14810106836250,
+            "finished_ns": 14810129727166,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 4,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "list",
+        "operation": "index",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "before_peak_mib": 81.59375,
+        "peak_mib": 87.703125,
+        "incremental_peak_mib": 6.109375,
+        "scan_seconds": 0.07595625,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 14810280268833,
+            "finished_ns": 14810288734708,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 14810280295208,
+            "finished_ns": 14810288950750,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 4,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "index",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          3.042e-06,
+          3e-06,
+          2.875e-06,
+          2.875e-06,
+          2.875e-06
+        ],
+        "median_seconds": 2.875e-06
+      }
+    },
+    {
+      "trial": 4,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "index",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          3.042e-06,
+          3.083e-06,
+          2.792e-06,
+          2.667e-06,
+          2.666e-06
+        ],
+        "median_seconds": 2.792e-06
+      }
+    },
+    {
+      "trial": 4,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "index",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          0.009103375,
+          0.009236875,
+          0.009107792,
+          0.009225375,
+          0.009110834
+        ],
+        "median_seconds": 0.009110834
+      }
+    },
+    {
+      "trial": 4,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "index",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          0.009432917,
+          0.009376416,
+          0.00949425,
+          0.009427917,
+          0.009342
+        ],
+        "median_seconds": 0.009427917
+      }
+    },
+    {
+      "trial": 4,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "list",
+        "operation": "count",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "before_peak_mib": 81.65625,
+        "peak_mib": 178.53125,
+        "incremental_peak_mib": 96.875,
+        "scan_seconds": 0.076843,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 14810716312416,
+            "finished_ns": 14810732238333,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 14810716318500,
+            "finished_ns": 14810733190458,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 4,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "list",
+        "operation": "count",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "before_peak_mib": 81.640625,
+        "peak_mib": 87.734375,
+        "incremental_peak_mib": 6.09375,
+        "scan_seconds": 0.075494292,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 14810860992250,
+            "finished_ns": 14810869597083,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 14810860987166,
+            "finished_ns": 14810869868291,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 4,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "count",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          2.917e-06,
+          2.792e-06,
+          2.542e-06,
+          2.541e-06,
+          2.459e-06
+        ],
+        "median_seconds": 2.542e-06
+      }
+    },
+    {
+      "trial": 4,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "count",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          2.875e-06,
+          2.916e-06,
+          2.583e-06,
+          2.542e-06,
+          2.542e-06
+        ],
+        "median_seconds": 2.583e-06
+      }
+    },
+    {
+      "trial": 4,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "count",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          0.009388292,
+          0.009486625,
+          0.00929325,
+          0.009420209,
+          0.009297791
+        ],
+        "median_seconds": 0.009388292
+      }
+    },
+    {
+      "trial": 4,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "count",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          0.009740959,
+          0.009586042,
+          0.009712833,
+          0.009741542,
+          0.009536083
+        ],
+        "median_seconds": 0.009712833
+      }
+    },
+    {
+      "trial": 4,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "before_peak_mib": 81.65625,
+        "peak_mib": 178.53125,
+        "incremental_peak_mib": 96.875,
+        "scan_seconds": 0.084326625,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 14811311403708,
+            "finished_ns": 14811347662958,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 14811311382666,
+            "finished_ns": 14811348733666,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 4,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "before_peak_mib": 81.703125,
+        "peak_mib": 87.796875,
+        "incremental_peak_mib": 6.09375,
+        "scan_seconds": 0.059387167,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 14811483264500,
+            "finished_ns": 14811491208791,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 14811483248125,
+            "finished_ns": 14811491223541,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 4,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          2.25e-06,
+          2.291e-06,
+          2e-06,
+          1.917e-06,
+          1.875e-06
+        ],
+        "median_seconds": 2e-06
+      }
+    },
+    {
+      "trial": 4,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          2.167e-06,
+          2.333e-06,
+          2.042e-06,
+          2e-06,
+          2e-06
+        ],
+        "median_seconds": 2.042e-06
+      }
+    },
+    {
+      "trial": 4,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          0.007122458,
+          0.0070725,
+          0.007112333,
+          0.007054542,
+          0.007086584
+        ],
+        "median_seconds": 0.007086584
+      }
+    },
+    {
+      "trial": 4,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          0.00740625,
+          0.007374583,
+          0.00740625,
+          0.0073855,
+          0.007355167
+        ],
+        "median_seconds": 0.0073855
+      }
+    },
+    {
+      "trial": 4,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "tuple",
+        "operation": "index",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "before_peak_mib": 81.6875,
+        "peak_mib": 178.5625,
+        "incremental_peak_mib": 96.875,
+        "scan_seconds": 0.061907584,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 14811862368750,
+            "finished_ns": 14811876345916,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 14811862380125,
+            "finished_ns": 14811879451708,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 4,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "tuple",
+        "operation": "index",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "before_peak_mib": 81.703125,
+        "peak_mib": 87.8125,
+        "incremental_peak_mib": 6.109375,
+        "scan_seconds": 0.059912625,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 14811985529583,
+            "finished_ns": 14811993527166,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 14811985548833,
+            "finished_ns": 14811993611708,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 4,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "index",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          2.708e-06,
+          2.583e-06,
+          2.292e-06,
+          2.25e-06,
+          2.25e-06
+        ],
+        "median_seconds": 2.292e-06
+      }
+    },
+    {
+      "trial": 4,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "index",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          2.583e-06,
+          2.5e-06,
+          2.25e-06,
+          2.208e-06,
+          2.208e-06
+        ],
+        "median_seconds": 2.25e-06
+      }
+    },
+    {
+      "trial": 4,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "index",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          0.0073625,
+          0.007408375,
+          0.007359875,
+          0.007440541,
+          0.007365708
+        ],
+        "median_seconds": 0.007365708
+      }
+    },
+    {
+      "trial": 4,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "index",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          0.007415084,
+          0.007431833,
+          0.007418042,
+          0.007450334,
+          0.007393958
+        ],
+        "median_seconds": 0.007418042
+      }
+    },
+    {
+      "trial": 4,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "tuple",
+        "operation": "count",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "before_peak_mib": 81.703125,
+        "peak_mib": 178.578125,
+        "incremental_peak_mib": 96.875,
+        "scan_seconds": 0.061185708,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 14812373595958,
+            "finished_ns": 14812389769166,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 14812373600791,
+            "finished_ns": 14812390795208,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 4,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "tuple",
+        "operation": "count",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "before_peak_mib": 81.59375,
+        "peak_mib": 87.6875,
+        "incremental_peak_mib": 6.09375,
+        "scan_seconds": 0.06038125,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 14812492133666,
+            "finished_ns": 14812500561500,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 14812492128083,
+            "finished_ns": 14812500712583,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 4,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "count",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          2.375e-06,
+          2.291e-06,
+          2e-06,
+          1.958e-06,
+          1.958e-06
+        ],
+        "median_seconds": 2e-06
+      }
+    },
+    {
+      "trial": 4,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "count",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          2.375e-06,
+          2.375e-06,
+          2.042e-06,
+          2.042e-06,
+          2e-06
+        ],
+        "median_seconds": 2.042e-06
+      }
+    },
+    {
+      "trial": 4,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "count",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          0.007214041,
+          0.007235667,
+          0.007206208,
+          0.007253959,
+          0.007197333
+        ],
+        "median_seconds": 0.007214041
+      }
+    },
+    {
+      "trial": 4,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "count",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "result": {
+        "seconds": [
+          0.007462333,
+          0.007421209,
+          0.007403834,
+          0.007429292,
+          0.007429209
+        ],
+        "median_seconds": 0.007429209
+      }
+    }
+  ],
+  "executables": {
+    "baseline": {
+      "path": "python.baseline.exe",
+      "sha256": "49891042d386fa73af3e8a004ec40c023ad8b29010472459026bb84452c33bf7"
+    },
+    "patched": {
+      "path": "python.exe",
+      "sha256": "d8dcc97d85f93745949f640d4ef46207cb5085b78f53679341242fe1058f7c09"
+    }
+  },
+  "summary": [
+    {
+      "kind": "list",
+      "operation": "contains",
+      "baseline": {
+        "memory_peak_mib": 178.578125,
+        "memory_increment_mib": 96.875,
+        "all_workers_completed_during_scan": true,
+        "median_seconds_256": 2.417e-06,
+        "median_seconds_1000000": 0.008792084
+      },
+      "patched": {
+        "memory_peak_mib": 87.75,
+        "memory_increment_mib": 6.109375,
+        "all_workers_completed_during_scan": true,
+        "median_seconds_256": 2.5e-06,
+        "median_seconds_1000000": 0.0091
+      },
+      "large_scan_slowdown_percent": 3.502195838893263,
+      "performance_gate_passed": true
+    },
+    {
+      "kind": "list",
+      "operation": "index",
+      "baseline": {
+        "memory_peak_mib": 178.546875,
+        "memory_increment_mib": 96.890625,
+        "all_workers_completed_during_scan": true,
+        "median_seconds_256": 2.75e-06,
+        "median_seconds_1000000": 0.009203083
+      },
+      "patched": {
+        "memory_peak_mib": 87.765625,
+        "memory_increment_mib": 6.109375,
+        "all_workers_completed_during_scan": true,
+        "median_seconds_256": 2.792e-06,
+        "median_seconds_1000000": 0.009401208
+      },
+      "large_scan_slowdown_percent": 2.1528111829481444,
+      "performance_gate_passed": true
+    },
+    {
+      "kind": "list",
+      "operation": "count",
+      "baseline": {
+        "memory_peak_mib": 178.515625,
+        "memory_increment_mib": 96.890625,
+        "all_workers_completed_during_scan": true,
+        "median_seconds_256": 2.542e-06,
+        "median_seconds_1000000": 0.009354875
+      },
+      "patched": {
+        "memory_peak_mib": 87.6875,
+        "memory_increment_mib": 6.109375,
+        "all_workers_completed_during_scan": true,
+        "median_seconds_256": 2.583e-06,
+        "median_seconds_1000000": 0.009367875
+      },
+      "large_scan_slowdown_percent": 0.13896497815308884,
+      "performance_gate_passed": true
+    },
+    {
+      "kind": "tuple",
+      "operation": "contains",
+      "baseline": {
+        "memory_peak_mib": 178.53125,
+        "memory_increment_mib": 96.875,
+        "all_workers_completed_during_scan": true,
+        "median_seconds_256": 2e-06,
+        "median_seconds_1000000": 0.007086584
+      },
+      "patched": {
+        "memory_peak_mib": 87.765625,
+        "memory_increment_mib": 6.09375,
+        "all_workers_completed_during_scan": true,
+        "median_seconds_256": 2.042e-06,
+        "median_seconds_1000000": 0.007394791
+      },
+      "large_scan_slowdown_percent": 4.349161739986429,
+      "performance_gate_passed": true
+    },
+    {
+      "kind": "tuple",
+      "operation": "index",
+      "baseline": {
+        "memory_peak_mib": 178.53125,
+        "memory_increment_mib": 96.875,
+        "all_workers_completed_during_scan": true,
+        "median_seconds_256": 2.291e-06,
+        "median_seconds_1000000": 0.007420042
+      },
+      "patched": {
+        "memory_peak_mib": 87.734375,
+        "memory_increment_mib": 6.09375,
+        "all_workers_completed_during_scan": true,
+        "median_seconds_256": 2.292e-06,
+        "median_seconds_1000000": 0.007434625
+      },
+      "large_scan_slowdown_percent": 0.196535275676335,
+      "performance_gate_passed": true
+    },
+    {
+      "kind": "tuple",
+      "operation": "count",
+      "baseline": {
+        "memory_peak_mib": 178.546875,
+        "memory_increment_mib": 96.890625,
+        "all_workers_completed_during_scan": true,
+        "median_seconds_256": 2.083e-06,
+        "median_seconds_1000000": 0.007243542
+      },
+      "patched": {
+        "memory_peak_mib": 87.6875,
+        "memory_increment_mib": 6.09375,
+        "all_workers_completed_during_scan": true,
+        "median_seconds_256": 2.042e-06,
+        "median_seconds_1000000": 0.007456667
+      },
+      "large_scan_slowdown_percent": 2.942276030152091,
+      "performance_gate_passed": true
+    }
+  ],
+  "cpython_base_commit": "ce50df41e3b9aa68b10bbe49cbb57382d6201ec8",
+  "variant_status": "Final upstream candidate prepared for submission",
+  "cpython_patch_commit": "15cc191e7056e74b44624e969d5257335967d1ed"
+}

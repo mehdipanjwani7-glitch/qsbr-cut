@@ -1,0 +1,60 @@
+{
+  "author": "Muhammad Mehdi",
+  "ai_assistance": "Codex implementation, technical review and testing",
+  "cpython_base": "ce50df41e3b9aa68b10bbe49cbb57382d6201ec8",
+  "patch_commit": "15cc191e7056e74b44624e969d5257335967d1ed",
+  "configurations": {
+    "build-free": {
+      "version": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:33) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "config": {
+        "CONFIG_ARGS": "'--disable-gil' '--with-pydebug' '--without-static-libpython' '--with-ensurepip=no'",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -g -Og -Wall",
+        "CC": "gcc",
+        "Py_DEBUG": 1,
+        "Py_GIL_DISABLED": 1
+      }
+    },
+    "build-opt": {
+      "version": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:11) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "config": {
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no'",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "CC": "gcc",
+        "Py_DEBUG": 0,
+        "Py_GIL_DISABLED": 1
+      }
+    },
+    "build-gil": {
+      "version": "3.16.0a2+dev (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:17:58) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "config": {
+        "CONFIG_ARGS": "'--with-pydebug' '--without-static-libpython' '--with-ensurepip=no'",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -g -Og -Wall",
+        "CC": "gcc",
+        "Py_DEBUG": 1,
+        "Py_GIL_DISABLED": 0
+      }
+    }
+  },
+  "notes": [
+    "Baseline runtimes include the new test helper but no sequence QSBR reporting changes",
+    "Final benchmarks are fresh-process paired runs on macOS arm64, without PGO/LTO",
+    "Superseded variants are exploratory, with binary identities retained; complete source provenance was not captured for every intermediate variant",
+    "Checkout paths in test logs were replaced; test outcomes were not changed",
+    "The v0.1.0 source checker remains pinned to its original revision and does not generate this manually refined upstream patch"
+  ],
+  "artifacts_sha256": {
+    "superseded-loop-entry-small-sequences.json": "a52644c591c260209d1a2c068bedfa67e389108d2fc9018743961c38099e2618",
+    "upstream.patch": "2d5cb252a122b7cf6cd9a609ae43ba559a64b664decac124d721f77325b7feb9",
+    "superseded-loop-entry-matrix.json": "106ea4d0c39aba0ce0dcb426b6ac1ee98b4ac4dd9c97125c9c308ca0863ebd5d",
+    "gil-debug-tests.log": "597fbcde34193e169074e058e3e5c9b607d501980ac568f147ceff7f631a12a5",
+    "free-threaded-debug-tests.log": "41a19b0894c6f7ea27c8c4acc350988d84dab4142dcc79c29d246535987c1ed8",
+    "superseded-inline-tls-small-sequences.json": "f74f31bd6f8a0f50a67956c9c42069a6ba1f0479e428b8061f00f2c98246c4b5",
+    "current-main-memory.json": "069398a20b1fcc5c09cd1081821f39246a3cf35a430cbba1414a25f420cbcf79",
+    "small-sequences.json": "026b088d3dc51f0ec4174f07120a42f607cb51eb697c9554aaa4fb317272a640",
+    "regression-before.log": "93bdff8d58c43f4bfc6146c804e68ad82afd25fe624991605a8ba243e04c64ab",
+    "free-threaded-optimized-tests.log": "c3a5f5ae2e62d9d79daab0c3d13297097165e0fd7dd5824bb7d564a1021ea626",
+    "tuple-contains-arm64.txt": "b8a9fed448edd163ec5e98276c230307ea19c1772ab916b234f894ff1bbe03d2",
+    "superseded-inline-tls-final-optimized-matrix.json": "02738f7938f8884868574b96a40784f5d14ac33cf49212e115d45e410838df8f",
+    "final-optimized-matrix.json": "67a0d4edbeabc20815d2015d7706add37d3580fb800d6ad34f45f058d97c29b7"
+  }
+}

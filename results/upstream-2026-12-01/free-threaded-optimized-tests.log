@@ -1,0 +1,20 @@
+Using random seed: 75221755
+0:00:00 load avg: 3.72 mem:   30.9 MiB Run 9 tests in parallel using 2 worker processes
+0:00:00 load avg: 3.72 mem:   92.5 MiB [1/9] test_tuple passed
+0:00:00 load avg: 3.72 mem:   95.2 MiB [2/9] test_sort passed
+0:00:00 load avg: 3.72 mem:   65.0 MiB [3/9] test_list passed
+0:00:02 load avg: 4.78 mem:   70.3 MiB [4/9] test_gc passed
+0:00:02 load avg: 4.78 mem:   70.3 MiB [5/9] test_free_threading.test_qsbr passed
+0:00:02 load avg: 4.78 mem:   71.1 MiB [6/9] test_free_threading.test_list passed
+0:00:03 load avg: 4.78 mem:   71.1 MiB [7/9] test_free_threading.test_races passed
+0:00:08 load avg: 4.80 mem:   73.7 MiB [8/9] test_free_threading.test_threading passed
+0:00:17 load avg: 4.52 mem:   33.7 MiB [9/9] test_threading passed
+
+== Tests result: SUCCESS ==
+
+All 9 tests OK.
+
+Total duration: 17.2 sec
+Total tests: run=469 skipped=13
+Total test files: run=9/9
+Result: SUCCESS

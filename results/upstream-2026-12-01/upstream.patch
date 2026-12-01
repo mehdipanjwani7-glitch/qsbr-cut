@@ -1,0 +1,265 @@
+diff --git a/Lib/test/test_free_threading/test_qsbr.py b/Lib/test/test_free_threading/test_qsbr.py
+index ec2a745..69f9ea2 100644
+--- a/Lib/test/test_free_threading/test_qsbr.py
++++ b/Lib/test/test_free_threading/test_qsbr.py
+@@ -1,7 +1,36 @@
+ import threading
+ import unittest
+ 
+-from test.support import threading_helper
++from test.support import import_helper, threading_helper
++
++
++class TestSequenceScanQuiescence(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        cls.capi = import_helper.import_module('_testinternalcapi')
++
++    def check_scan(self, operation, values, expected):
++        for sequence_type in (list, tuple):
++            with self.subTest(sequence_type=sequence_type.__name__):
++                sequence = sequence_type(values)
++                progressed, result = self.capi.qsbr_sequence_scan(
++                    sequence, operation)
++                self.assertEqual(result, expected)
++                self.assertTrue(progressed)
++
++    def test_contains(self):
++        self.check_scan('contains', [1] * 4096 + [False], True)
++
++    def test_index(self):
++        # The native helper starts at one, requiring an in-loop report rather
++        # than relying on the checkpoint at index zero.
++        self.check_scan('index', [1] * 4096 + [False], 4096)
++
++    def test_count(self):
++        self.check_scan('count', [1] * 4096 + [False], 1)
++
++    def test_count_identity(self):
++        self.check_scan('count', [False] * 4097, 4097)
+ 
+ 
+ class Holder:
+diff --git a/Misc/NEWS.d/next/Core and Builtins/2026-12-01-16-45-00.gh-issue-162705.qsbr-scan.rst b/Misc/NEWS.d/next/Core and Builtins/2026-12-01-16-45-00.gh-issue-162705.qsbr-scan.rst
+new file mode 100644
+index 0000000..7c482b2
+--- /dev/null
++++ b/Misc/NEWS.d/next/Core and Builtins/2026-12-01-16-45-00.gh-issue-162705.qsbr-scan.rst	
+@@ -0,0 +1,3 @@
++In the free-threaded build, report QSBR progress during long list and tuple
++membership, index, and count scans, allowing memory retired by other threads
++to be reclaimed before the scan returns.
+diff --git a/Modules/_testinternalcapi.c b/Modules/_testinternalcapi.c
+index 586b687..d17bdd3 100644
+--- a/Modules/_testinternalcapi.c
++++ b/Modules/_testinternalcapi.c
+@@ -37,6 +37,7 @@
+ #include "pycore_pyerrors.h"      // _PyErr_ChainExceptions1()
+ #include "pycore_pylifecycle.h"   // _PyInterpreterConfig_InitFromDict()
+ #include "pycore_pystate.h"       // _PyThreadState_GET()
++#include "pycore_qsbr.h"          // QSBR_INCR, QSBR_LEQ()
+ #include "pycore_runtime_structs.h" // _PY_NSMALLPOSINTS
+ #include "pycore_time.h"          // _PyTime_FromSecondsObject()
+ #include "pycore_unicodeobject.h" // _PyUnicode_TransformDecimalAndSpaceToASCII()
+@@ -3482,7 +3483,78 @@ static PyTypeObject SelfInterruptingContextManager_Type = {
+ };
+ 
+ 
++#ifdef Py_GIL_DISABLED
++static PyObject *
++qsbr_sequence_scan(PyObject *Py_UNUSED(module), PyObject *args)
++{
++    PyObject *sequence;
++    const char *operation;
++    if (!PyArg_ParseTuple(args, "Os:qsbr_sequence_scan", &sequence, &operation)) {
++        return NULL;
++    }
++    if (!PyList_CheckExact(sequence) && !PyTuple_CheckExact(sequence)) {
++        PyErr_SetString(PyExc_TypeError, "expected an exact list or tuple");
++        return NULL;
++    }
++    int contains = strcmp(operation, "contains") == 0;
++    if (!contains && strcmp(operation, "index") != 0 &&
++        strcmp(operation, "count") != 0) {
++        PyErr_SetString(PyExc_ValueError, "unknown sequence operation");
++        return NULL;
++    }
++    PyObject *method = NULL;
++    if (!contains) {
++        method = PyObject_GetAttrString(sequence, operation);
++        if (method == NULL) {
++            return NULL;
++        }
++    }
++    PyObject *start = PyLong_FromLong(1);
++    if (start == NULL) {
++        Py_XDECREF(method);
++        return NULL;
++    }
++
++    _PyThreadStateImpl *tstate = (_PyThreadStateImpl *)_PyThreadState_GET();
++    // Simulate retirement by advancing the write sequence, as in
++    // _Py_qsbr_advance(). Prepare arguments before this, and observe the read
++    // sequence before returning to Python or cleaning up the result.
++    uint64_t goal = _Py_atomic_add_uint64(&tstate->qsbr->shared->wr_seq,
++                                         QSBR_INCR) + QSBR_INCR;
++    PyObject *result;
++    uint64_t observed;
++    if (contains) {
++        int found = Py_TYPE(sequence)->tp_as_sequence->sq_contains(sequence,
++                                                                 Py_False);
++        observed = _Py_atomic_load_uint64_acquire(&tstate->qsbr->seq);
++        result = found < 0 ? NULL : PyBool_FromLong(found);
++    }
++    else if (strcmp(operation, "index") == 0) {
++        PyObject *call_args[] = {Py_False, start};
++        result = PyObject_Vectorcall(method, call_args, 2, NULL);
++        observed = _Py_atomic_load_uint64_acquire(&tstate->qsbr->seq);
++    }
++    else {
++        result = PyObject_CallOneArg(method, Py_False);
++        observed = _Py_atomic_load_uint64_acquire(&tstate->qsbr->seq);
++    }
++    Py_DECREF(start);
++    Py_XDECREF(method);
++    if (result == NULL) {
++        return NULL;
++    }
++    PyObject *answer = PyTuple_Pack(2,
++        QSBR_LEQ(goal, observed) ? Py_True : Py_False, result);
++    Py_DECREF(result);
++    return answer;
++}
++#endif
++
++
+ static PyMethodDef module_functions[] = {
++#ifdef Py_GIL_DISABLED
++    {"qsbr_sequence_scan", qsbr_sequence_scan, METH_VARARGS, NULL},
++#endif
+     {"get_configs", get_configs, METH_NOARGS},
+     {"get_eval_frame_stats", get_eval_frame_stats, METH_NOARGS, NULL},
+     {"get_recursion_depth", get_recursion_depth, METH_NOARGS},
+diff --git a/Objects/listobject.c b/Objects/listobject.c
+index c5fe704..8b4ac8e 100644
+--- a/Objects/listobject.c
++++ b/Objects/listobject.c
+@@ -12,6 +12,8 @@
+ #include "pycore_modsupport.h"    // _PyArg_NoKwnames()
+ #include "pycore_object.h"        // _PyObject_GC_TRACK(), _PyDebugAllocatorStats()
+ #include "pycore_pyatomic_ft_wrappers.h"
++#include "pycore_pystate.h"      // _PyThreadState_GetCurrent()
++#include "pycore_qsbr.h"         // _Py_qsbr_quiescent_state()
+ #include "pycore_setobject.h"     // _PySet_NextEntry()
+ #include "pycore_stackref.h"      // _Py_TryIncrefCompareStackRef()
+ #include "pycore_tuple.h"         // _PyTuple_FromArraySteal()
+@@ -721,6 +723,13 @@ list_contains(PyObject *aa, PyObject *el)
+         if (cmp != 0) {
+             return cmp;
+         }
++#ifdef Py_GIL_DISABLED
++        if (((size_t)i & 1023u) == 1023u) {
++            _PyThreadStateImpl *tstate =
++                (_PyThreadStateImpl *)_PyThreadState_GetCurrent();
++            _Py_qsbr_quiescent_state(tstate->qsbr);
++        }
++#endif
+     }
+     return 0;
+ }
+@@ -3423,6 +3432,13 @@ list_index_impl(PyListObject *self, PyObject *value, Py_ssize_t start,
+             return PyLong_FromSsize_t(i);
+         else if (cmp < 0)
+             return NULL;
++#ifdef Py_GIL_DISABLED
++        if (((size_t)i & 1023u) == 1023u) {
++            _PyThreadStateImpl *tstate =
++                (_PyThreadStateImpl *)_PyThreadState_GetCurrent();
++            _Py_qsbr_quiescent_state(tstate->qsbr);
++        }
++#endif
+     }
+     PyErr_SetString(PyExc_ValueError, "list.index(x): x not in list");
+     return NULL;
+@@ -3443,6 +3459,14 @@ list_count_impl(PyListObject *self, PyObject *value)
+ {
+     Py_ssize_t count = 0;
+     for (Py_ssize_t i = 0; ; i++) {
++#ifdef Py_GIL_DISABLED
++        if (((size_t)i & 1023u) == 1023u) {
++            _PyThreadStateImpl *tstate =
++                (_PyThreadStateImpl *)_PyThreadState_GetCurrent();
++            _Py_qsbr_quiescent_state(tstate->qsbr);
++        }
++#endif
++
+         PyObject *obj = list_get_item_ref(self, i);
+         if (obj == NULL) {
+             // out-of-bounds
+diff --git a/Objects/tupleobject.c b/Objects/tupleobject.c
+index 4b096d2..a5f8ce8 100644
+--- a/Objects/tupleobject.c
++++ b/Objects/tupleobject.c
+@@ -9,6 +9,8 @@
+ #include "pycore_modsupport.h"    // _PyArg_NoKwnames()
+ #include "pycore_object.h"        // _PyObject_GC_TRACK()
+ #include "pycore_pyerrors.h"      // _PyException_AddNote()
++#include "pycore_pystate.h"      // _PyThreadState_GetCurrent()
++#include "pycore_qsbr.h"         // _Py_qsbr_quiescent_state()
+ #include "pycore_stackref.h"      // PyStackRef_AsPyObjectSteal()
+ #include "pycore_tuple.h"         // _PyTupleIterObject
+ 
+@@ -437,11 +439,20 @@ static int
+ tuple_contains(PyObject *self, PyObject *el)
+ {
+     PyTupleObject *a = _PyTuple_CAST(self);
+-    int cmp = 0;
+-    for (Py_ssize_t i = 0; cmp == 0 && i < Py_SIZE(a); ++i) {
+-        cmp = PyObject_RichCompareBool(PyTuple_GET_ITEM(a, i), el, Py_EQ);
++    for (Py_ssize_t i = 0; i < Py_SIZE(a); ++i) {
++        int cmp = PyObject_RichCompareBool(PyTuple_GET_ITEM(a, i), el, Py_EQ);
++        if (cmp != 0) {
++            return cmp;
++        }
++#ifdef Py_GIL_DISABLED
++        if (((size_t)i & 1023u) == 1023u) {
++            _PyThreadStateImpl *tstate =
++                (_PyThreadStateImpl *)_PyThreadState_GetCurrent();
++            _Py_qsbr_quiescent_state(tstate->qsbr);
++        }
++#endif
+     }
+-    return cmp;
++    return 0;
+ }
+ 
+ static PyObject *
+@@ -706,6 +717,13 @@ tuple_index_impl(PyTupleObject *self, PyObject *value, Py_ssize_t start,
+             return PyLong_FromSsize_t(i);
+         else if (cmp < 0)
+             return NULL;
++#ifdef Py_GIL_DISABLED
++        if (((size_t)i & 1023u) == 1023u) {
++            _PyThreadStateImpl *tstate =
++                (_PyThreadStateImpl *)_PyThreadState_GetCurrent();
++            _Py_qsbr_quiescent_state(tstate->qsbr);
++        }
++#endif
+     }
+     PyErr_SetString(PyExc_ValueError, "tuple.index(x): x not in tuple");
+     return NULL;
+@@ -728,6 +746,14 @@ tuple_count_impl(PyTupleObject *self, PyObject *value)
+     Py_ssize_t i;
+ 
+     for (i = 0; i < Py_SIZE(self); i++) {
++#ifdef Py_GIL_DISABLED
++        if (((size_t)i & 1023u) == 1023u) {
++            _PyThreadStateImpl *tstate =
++                (_PyThreadStateImpl *)_PyThreadState_GetCurrent();
++            _Py_qsbr_quiescent_state(tstate->qsbr);
++        }
++#endif
++
+         int cmp = PyObject_RichCompareBool(self->ob_item[i], value, Py_EQ);
+         if (cmp > 0)
+             count++;

@@ -1,0 +1,89 @@
+test_contains (test.test_free_threading.test_qsbr.TestSequenceScanQuiescence.test_contains) ... 
+  test_contains (test.test_free_threading.test_qsbr.TestSequenceScanQuiescence.test_contains) (sequence_type='list') ... FAIL
+  test_contains (test.test_free_threading.test_qsbr.TestSequenceScanQuiescence.test_contains) (sequence_type='tuple') ... FAIL
+test_count (test.test_free_threading.test_qsbr.TestSequenceScanQuiescence.test_count) ... 
+  test_count (test.test_free_threading.test_qsbr.TestSequenceScanQuiescence.test_count) (sequence_type='list') ... FAIL
+  test_count (test.test_free_threading.test_qsbr.TestSequenceScanQuiescence.test_count) (sequence_type='tuple') ... FAIL
+test_count_identity (test.test_free_threading.test_qsbr.TestSequenceScanQuiescence.test_count_identity) ... 
+  test_count_identity (test.test_free_threading.test_qsbr.TestSequenceScanQuiescence.test_count_identity) (sequence_type='list') ... FAIL
+  test_count_identity (test.test_free_threading.test_qsbr.TestSequenceScanQuiescence.test_count_identity) (sequence_type='tuple') ... FAIL
+test_index (test.test_free_threading.test_qsbr.TestSequenceScanQuiescence.test_index) ... 
+  test_index (test.test_free_threading.test_qsbr.TestSequenceScanQuiescence.test_index) (sequence_type='list') ... FAIL
+  test_index (test.test_free_threading.test_qsbr.TestSequenceScanQuiescence.test_index) (sequence_type='tuple') ... FAIL
+
+======================================================================
+FAIL: test_contains (test.test_free_threading.test_qsbr.TestSequenceScanQuiescence.test_contains) (sequence_type='list')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<CPYTHON_CHECKOUT>/Lib/test/test_free_threading/test_qsbr.py", line 19, in check_scan
+    self.assertTrue(progressed)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_contains (test.test_free_threading.test_qsbr.TestSequenceScanQuiescence.test_contains) (sequence_type='tuple')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<CPYTHON_CHECKOUT>/Lib/test/test_free_threading/test_qsbr.py", line 19, in check_scan
+    self.assertTrue(progressed)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_count (test.test_free_threading.test_qsbr.TestSequenceScanQuiescence.test_count) (sequence_type='list')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<CPYTHON_CHECKOUT>/Lib/test/test_free_threading/test_qsbr.py", line 19, in check_scan
+    self.assertTrue(progressed)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_count (test.test_free_threading.test_qsbr.TestSequenceScanQuiescence.test_count) (sequence_type='tuple')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<CPYTHON_CHECKOUT>/Lib/test/test_free_threading/test_qsbr.py", line 19, in check_scan
+    self.assertTrue(progressed)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_count_identity (test.test_free_threading.test_qsbr.TestSequenceScanQuiescence.test_count_identity) (sequence_type='list')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<CPYTHON_CHECKOUT>/Lib/test/test_free_threading/test_qsbr.py", line 19, in check_scan
+    self.assertTrue(progressed)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_count_identity (test.test_free_threading.test_qsbr.TestSequenceScanQuiescence.test_count_identity) (sequence_type='tuple')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<CPYTHON_CHECKOUT>/Lib/test/test_free_threading/test_qsbr.py", line 19, in check_scan
+    self.assertTrue(progressed)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_index (test.test_free_threading.test_qsbr.TestSequenceScanQuiescence.test_index) (sequence_type='list')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<CPYTHON_CHECKOUT>/Lib/test/test_free_threading/test_qsbr.py", line 19, in check_scan
+    self.assertTrue(progressed)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_index (test.test_free_threading.test_qsbr.TestSequenceScanQuiescence.test_index) (sequence_type='tuple')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<CPYTHON_CHECKOUT>/Lib/test/test_free_threading/test_qsbr.py", line 19, in check_scan
+    self.assertTrue(progressed)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.005s
+
+FAILED (failures=8)

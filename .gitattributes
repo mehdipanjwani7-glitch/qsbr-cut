@@ -1,2 +1,4 @@
 # Unified-diff context lines for empty source lines contain one space.
 *.patch -whitespace
+# Preserve test-runner log formatting, including subtest line endings.
+*.log -whitespace
