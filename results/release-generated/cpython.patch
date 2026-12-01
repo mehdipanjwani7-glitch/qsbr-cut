@@ -1,0 +1,106 @@
+--- a/Objects/listobject.c
++++ b/Objects/listobject.c
+@@ -11,6 +11,8 @@
+ #include "pycore_long.h"          // _PyLong_DigitCount
+ #include "pycore_modsupport.h"    // _PyArg_NoKwnames()
+ #include "pycore_object.h"        // _PyObject_GC_TRACK(), _PyDebugAllocatorStats()
++#include "pycore_pystate.h"      // _PyThreadState_GET(), _PyThreadStateImpl
++#include "pycore_qsbr.h"         // _Py_qsbr_quiescent_state()
+ #include "pycore_pyatomic_ft_wrappers.h"
+ #include "pycore_setobject.h"     // _PySet_NextEntry()
+ #include "pycore_stackref.h"      // _Py_TryIncrefCompareStackRef()
+@@ -711,6 +713,13 @@
+ {
+ 
+     for (Py_ssize_t i = 0; ; i++) {
++#ifdef Py_GIL_DISABLED
++        if (((size_t)i & 1023u) == 0) {
++            _PyThreadStateImpl *tstate = (_PyThreadStateImpl *)_PyThreadState_GET();
++            _Py_qsbr_quiescent_state(tstate->qsbr);
++        }
++#endif
++
+         PyObject *item = list_get_item_ref((PyListObject *)aa, i);
+         if (item == NULL) {
+             // out-of-bounds
+@@ -3412,6 +3421,13 @@
+             stop = 0;
+     }
+     for (Py_ssize_t i = start; i < stop; i++) {
++#ifdef Py_GIL_DISABLED
++        if (((size_t)i & 1023u) == 0) {
++            _PyThreadStateImpl *tstate = (_PyThreadStateImpl *)_PyThreadState_GET();
++            _Py_qsbr_quiescent_state(tstate->qsbr);
++        }
++#endif
++
+         PyObject *obj = list_get_item_ref(self, i);
+         if (obj == NULL) {
+             // out-of-bounds
+@@ -3443,6 +3459,13 @@
+ {
+     Py_ssize_t count = 0;
+     for (Py_ssize_t i = 0; ; i++) {
++#ifdef Py_GIL_DISABLED
++        if (((size_t)i & 1023u) == 0) {
++            _PyThreadStateImpl *tstate = (_PyThreadStateImpl *)_PyThreadState_GET();
++            _Py_qsbr_quiescent_state(tstate->qsbr);
++        }
++#endif
++
+         PyObject *obj = list_get_item_ref(self, i);
+         if (obj == NULL) {
+             // out-of-bounds
+--- a/Objects/tupleobject.c
++++ b/Objects/tupleobject.c
+@@ -8,6 +8,8 @@
+ #include "pycore_list.h"          // _Py_memory_repeat()
+ #include "pycore_modsupport.h"    // _PyArg_NoKwnames()
+ #include "pycore_object.h"        // _PyObject_GC_TRACK()
++#include "pycore_pystate.h"      // _PyThreadState_GET(), _PyThreadStateImpl
++#include "pycore_qsbr.h"         // _Py_qsbr_quiescent_state()
+ #include "pycore_pyerrors.h"      // _PyException_AddNote()
+ #include "pycore_stackref.h"      // PyStackRef_AsPyObjectSteal()
+ #include "pycore_tuple.h"         // _PyTupleIterObject
+@@ -439,6 +441,13 @@
+     PyTupleObject *a = _PyTuple_CAST(self);
+     int cmp = 0;
+     for (Py_ssize_t i = 0; cmp == 0 && i < Py_SIZE(a); ++i) {
++#ifdef Py_GIL_DISABLED
++        if (((size_t)i & 1023u) == 0) {
++            _PyThreadStateImpl *tstate = (_PyThreadStateImpl *)_PyThreadState_GET();
++            _Py_qsbr_quiescent_state(tstate->qsbr);
++        }
++#endif
++
+         cmp = PyObject_RichCompareBool(PyTuple_GET_ITEM(a, i), el, Py_EQ);
+     }
+     return cmp;
+@@ -701,6 +710,13 @@
+         stop = Py_SIZE(self);
+     }
+     for (i = start; i < stop; i++) {
++#ifdef Py_GIL_DISABLED
++        if (((size_t)i & 1023u) == 0) {
++            _PyThreadStateImpl *tstate = (_PyThreadStateImpl *)_PyThreadState_GET();
++            _Py_qsbr_quiescent_state(tstate->qsbr);
++        }
++#endif
++
+         int cmp = PyObject_RichCompareBool(self->ob_item[i], value, Py_EQ);
+         if (cmp > 0)
+             return PyLong_FromSsize_t(i);
+@@ -728,6 +744,13 @@
+     Py_ssize_t i;
+ 
+     for (i = 0; i < Py_SIZE(self); i++) {
++#ifdef Py_GIL_DISABLED
++        if (((size_t)i & 1023u) == 0) {
++            _PyThreadStateImpl *tstate = (_PyThreadStateImpl *)_PyThreadState_GET();
++            _Py_qsbr_quiescent_state(tstate->qsbr);
++        }
++#endif
++
+         int cmp = PyObject_RichCompareBool(self->ob_item[i], value, Py_EQ);
+         if (cmp > 0)
+             count++;

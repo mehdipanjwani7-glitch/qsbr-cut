@@ -1,0 +1,15 @@
+Using random seed: 3564883051
+0:00:00 load avg: 4.55 mem:   35.9 MiB Run 4 tests in parallel using 2 worker processes
+0:00:00 load avg: 4.55 mem:   82.2 MiB [1/4] test_free_threading.test_qsbr passed
+0:00:00 load avg: 4.55 mem:   79.2 MiB [2/4] test_free_threading.test_list passed
+0:00:00 load avg: 4.55 mem:   70.4 MiB [3/4] test_free_threading.test_races passed
+0:00:05 load avg: 4.98 mem:   30.7 MiB [4/4] test_free_threading.test_threading passed
+
+== Tests result: SUCCESS ==
+
+All 4 tests OK.
+
+Total duration: 5.3 sec
+Total tests: run=24
+Total test files: run=4/4
+Result: SUCCESS

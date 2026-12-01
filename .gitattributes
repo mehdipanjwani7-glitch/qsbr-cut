@@ -1,0 +1,2 @@
+# Unified-diff context lines for empty source lines contain one space.
+*.patch -whitespace

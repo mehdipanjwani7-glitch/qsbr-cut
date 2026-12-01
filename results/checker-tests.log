@@ -1,0 +1,16 @@
+test_acyclic_graph_needs_no_poll (test_cut.KernelTests.test_acyclic_graph_needs_no_poll) ... ok
+test_invalid_graphs_rejected (test_cut.KernelTests.test_invalid_graphs_rejected) ... ok
+test_no_poll_and_forged_poll (test_cut.KernelTests.test_no_poll_and_forged_poll) ... ok
+test_nullable_acquisition_loop (test_cut.KernelTests.test_nullable_acquisition_loop) ... ok
+test_solver_matches_exhaustive_cycle_cut (test_cut.KernelTests.test_solver_matches_exhaustive_cycle_cut) ... ok
+test_unreachable_cycle_does_not_create_a_poll_requirement (test_cut.KernelTests.test_unreachable_cycle_does_not_create_a_poll_requirement) ... ok
+test_continue_keeps_progress_and_ownership (test_cut.SourceTests.test_continue_keeps_progress_and_ownership) ... ok
+test_counter_write_uses_separate_budget (test_cut.SourceTests.test_counter_write_uses_separate_budget) ... ok
+test_nested_loops_cannot_reset_the_reporting_budget (test_cut.SourceTests.test_nested_loops_cannot_reset_the_reporting_budget) ... ok
+test_safe_loop_and_counter_reuse (test_cut.SourceTests.test_safe_loop_and_counter_reuse) ... ok
+test_unsafe_variants_rejected (test_cut.SourceTests.test_unsafe_variants_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.080s
+
+OK

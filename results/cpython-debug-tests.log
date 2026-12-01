@@ -1,0 +1,16 @@
+Using random seed: 3128783216
+0:00:00 load avg: 5.04 mem:   42.9 MiB Run 5 tests in parallel using 2 worker processes
+0:00:01 load avg: 5.04 mem:  144.8 MiB [1/5] test_list passed
+0:00:01 load avg: 5.04 mem:   74.8 MiB [2/5] test_tuple passed
+0:00:01 load avg: 5.04 mem:   90.1 MiB [3/5] test_sort passed
+0:00:03 load avg: 5.04 mem:   81.2 MiB [4/5] test_gc passed
+0:00:21 load avg: 4.81 mem:   35.9 MiB [5/5] test_threading passed
+
+== Tests result: SUCCESS ==
+
+All 5 tests OK.
+
+Total duration: 21.7 sec
+Total tests: run=441 skipped=12
+Total test files: run=5/5
+Result: SUCCESS

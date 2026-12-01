@@ -1,0 +1,12 @@
+{
+  "version": "3.16.0a2+dev free-threading build (heads/main:d0a6d4d, Dec  1 2026, 16:19:29) [Clang 21.0.0 (clang-2100.3.34.2)]",
+  "gil": false,
+  "config": {
+    "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no'",
+    "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+    "PY_CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+    "CC": "gcc",
+    "Py_DEBUG": 0,
+    "Py_GIL_DISABLED": 1
+  }
+}

@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this experimental software or its measurements, please cite this repository. See RELATED_WORK.md for original problem and research attribution."
+title: "QSBR Cut: Checked Cooperative Reclamation Points for Free-Threaded CPython"
+authors:
+  - family-names: "Mehdi"
+    given-names: "Muhammad"
+repository-code: "https://github.com/mehdipanjwani7-glitch/qsbr-cut"
+version: 0.1.0
+date-released: 2026-12-01
+license: MIT
+abstract: "A pinned six-function source-checking and native experiment harness developed with Codex assistance. Not an accepted CPython change or a claim of a new reclamation algorithm."

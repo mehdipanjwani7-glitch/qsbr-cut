@@ -1,0 +1,126 @@
+import itertools
+import unittest
+
+from cut import Node, Unsupported, check_lifetimes, plan, verify_progress
+from source_plan import SourcePlan
+
+
+class KernelTests(unittest.TestCase):
+    def test_nullable_acquisition_loop(self):
+        graph = [
+            Node("acquire", (1,), slot="x"),
+            Node("null-branch", (4, 2), slot="x"),
+            Node("normal", (3,), required=("x",)),
+            Node("release", (5,), slot="x"),
+            Node("exit"),
+            Node("normal", (0,), anchor=1, poll_allowed=True),
+        ]
+        self.assertEqual(plan(graph, 0, ["x"])["selected_points"], [5])
+        for i, node in [
+            (2, Node("release", (3,), slot="x")),
+            (3, Node("normal", (5,))),
+            (1, Node("branch", (4, 2))),
+        ]:
+            with self.subTest(i=i), self.assertRaises(Unsupported):
+                bad = graph.copy()
+                bad[i] = node
+                check_lifetimes(bad, 0, ["x"])
+
+    def test_no_poll_and_forged_poll(self):
+        graph = [Node("normal", (1,)), Node("normal", (0,), anchor=2, poll_allowed=True)]
+        self.assertEqual(plan(graph, 0, [])["selected_points"], [1])
+        with self.assertRaises(Unsupported):
+            verify_progress(graph, 0, set())
+        with self.assertRaises(Unsupported):
+            verify_progress(graph, 0, {0})
+
+    def test_solver_matches_exhaustive_cycle_cut(self):
+        # Includes joined cycles where one candidate can cover both loops, and
+        # disjoint cycles where selecting two is necessary.
+        for edges in [((1,), (0, 2), (1,)), ((1, 2), (1,), (2,)), ((1,), (2,), (0,))]:
+            graph = [Node("normal", (i + 3,), anchor=i, poll_allowed=True) for i in range(3)]
+            graph += [Node("branch" if len(e) == 2 else "normal", e) for e in edges]
+            valid = []
+            for k in range(4):
+                for points in itertools.combinations(range(3), k):
+                    try:
+                        verify_progress(graph, 0, set(points))
+                    except Unsupported:
+                        continue
+                    valid.append(len(points))
+            self.assertEqual(len(plan(graph, 0, [])["selected_points"]), min(valid))
+
+    def test_invalid_graphs_rejected(self):
+        for graph, slots in [
+            ([Node("normal", (99,))], []),
+            ([Node("null-branch", (0,), slot="x")], ["x"]),
+            ([Node("acquire", (0,), slot="x")], []),
+            ([Node("exit", (0,))], []),
+        ]:
+            with self.subTest(graph=graph), self.assertRaises(Unsupported):
+                plan(graph, 0, slots)
+
+    def test_acyclic_graph_needs_no_poll(self):
+        self.assertEqual(plan([Node("exit")], 0, [])["selected_points"], [])
+
+    def test_unreachable_cycle_does_not_create_a_poll_requirement(self):
+        graph = [Node("exit"), Node("normal", (1,))]
+        self.assertEqual(plan(graph, 0, [])["selected_points"], [])
+
+
+class SourceTests(unittest.TestCase):
+    SOURCE = """static int list_probe(PyObject *self, PyObject *value) {
+    for (Py_ssize_t i=0; ; i++) {
+        PyObject *obj=list_get_item_ref((PyListObject *)self,i);
+        if (obj == NULL) return 0;
+        int cmp=PyObject_RichCompareBool(obj,value,Py_EQ);
+        Py_DECREF(obj);
+        if (cmp) return cmp;
+    }
+    }"""
+
+    def test_safe_loop_and_counter_reuse(self):
+        edits, cert = SourcePlan(self.SOURCE, "list_probe").edits()
+        self.assertEqual(set(cert["reused_monotone_loop_indices"].values()), {"i"})
+        self.assertTrue(any("(size_t)i" in text for _, text in edits))
+
+    def test_counter_write_uses_separate_budget(self):
+        text = self.SOURCE.replace("int cmp=", "if(i<0) i=0; int cmp=")
+        edits, cert = SourcePlan(text, "list_probe").edits()
+        self.assertEqual(set(cert["reused_monotone_loop_indices"].values()), {None})
+        self.assertTrue(any("uint32_t _qsbr_cut_budget" in text for _, text in edits))
+
+    def test_unsafe_variants_rejected(self):
+        variants = [
+            self.SOURCE.replace("if (obj == NULL) return 0;", ""),
+            self.SOURCE.replace("Py_DECREF(obj);", ""),
+            self.SOURCE.replace("int cmp=", "Py_DECREF(obj); int cmp="),
+            self.SOURCE.replace("int cmp=", "unknown_native_call(); int cmp="),
+            self.SOURCE.replace("int cmp=", "PyObject *alias=obj; int cmp="),
+            self.SOURCE.replace("int cmp=", "PyObject **raw=self->ob_item; int cmp="),
+        ]
+        for text in variants:
+            with self.subTest(text=text), self.assertRaises(Unsupported):
+                SourcePlan(text, "list_probe").edits()
+
+    def test_continue_keeps_progress_and_ownership(self):
+        text = self.SOURCE.replace(
+            "int cmp=", "if(obj==value) { Py_DECREF(obj); continue; } int cmp="
+        )
+        self.assertEqual(len(SourcePlan(text, "list_probe").certificate()["selected_points"]), 1)
+
+    def test_nested_loops_cannot_reset_the_reporting_budget(self):
+        text = """static int list_probe(PyObject *self, PyObject *value) {
+        for(Py_ssize_t i=1;i<3000;i++) {
+            for(Py_ssize_t j=1;j<1000;j++) { int scalar=0; }
+        }
+        return 0;
+        }"""
+        edits, cert = SourcePlan(text, "list_probe").edits()
+        self.assertEqual(len(cert["selected_points"]), 2)
+        self.assertEqual(set(cert["reused_monotone_loop_indices"].values()), {None})
+        self.assertEqual(sum("++_qsbr_cut_budget" in s for _, s in edits), 2)
+
+
+if __name__ == "__main__":
+    unittest.main()

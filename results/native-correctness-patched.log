@@ -1,0 +1,11 @@
+test_concurrent_resize (__main__.ScanTests.test_concurrent_resize) ... ok
+test_exceptions_preserved (__main__.ScanTests.test_exceptions_preserved) ... ok
+test_identity_fast_path_across_poll_boundaries (__main__.ScanTests.test_identity_fast_path_across_poll_boundaries) ... ok
+test_nested_calls_and_truth_conversion (__main__.ScanTests.test_nested_calls_and_truth_conversion) ... ok
+test_random_value_and_slice_semantics (__main__.ScanTests.test_random_value_and_slice_semantics) ... ok
+test_reentrant_list_mutation (__main__.ScanTests.test_reentrant_list_mutation) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.136s
+
+OK

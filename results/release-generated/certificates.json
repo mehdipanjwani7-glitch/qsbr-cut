@@ -1,0 +1,640 @@
+{
+  "schema": 1,
+  "base_commit": "d0a6d4da5009a2faa47f4c0a8b5a60065f8b32b0",
+  "author": "Muhammad Mehdi",
+  "status": "experimental; not an upstream accepted fix",
+  "contracts_sha256": {
+    "Include/internal/pycore_qsbr.h": "d63e0279ee76ae7f41c63c10909c74d02ad6b1a4dec7cdd8a820444bb2967c4b",
+    "Include/internal/pycore_tstate.h": "bee30f4bc9f9375541f3b6cff01f5aebe4f05793656a3e64d20e6cda5d0a2253",
+    "Include/internal/pycore_pystate.h": "10fe09dc81f7f977553d4a66b994ca54a59b4f4641e241b690a3d50cf657c224",
+    "Include/cpython/listobject.h": "01db083043a33e64b99e8d8ac7da1862042a0e56e2899b5856662e2080faffe9",
+    "Include/cpython/tupleobject.h": "75b0883057abdeda45858390562d97d5e28b75dcea4870268fd45525cdd91518",
+    "Include/refcount.h": "96487de2a147f0b02b2314898b63d705dadaecdd94268af4130ae06add8e441d",
+    "Objects/clinic/listobject.c.h": "40fadd8d0845b5fbe924a899c29a13e36bbfff74e620189ce929ef8e832b6fd6",
+    "Objects/clinic/tupleobject.c.h": "4b8d3a37a03bc490a4370aee4412856690d3deaf9a2391d632d77bda3eb1a7d4",
+    "build/pyconfig.h": "f785a71575d936bc9a2594d486bda20888af0ff8417e45fe5f3394722315f6ad",
+    "Objects/listobject.c": "357fe380782dd6c223f6e511db7cd3c5e02fe6be8c9feb77a0832084eb901ec7",
+    "Objects/tupleobject.c": "b2a1150bfd53550e5d48a3ff04659c1acbabf1f524fd3e2261722e8965c4b070"
+  },
+  "certificates": [
+    {
+      "graph_sha256": "0c3aa32b9432ebb9ffc47c63fb3227eb4996146fd0753a61eac669a1677ca0a1",
+      "selected_points": [
+        11
+      ],
+      "tracked_slots": [
+        "item"
+      ],
+      "lifetime_states": 15,
+      "progress": {
+        "topological_order": [
+          10,
+          12,
+          9,
+          8,
+          7,
+          6,
+          5,
+          3,
+          4,
+          2,
+          11
+        ],
+        "maximum_abstract_steps_between_candidate_visits": 8,
+        "reachable_nodes": 11
+      },
+      "function": "list_contains",
+      "source_sha256": "357fe380782dd6c223f6e511db7cd3c5e02fe6be8c9feb77a0832084eb901ec7",
+      "function_sha256": "2edd53fc3e5ac4052f1765c947d943c263b365ce9960c1e89e10f13b1cdbc117",
+      "entry_assumptions": [
+        "Caller permits reentry/quiescence and keeps object parameters alive",
+        "Tuple entrypoints receive an immutable tuple as their receiver"
+      ],
+      "trusted_api_contracts": [
+        "PyErr_SetString",
+        "PyLong_FromSsize_t",
+        "PyObject_RichCompareBool",
+        "PyTuple_GET_ITEM",
+        "PyTuple_GET_SIZE",
+        "Py_DECREF",
+        "Py_SIZE",
+        "_PyTuple_CAST",
+        "list_get_item_ref"
+      ],
+      "scope": "Local source lifetime and abstract cycle-progress checks; not arbitrary C verification or a wall-time/RSS bound",
+      "poll_interval_candidate_visits": 1024,
+      "maximum_abstract_steps_between_reports": 8192,
+      "insertion_offsets": [
+        19887
+      ],
+      "reused_monotone_loop_indices": {
+        "11": "i"
+      },
+      "compiler": {
+        "argv": [
+          "gcc",
+          "-fno-omit-frame-pointer",
+          "-mno-omit-leaf-frame-pointer",
+          "-fno-strict-overflow",
+          "-Wsign-compare",
+          "-Wunreachable-code",
+          "-DNDEBUG",
+          "-g",
+          "-O3",
+          "-Wall",
+          "-std=c11",
+          "-Wextra",
+          "-Wno-unused-parameter",
+          "-Wno-missing-field-initializers",
+          "-Wstrict-prototypes",
+          "-Werror=implicit-function-declaration",
+          "-fvisibility=hidden",
+          "-Werror=unguarded-availability",
+          "-I../Include/internal",
+          "-I../Include/internal/mimalloc",
+          "-IObjects",
+          "-IInclude",
+          "-IPython",
+          "-I.",
+          "-I../Include",
+          "-DPy_BUILD_CORE",
+          "../Objects/listobject.c",
+          "-fsyntax-only",
+          "-Xclang",
+          "-ast-dump=json",
+          "-Xclang",
+          "-ast-dump-filter=list_contains"
+        ],
+        "direct_calls": [
+          "PyObject_RichCompareBool",
+          "Py_DECREF",
+          "list_get_item_ref"
+        ],
+        "version": "Apple clang version 21.0.0 (clang-2100.3.34.2)\nTarget: arm64-apple-darwin27.0.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n"
+      },
+      "entry_binding": "List receiver from list sequence slot/clinic wrapper; element acquisition returns a strong reference",
+      "source_path": "Objects/listobject.c"
+    },
+    {
+      "graph_sha256": "324eec4699650c16f0f09bfe47663cb61226d9adc462e2c304c08a227531f78e",
+      "selected_points": [
+        14
+      ],
+      "tracked_slots": [
+        "obj"
+      ],
+      "lifetime_states": 31,
+      "progress": {
+        "topological_order": [
+          13,
+          23,
+          12,
+          22,
+          10,
+          11,
+          21,
+          9,
+          20,
+          8,
+          19,
+          5,
+          7,
+          18,
+          4,
+          6,
+          17,
+          16,
+          15,
+          3,
+          2,
+          14,
+          1
+        ],
+        "maximum_abstract_steps_between_candidate_visits": 12,
+        "reachable_nodes": 23
+      },
+      "function": "list_index_impl",
+      "source_sha256": "357fe380782dd6c223f6e511db7cd3c5e02fe6be8c9feb77a0832084eb901ec7",
+      "function_sha256": "8f565447a0be468f032c14842a48fed63834b30134f3696a36a602d26ad6e692",
+      "entry_assumptions": [
+        "Caller permits reentry/quiescence and keeps object parameters alive",
+        "Tuple entrypoints receive an immutable tuple as their receiver"
+      ],
+      "trusted_api_contracts": [
+        "PyErr_SetString",
+        "PyLong_FromSsize_t",
+        "PyObject_RichCompareBool",
+        "PyTuple_GET_ITEM",
+        "PyTuple_GET_SIZE",
+        "Py_DECREF",
+        "Py_SIZE",
+        "_PyTuple_CAST",
+        "list_get_item_ref"
+      ],
+      "scope": "Local source lifetime and abstract cycle-progress checks; not arbitrary C verification or a wall-time/RSS bound",
+      "poll_interval_candidate_visits": 1024,
+      "maximum_abstract_steps_between_reports": 12288,
+      "insertion_offsets": [
+        101147
+      ],
+      "reused_monotone_loop_indices": {
+        "14": "i"
+      },
+      "compiler": {
+        "argv": [
+          "gcc",
+          "-fno-omit-frame-pointer",
+          "-mno-omit-leaf-frame-pointer",
+          "-fno-strict-overflow",
+          "-Wsign-compare",
+          "-Wunreachable-code",
+          "-DNDEBUG",
+          "-g",
+          "-O3",
+          "-Wall",
+          "-std=c11",
+          "-Wextra",
+          "-Wno-unused-parameter",
+          "-Wno-missing-field-initializers",
+          "-Wstrict-prototypes",
+          "-Werror=implicit-function-declaration",
+          "-fvisibility=hidden",
+          "-Werror=unguarded-availability",
+          "-I../Include/internal",
+          "-I../Include/internal/mimalloc",
+          "-IObjects",
+          "-IInclude",
+          "-IPython",
+          "-I.",
+          "-I../Include",
+          "-DPy_BUILD_CORE",
+          "../Objects/listobject.c",
+          "-fsyntax-only",
+          "-Xclang",
+          "-ast-dump=json",
+          "-Xclang",
+          "-ast-dump-filter=list_index_impl"
+        ],
+        "direct_calls": [
+          "PyErr_SetString",
+          "PyLong_FromSsize_t",
+          "PyObject_RichCompareBool",
+          "Py_DECREF",
+          "_Py_SIZE_impl",
+          "list_get_item_ref"
+        ],
+        "version": "Apple clang version 21.0.0 (clang-2100.3.34.2)\nTarget: arm64-apple-darwin27.0.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n"
+      },
+      "entry_binding": "List receiver from list sequence slot/clinic wrapper; element acquisition returns a strong reference",
+      "source_path": "Objects/listobject.c"
+    },
+    {
+      "graph_sha256": "13ebf32538ec9ac457b06fc47dd3a944481533de441d865d3791d2ce324b986d",
+      "selected_points": [
+        17
+      ],
+      "tracked_slots": [
+        "obj"
+      ],
+      "lifetime_states": 23,
+      "progress": {
+        "topological_order": [
+          16,
+          19,
+          15,
+          18,
+          13,
+          14,
+          9,
+          12,
+          1,
+          8,
+          11,
+          7,
+          10,
+          4,
+          6,
+          3,
+          5,
+          2,
+          17
+        ],
+        "maximum_abstract_steps_between_candidate_visits": 10,
+        "reachable_nodes": 19
+      },
+      "function": "list_count_impl",
+      "source_sha256": "357fe380782dd6c223f6e511db7cd3c5e02fe6be8c9feb77a0832084eb901ec7",
+      "function_sha256": "884fcf1b560c5196cb422f559870bb3d7e119d91357b3233622e58b6e8765be0",
+      "entry_assumptions": [
+        "Caller permits reentry/quiescence and keeps object parameters alive",
+        "Tuple entrypoints receive an immutable tuple as their receiver"
+      ],
+      "trusted_api_contracts": [
+        "PyErr_SetString",
+        "PyLong_FromSsize_t",
+        "PyObject_RichCompareBool",
+        "PyTuple_GET_ITEM",
+        "PyTuple_GET_SIZE",
+        "Py_DECREF",
+        "Py_SIZE",
+        "_PyTuple_CAST",
+        "list_get_item_ref"
+      ],
+      "scope": "Local source lifetime and abstract cycle-progress checks; not arbitrary C verification or a wall-time/RSS bound",
+      "poll_interval_candidate_visits": 1024,
+      "maximum_abstract_steps_between_reports": 10240,
+      "insertion_offsets": [
+        101925
+      ],
+      "reused_monotone_loop_indices": {
+        "17": "i"
+      },
+      "compiler": {
+        "argv": [
+          "gcc",
+          "-fno-omit-frame-pointer",
+          "-mno-omit-leaf-frame-pointer",
+          "-fno-strict-overflow",
+          "-Wsign-compare",
+          "-Wunreachable-code",
+          "-DNDEBUG",
+          "-g",
+          "-O3",
+          "-Wall",
+          "-std=c11",
+          "-Wextra",
+          "-Wno-unused-parameter",
+          "-Wno-missing-field-initializers",
+          "-Wstrict-prototypes",
+          "-Werror=implicit-function-declaration",
+          "-fvisibility=hidden",
+          "-Werror=unguarded-availability",
+          "-I../Include/internal",
+          "-I../Include/internal/mimalloc",
+          "-IObjects",
+          "-IInclude",
+          "-IPython",
+          "-I.",
+          "-I../Include",
+          "-DPy_BUILD_CORE",
+          "../Objects/listobject.c",
+          "-fsyntax-only",
+          "-Xclang",
+          "-ast-dump=json",
+          "-Xclang",
+          "-ast-dump-filter=list_count_impl"
+        ],
+        "direct_calls": [
+          "PyLong_FromSsize_t",
+          "PyObject_RichCompareBool",
+          "Py_DECREF",
+          "list_get_item_ref"
+        ],
+        "version": "Apple clang version 21.0.0 (clang-2100.3.34.2)\nTarget: arm64-apple-darwin27.0.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n"
+      },
+      "entry_binding": "List receiver from list sequence slot/clinic wrapper; element acquisition returns a strong reference",
+      "source_path": "Objects/listobject.c"
+    },
+    {
+      "graph_sha256": "ad5216ee8987b00a1ce77f7c0e74ad08486119ffcd9ef2fe89348d518fa9db8a",
+      "selected_points": [
+        5
+      ],
+      "tracked_slots": [],
+      "lifetime_states": 8,
+      "progress": {
+        "topological_order": [
+          4,
+          8,
+          3,
+          7,
+          6,
+          2,
+          1,
+          5
+        ],
+        "maximum_abstract_steps_between_candidate_visits": 5,
+        "reachable_nodes": 8
+      },
+      "function": "tuple_contains",
+      "source_sha256": "b2a1150bfd53550e5d48a3ff04659c1acbabf1f524fd3e2261722e8965c4b070",
+      "function_sha256": "f34159699d08198c548c39c528ec4d9d96d828e6b75255f67ba3489022adfd50",
+      "entry_assumptions": [
+        "Caller permits reentry/quiescence and keeps object parameters alive",
+        "Tuple entrypoints receive an immutable tuple as their receiver"
+      ],
+      "trusted_api_contracts": [
+        "PyErr_SetString",
+        "PyLong_FromSsize_t",
+        "PyObject_RichCompareBool",
+        "PyTuple_GET_ITEM",
+        "PyTuple_GET_SIZE",
+        "Py_DECREF",
+        "Py_SIZE",
+        "_PyTuple_CAST",
+        "list_get_item_ref"
+      ],
+      "scope": "Local source lifetime and abstract cycle-progress checks; not arbitrary C verification or a wall-time/RSS bound",
+      "poll_interval_candidate_visits": 1024,
+      "maximum_abstract_steps_between_reports": 5120,
+      "insertion_offsets": [
+        11744
+      ],
+      "reused_monotone_loop_indices": {
+        "5": "i"
+      },
+      "compiler": {
+        "argv": [
+          "gcc",
+          "-fno-omit-frame-pointer",
+          "-mno-omit-leaf-frame-pointer",
+          "-fno-strict-overflow",
+          "-Wsign-compare",
+          "-Wunreachable-code",
+          "-DNDEBUG",
+          "-g",
+          "-O3",
+          "-Wall",
+          "-std=c11",
+          "-Wextra",
+          "-Wno-unused-parameter",
+          "-Wno-missing-field-initializers",
+          "-Wstrict-prototypes",
+          "-Werror=implicit-function-declaration",
+          "-fvisibility=hidden",
+          "-Werror=unguarded-availability",
+          "-I../Include/internal",
+          "-I../Include/internal/mimalloc",
+          "-IObjects",
+          "-IInclude",
+          "-IPython",
+          "-I.",
+          "-I../Include",
+          "-DPy_BUILD_CORE",
+          "../Objects/tupleobject.c",
+          "-fsyntax-only",
+          "-Xclang",
+          "-ast-dump=json",
+          "-Xclang",
+          "-ast-dump-filter=tuple_contains"
+        ],
+        "direct_calls": [
+          "PyObject_RichCompareBool",
+          "_Py_SIZE_impl"
+        ],
+        "version": "Apple clang version 21.0.0 (clang-2100.3.34.2)\nTarget: arm64-apple-darwin27.0.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n"
+      },
+      "entry_binding": "Immutable tuple receiver from tuple sequence slot/clinic wrapper",
+      "source_path": "Objects/tupleobject.c"
+    },
+    {
+      "graph_sha256": "a0c9cbe233ea2923e8a773a0bfa661506fbe643fc509b069fa138b40b4f4c7aa",
+      "selected_points": [
+        10
+      ],
+      "tracked_slots": [],
+      "lifetime_states": 20,
+      "progress": {
+        "topological_order": [
+          9,
+          20,
+          8,
+          19,
+          5,
+          7,
+          18,
+          4,
+          6,
+          17,
+          16,
+          15,
+          12,
+          14,
+          13,
+          11,
+          3,
+          10,
+          2,
+          1
+        ],
+        "maximum_abstract_steps_between_candidate_visits": 12,
+        "reachable_nodes": 20
+      },
+      "function": "tuple_index_impl",
+      "source_sha256": "b2a1150bfd53550e5d48a3ff04659c1acbabf1f524fd3e2261722e8965c4b070",
+      "function_sha256": "d5b645e950b13ba0ff41f8df01b759a4cdf06b64d5467c4440b2bcbbfcec10df",
+      "entry_assumptions": [
+        "Caller permits reentry/quiescence and keeps object parameters alive",
+        "Tuple entrypoints receive an immutable tuple as their receiver"
+      ],
+      "trusted_api_contracts": [
+        "PyErr_SetString",
+        "PyLong_FromSsize_t",
+        "PyObject_RichCompareBool",
+        "PyTuple_GET_ITEM",
+        "PyTuple_GET_SIZE",
+        "Py_DECREF",
+        "Py_SIZE",
+        "_PyTuple_CAST",
+        "list_get_item_ref"
+      ],
+      "scope": "Local source lifetime and abstract cycle-progress checks; not arbitrary C verification or a wall-time/RSS bound",
+      "poll_interval_candidate_visits": 1024,
+      "maximum_abstract_steps_between_reports": 12288,
+      "insertion_offsets": [
+        18351
+      ],
+      "reused_monotone_loop_indices": {
+        "10": "i"
+      },
+      "compiler": {
+        "argv": [
+          "gcc",
+          "-fno-omit-frame-pointer",
+          "-mno-omit-leaf-frame-pointer",
+          "-fno-strict-overflow",
+          "-Wsign-compare",
+          "-Wunreachable-code",
+          "-DNDEBUG",
+          "-g",
+          "-O3",
+          "-Wall",
+          "-std=c11",
+          "-Wextra",
+          "-Wno-unused-parameter",
+          "-Wno-missing-field-initializers",
+          "-Wstrict-prototypes",
+          "-Werror=implicit-function-declaration",
+          "-fvisibility=hidden",
+          "-Werror=unguarded-availability",
+          "-I../Include/internal",
+          "-I../Include/internal/mimalloc",
+          "-IObjects",
+          "-IInclude",
+          "-IPython",
+          "-I.",
+          "-I../Include",
+          "-DPy_BUILD_CORE",
+          "../Objects/tupleobject.c",
+          "-fsyntax-only",
+          "-Xclang",
+          "-ast-dump=json",
+          "-Xclang",
+          "-ast-dump-filter=tuple_index_impl"
+        ],
+        "direct_calls": [
+          "PyErr_SetString",
+          "PyLong_FromSsize_t",
+          "PyObject_RichCompareBool",
+          "_Py_SIZE_impl"
+        ],
+        "version": "Apple clang version 21.0.0 (clang-2100.3.34.2)\nTarget: arm64-apple-darwin27.0.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n"
+      },
+      "entry_binding": "Immutable tuple receiver from tuple sequence slot/clinic wrapper",
+      "source_path": "Objects/tupleobject.c"
+    },
+    {
+      "graph_sha256": "3d8f9924c33cbb7cd8f37df47e86f976cfc3d9389f8f012093f057651fed6011",
+      "selected_points": [
+        9
+      ],
+      "tracked_slots": [],
+      "lifetime_states": 12,
+      "progress": {
+        "topological_order": [
+          8,
+          12,
+          7,
+          11,
+          4,
+          6,
+          10,
+          3,
+          5,
+          2,
+          9,
+          1
+        ],
+        "maximum_abstract_steps_between_candidate_visits": 6,
+        "reachable_nodes": 12
+      },
+      "function": "tuple_count_impl",
+      "source_sha256": "b2a1150bfd53550e5d48a3ff04659c1acbabf1f524fd3e2261722e8965c4b070",
+      "function_sha256": "12363787f4529bcd18c7952abce10241f858b86eb7e49bbdf673f4249838cde5",
+      "entry_assumptions": [
+        "Caller permits reentry/quiescence and keeps object parameters alive",
+        "Tuple entrypoints receive an immutable tuple as their receiver"
+      ],
+      "trusted_api_contracts": [
+        "PyErr_SetString",
+        "PyLong_FromSsize_t",
+        "PyObject_RichCompareBool",
+        "PyTuple_GET_ITEM",
+        "PyTuple_GET_SIZE",
+        "Py_DECREF",
+        "Py_SIZE",
+        "_PyTuple_CAST",
+        "list_get_item_ref"
+      ],
+      "scope": "Local source lifetime and abstract cycle-progress checks; not arbitrary C verification or a wall-time/RSS bound",
+      "poll_interval_candidate_visits": 1024,
+      "maximum_abstract_steps_between_reports": 6144,
+      "insertion_offsets": [
+        19011
+      ],
+      "reused_monotone_loop_indices": {
+        "9": "i"
+      },
+      "compiler": {
+        "argv": [
+          "gcc",
+          "-fno-omit-frame-pointer",
+          "-mno-omit-leaf-frame-pointer",
+          "-fno-strict-overflow",
+          "-Wsign-compare",
+          "-Wunreachable-code",
+          "-DNDEBUG",
+          "-g",
+          "-O3",
+          "-Wall",
+          "-std=c11",
+          "-Wextra",
+          "-Wno-unused-parameter",
+          "-Wno-missing-field-initializers",
+          "-Wstrict-prototypes",
+          "-Werror=implicit-function-declaration",
+          "-fvisibility=hidden",
+          "-Werror=unguarded-availability",
+          "-I../Include/internal",
+          "-I../Include/internal/mimalloc",
+          "-IObjects",
+          "-IInclude",
+          "-IPython",
+          "-I.",
+          "-I../Include",
+          "-DPy_BUILD_CORE",
+          "../Objects/tupleobject.c",
+          "-fsyntax-only",
+          "-Xclang",
+          "-ast-dump=json",
+          "-Xclang",
+          "-ast-dump-filter=tuple_count_impl"
+        ],
+        "direct_calls": [
+          "PyLong_FromSsize_t",
+          "PyObject_RichCompareBool",
+          "_Py_SIZE_impl"
+        ],
+        "version": "Apple clang version 21.0.0 (clang-2100.3.34.2)\nTarget: arm64-apple-darwin27.0.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n"
+      },
+      "entry_binding": "Immutable tuple receiver from tuple sequence slot/clinic wrapper",
+      "source_path": "Objects/tupleobject.c"
+    }
+  ],
+  "patch_sha256": "dfa0497d117209e2360045ec87dc3626e263d5e1abfd520e5a61af304a7d7442",
+  "limitations": [
+    "Pinned six-function adapter, not arbitrary C verification",
+    "Entry and API contracts require manual review",
+    "No bound on opaque calls, scheduling, other stalled threads or RSS"
+  ]
+}
