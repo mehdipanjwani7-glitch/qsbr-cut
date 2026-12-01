@@ -25,11 +25,12 @@ test_real_restarted_inner_index (test_frontier_native.NativeEmissionTests.test_r
 test_complete_controlled_matrix_passes (test_matrix.MatrixQualificationTests.test_complete_controlled_matrix_passes) ... ok
 test_excessive_slowdown_fails (test_matrix.MatrixQualificationTests.test_excessive_slowdown_fails) ... ok
 test_invalid_evidence_is_rejected (test_matrix.MatrixQualificationTests.test_invalid_evidence_is_rejected) ... ok
+test_missing_build_settings_cannot_hide_a_configuration_mismatch (test_matrix.MatrixQualificationTests.test_missing_build_settings_cannot_hide_a_configuration_mismatch) ... ok
 test_no_memory_improvement_fails (test_matrix.MatrixQualificationTests.test_no_memory_improvement_fails) ... ok
 test_runner_does_not_succeed_with_incomplete_overlap (test_matrix.MatrixQualificationTests.test_runner_does_not_succeed_with_incomplete_overlap) ... ok
 test_runner_preserves_timeout_and_malformed_output (test_matrix.MatrixQualificationTests.test_runner_preserves_timeout_and_malformed_output) ... ok
 
 ----------------------------------------------------------------------
-Ran 30 tests in 1.651s
+Ran 31 tests in 1.552s
 
 OK

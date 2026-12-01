@@ -1,0 +1,15 @@
+test_missing_build_settings_cannot_hide_a_configuration_mismatch (test_matrix.MatrixQualificationTests.test_missing_build_settings_cannot_hide_a_configuration_mismatch) ... FAIL
+
+======================================================================
+FAIL: test_missing_build_settings_cannot_hide_a_configuration_mismatch (test_matrix.MatrixQualificationTests.test_missing_build_settings_cannot_hide_a_configuration_mismatch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<qsbr-cut>/test_matrix.py", line 220, in test_missing_build_settings_cannot_hide_a_configuration_mismatch
+    with self.assertRaisesRegex(ValueError, "build"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

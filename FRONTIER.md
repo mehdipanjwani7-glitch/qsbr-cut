@@ -78,7 +78,7 @@ adapter remains unsuitable for certifying arbitrary C.
 The a3 audit additionally checks live tracked references used inside an
 acquisition's arguments, before assigning its result. It rejects uninitialized
 and consumed receivers and nested uses that were previously omitted from
-the acquisition node. All 30 checker/qualification tests pass, and both sets
+the acquisition node. All 31 checker/qualification tests pass, and both sets
 of six pinned plans replay unchanged. The [readiness review](RUNTIME_READINESS.md)
 also records corrected benchmark qualification, stronger native tests and
 the outstanding runtime design questions.

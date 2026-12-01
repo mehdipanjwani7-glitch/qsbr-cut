@@ -1,0 +1,134 @@
+{
+  "candidate": "eff3200025a1252bbc1e81b4f965aa9aa2271452",
+  "files": [
+    {
+      "path": "Objects/listobject.c",
+      "sha256": "9b835ad43b651a1c4a974f0fb5739e6cb429d08c6ea31af37e0902940205649b",
+      "entrypoint_mentions": [
+        {
+          "line": 712,
+          "text": "list_contains(PyObject *aa, PyObject *el)"
+        },
+        {
+          "line": 3409,
+          "text": "list_index_impl(PyListObject *self, PyObject *value, Py_ssize_t start,"
+        },
+        {
+          "line": 3457,
+          "text": "list_count_impl(PyListObject *self, PyObject *value)"
+        },
+        {
+          "line": 3733,
+          "text": "list_contains,                              /* sq_contains */"
+        }
+      ]
+    },
+    {
+      "path": "Objects/tupleobject.c",
+      "sha256": "d1572e0a691cf8e248e8ff1a4d1d4d4c4e460c5107303dcb0e448c32b340dbe3",
+      "entrypoint_mentions": [
+        {
+          "line": 439,
+          "text": "tuple_contains(PyObject *self, PyObject *el)"
+        },
+        {
+          "line": 697,
+          "text": "tuple_index_impl(PyTupleObject *self, PyObject *value, Py_ssize_t start,"
+        },
+        {
+          "line": 742,
+          "text": "tuple_count_impl(PyTupleObject *self, PyObject *value)"
+        },
+        {
+          "line": 905,
+          "text": "tuple_contains,                             /* sq_contains */"
+        }
+      ]
+    },
+    {
+      "path": "Objects/clinic/listobject.c.h",
+      "sha256": "40fadd8d0845b5fbe924a899c29a13e36bbfff74e620189ce929ef8e832b6fd6",
+      "entrypoint_mentions": [
+        {
+          "line": 376,
+          "text": "list_index_impl(PyListObject *self, PyObject *value, Py_ssize_t start,"
+        },
+        {
+          "line": 404,
+          "text": "return_value = list_index_impl((PyListObject *)self, value, start, stop);"
+        },
+        {
+          "line": 420,
+          "text": "list_count_impl(PyListObject *self, PyObject *value);"
+        },
+        {
+          "line": 427,
+          "text": "return_value = list_count_impl((PyListObject *)self, value);"
+        }
+      ]
+    },
+    {
+      "path": "Objects/clinic/tupleobject.c.h",
+      "sha256": "4b8d3a37a03bc490a4370aee4412856690d3deaf9a2391d632d77bda3eb1a7d4",
+      "entrypoint_mentions": [
+        {
+          "line": 19,
+          "text": "tuple_index_impl(PyTupleObject *self, PyObject *value, Py_ssize_t start,"
+        },
+        {
+          "line": 47,
+          "text": "return_value = tuple_index_impl((PyTupleObject *)self, value, start, stop);"
+        },
+        {
+          "line": 63,
+          "text": "tuple_count_impl(PyTupleObject *self, PyObject *value);"
+        },
+        {
+          "line": 70,
+          "text": "return_value = tuple_count_impl((PyTupleObject *)self, value);"
+        }
+      ]
+    },
+    {
+      "path": "Objects/abstract.c",
+      "sha256": "cadce0f53ac5d8217f7f52a837748ceea05b22f3b747e78d4a60c9fcc50781ee",
+      "entrypoint_mentions": []
+    },
+    {
+      "path": "Objects/object.c",
+      "sha256": "ae7821f9b2a6df7e4853ac38ae97b1376504a505de94a4626ac10c87b8a08514",
+      "entrypoint_mentions": []
+    },
+    {
+      "path": "Python/bytecodes.c",
+      "sha256": "b1d34e0bb4e7449bef1267a66dcd19ff7ad43f57f6f9397e5587fb1714957e59",
+      "entrypoint_mentions": []
+    },
+    {
+      "path": "Python/generated_cases.c.h",
+      "sha256": "d8d0c3ec5acbc5ddd35992edf9cc8a14d9d9b4f565347269071be2b414e5dcd8",
+      "entrypoint_mentions": []
+    },
+    {
+      "path": "Include/internal/pycore_stackref.h",
+      "sha256": "0623463bc762b738f97f91ebcf608227bda16b542803cd579a1ec072ccbc50a0",
+      "entrypoint_mentions": []
+    },
+    {
+      "path": "Include/internal/pycore_object_deferred.h",
+      "sha256": "a12b53f5b0e1b71472bf7010eb8db1bc9bed70ff1bc399362975f00d9dcfd561",
+      "entrypoint_mentions": []
+    },
+    {
+      "path": "Doc/extending/extending.rst",
+      "sha256": "c343c4298b9a0e0791b426a124d99ec31f2f1016c7442db46081bb73512d9d76",
+      "entrypoint_mentions": []
+    },
+    {
+      "path": "Doc/howto/free-threading-extensions.rst",
+      "sha256": "37a9c555813152025749cddd4e56b123ffde1b09c882dc5c7f255b9d6b96e3a6",
+      "entrypoint_mentions": []
+    }
+  ],
+  "scope": "Source inventory, not a proof covering arbitrary C callers or extension modules"
+}

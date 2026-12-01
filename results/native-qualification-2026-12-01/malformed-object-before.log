@@ -1,0 +1,24 @@
+test_runner_preserves_timeout_and_malformed_output (test_matrix.MatrixQualificationTests.test_runner_preserves_timeout_and_malformed_output) ... Completed paired trial 1/3
+Completed paired trial 2/3
+Completed paired trial 3/3
+
+  test_runner_preserves_timeout_and_malformed_output (test_matrix.MatrixQualificationTests.test_runner_preserves_timeout_and_malformed_output) (failure='SimpleNamespace') ... ERROR
+
+======================================================================
+ERROR: test_runner_preserves_timeout_and_malformed_output (test_matrix.MatrixQualificationTests.test_runner_preserves_timeout_and_malformed_output) (failure='SimpleNamespace')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<qsbr-cut>/test_matrix.py", line 49, in test_runner_preserves_timeout_and_malformed_output
+    run_matrix.main()
+  File "<qsbr-cut>/run_matrix.py", line 266, in main
+    report["summary"] = qualify(report)
+                        ^^^^^^^^^^^^^^^
+  File "<qsbr-cut>/run_matrix.py", line 54, in qualify
+    if sample["gil_enabled"] is not False or sample["build"]["Py_GIL_DISABLED"] != 1:
+       ~~~~~~^^^^^^^^^^^^^^^
+KeyError: 'gil_enabled'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.028s
+
+FAILED (errors=1)

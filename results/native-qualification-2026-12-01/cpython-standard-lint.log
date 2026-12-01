@@ -1,0 +1,137 @@
+2026-12-01T20:54:22.1592668Z Current runner version: '2.338.2'
+2026-12-01T20:54:22.1618220Z ##[group]Runner Image Provisioner
+2026-12-01T20:54:22.1619164Z Hosted Compute Agent
+2026-12-01T20:54:22.1619819Z Version: 20261111.635
+2026-12-01T20:54:22.1620464Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-01T20:54:22.1621252Z Build Date: 2026-11-11T01:49:01Z
+2026-12-01T20:54:22.1621944Z Worker ID: {74a3cb58-8b67-476f-8217-fe581fbea27e}
+2026-12-01T20:54:22.1622732Z Region: westcentralus
+2026-12-01T20:54:22.1623404Z Cloud: Azure
+2026-12-01T20:54:22.1623947Z ##[endgroup]
+2026-12-01T20:54:22.1625635Z ##[group]Operating System
+2026-12-01T20:54:22.1626296Z Ubuntu
+2026-12-01T20:54:22.1626812Z 24.04.5
+2026-12-01T20:54:22.1627441Z LTS
+2026-12-01T20:54:22.1628313Z ##[endgroup]
+2026-12-01T20:54:22.1629492Z ##[group]Runner Image
+2026-12-01T20:54:22.1630630Z Image: ubuntu-24.04
+2026-12-01T20:54:22.1631721Z Version: 20261122.23.1
+2026-12-01T20:54:22.1633976Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261122.23/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-01T20:54:22.1637227Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261122.23
+2026-12-01T20:54:22.1639120Z ##[endgroup]
+2026-12-01T20:54:22.1640981Z ##[group]GITHUB_TOKEN Permissions
+2026-12-01T20:54:22.1643286Z Contents: read
+2026-12-01T20:54:22.1644486Z Metadata: read
+2026-12-01T20:54:22.1645687Z ##[endgroup]
+2026-12-01T20:54:22.1648564Z Secret source: Actions
+2026-12-01T20:54:22.1649825Z Cache mode: write
+2026-12-01T20:54:22.1650602Z Prepare workflow directory
+2026-12-01T20:54:22.2044427Z Prepare all required actions
+2026-12-01T20:54:22.2167187Z Complete job name: lint
+2026-12-01T20:54:22.3246829Z ##[group]Run git init .
+2026-12-01T20:54:22.3247663Z git init .
+2026-12-01T20:54:22.3248623Z git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+2026-12-01T20:54:22.3250016Z git fetch --depth=1 origin "$GITHUB_SHA"
+2026-12-01T20:54:22.3250808Z git checkout --detach FETCH_HEAD
+2026-12-01T20:54:22.4343853Z shell: /usr/bin/bash -e {0}
+2026-12-01T20:54:22.4345325Z ##[endgroup]
+2026-12-01T20:54:22.4691595Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-01T20:54:22.4692971Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-01T20:54:22.4694049Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-01T20:54:22.4695239Z hint: call:
+2026-12-01T20:54:22.4695851Z hint:
+2026-12-01T20:54:22.4696545Z hint: 	git config --global init.defaultBranch <name>
+2026-12-01T20:54:22.4778569Z hint:
+2026-12-01T20:54:22.4779817Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-01T20:54:22.4781454Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-01T20:54:22.4782699Z hint:
+2026-12-01T20:54:22.4783435Z hint: 	git branch -m <name>
+2026-12-01T20:54:22.4784057Z hint:
+2026-12-01T20:54:22.4785065Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-01T20:54:23.0048037Z From https://github.com/mehdipanjwani7-glitch/qsbr-cut
+2026-12-01T20:54:23.0049671Z  * branch            90db311a7d2135e62f2e90c23040115165ef0b70 -> FETCH_HEAD
+2026-12-01T20:54:23.0051625Z Initialized empty Git repository in /home/runner/work/qsbr-cut/qsbr-cut/.git/
+2026-12-01T20:54:23.0239674Z HEAD is now at 90db311 ci: Validate the exact proposal with CPython lint hooks
+2026-12-01T20:54:23.0388126Z ##[group]Run echo 'dcc23501cbaf3f7f4a59b81e1d4ef688942eaa9ad325ae718250daaafc7a9a98  results/upstream-2026-12-01/upstream.patch' | sha256sum --check
+2026-12-01T20:54:23.0390861Z echo 'dcc23501cbaf3f7f4a59b81e1d4ef688942eaa9ad325ae718250daaafc7a9a98  results/upstream-2026-12-01/upstream.patch' | sha256sum --check
+2026-12-01T20:54:23.0392465Z git init .local/cpython
+2026-12-01T20:54:23.0393760Z git -C .local/cpython fetch --depth=1 https://github.com/python/cpython.git ce50df41e3b9aa68b10bbe49cbb57382d6201ec8
+2026-12-01T20:54:23.0395643Z git -C .local/cpython checkout --detach FETCH_HEAD
+2026-12-01T20:54:23.0396948Z git -C .local/cpython apply --check "$GITHUB_WORKSPACE/results/upstream-2026-12-01/upstream.patch"
+2026-12-01T20:54:23.0398559Z git -C .local/cpython apply "$GITHUB_WORKSPACE/results/upstream-2026-12-01/upstream.patch"
+2026-12-01T20:54:23.0441474Z shell: /usr/bin/bash -e {0}
+2026-12-01T20:54:23.0442104Z ##[endgroup]
+2026-12-01T20:54:23.0528740Z results/upstream-2026-12-01/upstream.patch: OK
+2026-12-01T20:54:23.0561198Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-01T20:54:23.0562669Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-01T20:54:23.0564934Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-01T20:54:23.0566494Z hint: call:
+2026-12-01T20:54:23.0567241Z hint:
+2026-12-01T20:54:23.0567843Z hint: 	git config --global init.defaultBranch <name>
+2026-12-01T20:54:23.0568650Z hint:
+2026-12-01T20:54:23.0569346Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-01T20:54:23.0570577Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-01T20:54:23.0571560Z hint:
+2026-12-01T20:54:23.0572022Z hint: 	git branch -m <name>
+2026-12-01T20:54:23.0572574Z hint:
+2026-12-01T20:54:23.0573358Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-01T20:54:23.0575198Z Initialized empty Git repository in /home/runner/work/qsbr-cut/qsbr-cut/.local/cpython/.git/
+2026-12-01T20:54:30.3251618Z From https://github.com/python/cpython
+2026-12-01T20:54:30.3253650Z  * branch            ce50df41e3b9aa68b10bbe49cbb57382d6201ec8 -> FETCH_HEAD
+2026-12-01T20:54:30.9686013Z HEAD is now at ce50df4 gh-162764: Avoid 1 ms STW delay when a thread detaches (gh-162771)
+2026-12-01T20:54:30.9819256Z ##[group]Run python3 -m venv .local/lint-env
+2026-12-01T20:54:30.9819726Z python3 -m venv .local/lint-env
+2026-12-01T20:54:30.9820152Z .local/lint-env/bin/pip install prek==0.6.0
+2026-12-01T20:54:30.9863860Z shell: /usr/bin/bash -e {0}
+2026-12-01T20:54:30.9864407Z ##[endgroup]
+2026-12-01T20:54:34.4285862Z Collecting prek==0.6.0
+2026-12-01T20:54:34.5233122Z   Downloading prek-0.6.0-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (19 kB)
+2026-12-01T20:54:34.5534148Z Downloading prek-0.6.0-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (6.1 MB)
+2026-12-01T20:54:34.7054743Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.1/6.1 MB 44.4 MB/s eta 0:00:00
+2026-12-01T20:54:34.7153423Z Installing collected packages: prek
+2026-12-01T20:54:34.7894092Z Successfully installed prek-0.6.0
+2026-12-01T20:54:34.8495253Z ##[group]Run export PATH="$GITHUB_WORKSPACE/.local/lint-env/bin:$PATH"
+2026-12-01T20:54:34.8495837Z export PATH="$GITHUB_WORKSPACE/.local/lint-env/bin:$PATH"
+2026-12-01T20:54:34.8496212Z cd .local/cpython
+2026-12-01T20:54:34.8496560Z prek run --all-files --color=never --show-diff-on-failure
+2026-12-01T20:54:34.8538022Z shell: /usr/bin/bash -e {0}
+2026-12-01T20:54:34.8538287Z ##[endgroup]
+2026-12-01T20:55:02.3364663Z Run Ruff (lint) on Platforms/Apple/......................................Passed
+2026-12-01T20:55:02.7818807Z Run Ruff (lint) on Doc/..................................................Passed
+2026-12-01T20:55:03.3420382Z Run Ruff (lint) on Lib/..................................................Passed
+2026-12-01T20:55:04.1161062Z Run Ruff (lint) on Lib/test/.............................................Passed
+2026-12-01T20:55:04.5586882Z Run Ruff (lint) on Platforms/WASI/.......................................Passed
+2026-12-01T20:55:05.0251897Z Run Ruff (lint) on Tools/................................................Passed
+2026-12-01T20:55:05.4724829Z Run Ruff (lint) on Tools/build/..........................................Passed
+2026-12-01T20:55:05.9156188Z Run Ruff (lint) on Tools/i18n/...........................................Passed
+2026-12-01T20:55:06.3691536Z Run Ruff (lint) on Argument Clinic.......................................Passed
+2026-12-01T20:55:06.8158592Z Run Ruff (lint) on Tools/peg_generator/..................................Passed
+2026-12-01T20:55:07.2608403Z Run Ruff (lint) on Tools/wasm/...........................................Passed
+2026-12-01T20:55:07.7052568Z Run Ruff (format) on Platforms/Apple/....................................Passed
+2026-12-01T20:55:08.1490345Z Run Ruff (format) on Doc/................................................Passed
+2026-12-01T20:55:08.5949560Z Run Ruff (format) on Platforms/WASI/.....................................Passed
+2026-12-01T20:55:09.0370004Z Run Ruff (format) on Tools/build/check_warnings.py.......................Passed
+2026-12-01T20:55:09.4776874Z Run Ruff (format) on Tools/wasm/.........................................Passed
+2026-12-01T20:55:10.5942234Z Run Black on Tools/jit/..................................................Passed
+2026-12-01T20:55:11.0829652Z Tabs remover.............................................................Passed
+2026-12-01T20:55:11.0917380Z check for case conflicts.................................................Passed
+2026-12-01T20:55:11.0918325Z check for merge conflicts................................................Passed
+2026-12-01T20:55:11.0919154Z check toml...............................................................Passed
+2026-12-01T20:55:11.0972165Z check yaml...............................................................Passed
+2026-12-01T20:55:11.0973008Z fix end of files.........................................................Passed
+2026-12-01T20:55:11.0974652Z fix end of files.........................................................Passed
+2026-12-01T20:55:11.1185720Z mixed line ending........................................................Passed
+2026-12-01T20:55:11.1415069Z trim trailing whitespace.................................................Passed
+2026-12-01T20:55:11.1419447Z trim trailing whitespace.................................................Passed
+2026-12-01T20:55:12.1410681Z Validate Dependabot Config (v2)..........................................Passed
+2026-12-01T20:55:13.0700219Z Validate GitHub Workflows................................................Passed
+2026-12-01T20:55:13.7427495Z Validate ReadTheDocs Config..............................................Passed
+2026-12-01T20:55:14.8399102Z Lint GitHub Actions workflow files.......................................Passed
+2026-12-01T20:55:15.3909440Z zizmor...................................................................Passed
+2026-12-01T20:55:22.5085653Z Sphinx Lint..............................................................Passed
+2026-12-01T20:55:22.5090015Z Check C API news entries.............................(no files to check)Skipped
+2026-12-01T20:55:22.5091053Z Check Core and Builtins news entries.................(no files to check)Skipped
+2026-12-01T20:55:22.9753913Z Check C API macros start with Py.........................................Passed
+2026-12-01T20:55:22.9987856Z Check hooks apply........................................................Passed
+2026-12-01T20:55:23.0112883Z Check useless excludes...................................................Passed
+2026-12-01T20:55:23.0229544Z Cleaning up orphan processes

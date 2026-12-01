@@ -1,0 +1,18 @@
+Using random seed: 1577783804
+0:00:00 load avg: 5.40 mem:   30.5 MiB Run 1 test sequentially in a single process
+0:00:00 load avg: 5.40 mem:   30.5 MiB [1/1] test_warnings
+0:00:01 load avg: 5.61 mem:   39.9 MiB [1/1/1] test_warnings failed (env changed)
+
+== Tests result: ENV CHANGED ==
+
+1 test altered the execution environment (env changed):
+    test_warnings:
+        warnings.filters was modified
+
+Total duration: 1.3 sec
+Total tests: run=203
+Total test files: run=1/1 env_changed=1
+Result: ENV CHANGED
+Warning -- warnings.filters was modified by test_warnings
+Warning --   Before: (5425021911488, [('default', None, <class 'DeprecationWarning'>, '__main__', 0), ('ignore', None, <class 'DeprecationWarning'>, None, 0), ('ignore', None, <class 'PendingDeprecationWarning'>, None, 0), ('ignore', None, <class 'ImportWarning'>, None, 0), ('ignore', None, <class 'ResourceWarning'>, None, 0)], [('default', None, <class 'DeprecationWarning'>, '__main__', 0), ('ignore', None, <class 'DeprecationWarning'>, None, 0), ('ignore', None, <class 'PendingDeprecationWarning'>, None, 0), ('ignore', None, <class 'ImportWarning'>, None, 0), ('ignore', None, <class 'ResourceWarning'>, None, 0)])
+Warning --   After:  (5425021911488, [('default', None, <class 'DeprecationWarning'>, '__main__', 0), ('ignore', None, <class 'DeprecationWarning'>, None, 0), ('ignore', None, <class 'PendingDeprecationWarning'>, None, 0), ('ignore', None, <class 'ImportWarning'>, None, 0), ('ignore', None, <class 'ResourceWarning'>, None, 0)], []) 

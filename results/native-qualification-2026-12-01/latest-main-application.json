@@ -1,0 +1,45 @@
+{
+  "upstream_head": "d2691c98dbd0208362f79ec677f3aede91d7bf6c",
+  "proposal_base": "ce50df41e3b9aa68b10bbe49cbb57382d6201ec8",
+  "runtime_patch_sha256": "dcc23501cbaf3f7f4a59b81e1d4ef688942eaa9ad325ae718250daaafc7a9a98",
+  "function_checks": [
+    {
+      "function": "list_contains",
+      "definitions": 1,
+      "unchanged": true
+    },
+    {
+      "function": "list_index_impl",
+      "definitions": 1,
+      "unchanged": true
+    },
+    {
+      "function": "list_count_impl",
+      "definitions": 1,
+      "unchanged": true
+    },
+    {
+      "function": "list_get_item_ref",
+      "definitions": 2,
+      "unchanged": true
+    },
+    {
+      "function": "tuple_contains",
+      "definitions": 1,
+      "unchanged": true
+    },
+    {
+      "function": "tuple_index_impl",
+      "definitions": 1,
+      "unchanged": true
+    },
+    {
+      "function": "tuple_count_impl",
+      "definitions": 1,
+      "unchanged": true
+    }
+  ],
+  "patch_check_returncode": 0,
+  "patch_check_output": "Checking patch Lib/test/test_free_threading/test_qsbr.py...\nChecking patch Misc/NEWS.d/next/Core_and_Builtins/2026-12-01-16-45-00.gh-issue-162705.qsbr-scan.rst...\nChecking patch Modules/_testinternalcapi.c...\nChecking patch Objects/listobject.c...\nHunk #2 succeeded at 740 (offset 17 lines).\nHunk #3 succeeded at 3517 (offset 85 lines).\nHunk #4 succeeded at 3544 (offset 85 lines).\nChecking patch Objects/tupleobject.c...\n",
+  "scope": "Application and target-function identity check only; no build or benchmark on this newer base."
+}

@@ -26,6 +26,12 @@ that entry contract as an assumption. It does not infer it for all native
 callers. Review must assess that assumption against CPython's intended API
 contracts; a local ownership certificate is not a whole-runtime safety proof.
 
+The [caller-contract investigation](CALLER_CONTRACT.md) traces the actual
+type slots, Clinic wrappers and interpreter stack-reference paths. It
+separates evidence for those paths from the unproved general caller contract;
+it does not treat every borrowed pointer as a dangling pointer or infer a
+universal quiescence permission from local lifetime checks.
+
 ## Evidence defects found and corrected
 
 The previous concurrent-resize test used arrays of 128 elements, shorter
@@ -44,6 +50,12 @@ It exits unsuccessfully on missed gates and retains malformed output,
 subprocess failures and timeouts. Synthetic regression measurements are
 clearly separate from native measurements.
 
+Follow-up controls reject JSON values that are not objects and require every
+recorded compiler/build setting. Removing `CFLAGS` from every observation
+previously hid it from dictionary comparisons; it is now an error. The
+existing native matrix contains all required fields and passes the stricter
+qualifier unchanged. Raw failing observations remain available for diagnosis.
+
 The source adapter also omitted tracked-reference uses inside acquisition
 initializers. It could certify an uninitialized receiver or an argument
 whose reference had already been released. The acquisition node now checks
@@ -60,13 +72,14 @@ before these new runs. Neither threshold is a CPython acceptance criterion.
 
 ## New local results
 
-The final driver is commit `d05105e444e330d54dafbd6d1fcbb4be61e4a646`.
+The recorded measurement driver is commit
+`d05105e444e330d54dafbd6d1fcbb4be61e4a646`.
 The acquisition-input correction is commit
 `7c61d34b980292fe4fdd444021f595be94bf6a53`.
 The runtime patch and the baseline/candidate executable hashes are unchanged
 from the earlier refined proposal. No new runtime implementation is claimed.
 
-* All 30 checker/qualification tests pass.
+* All 31 checker/qualification tests pass.
 * All nine native behavior tests pass on unchanged and candidate
   free-threaded optimized/debug builds, and on the GIL debug candidate.
 * The rebuilt native probe observes progress in 0/160 unchanged calls and
@@ -82,13 +95,19 @@ These are macOS arm64, Apple Clang 21 results without PGO/LTO. The exact
 source/binary identities, all samples and negative controls are in the
 [audit manifest](results/native-qualification-2026-12-01/manifest.json).
 
-Linux qualification is running in a separate
+The initial Linux qualification completed in a separate
 [manual workflow](https://github.com/mehdipanjwani7-glitch/qsbr-cut/actions/runs/46741567313).
-It builds the measured CPython base with Clang in free-threaded optimized,
-free-threaded debug and GIL debug configurations, applies the exact patch,
-runs native controls, then runs the complete default CPython test suite.
-A running job is not a passing result. Optional resources and skipped tests
-remain subject to CPython's test runner and build configuration.
+It built the measured CPython base with Clang in free-threaded optimized,
+free-threaded debug and GIL debug configurations, applied the exact patch,
+ran native controls, then ran the complete default CPython test suite.
+All three jobs returned SUCCESS. The reported case totals are below; these
+are test-runner counts, not a claim that skipped cases executed.
+
+| Build | Reported cases run | Reported cases skipped |
+| --- | ---: | ---: |
+| Free-threaded optimized | 52,462 | 3,365 |
+| Free-threaded debug | 52,462 | 3,312 |
+| GIL debug | 52,321 | 3,285 |
 
 The first Linux environment lacks several optional extension build
 dependencies, so tests for those extensions are skipped. Its optimized run
@@ -98,12 +117,31 @@ SUCCESS. That is not a strict clean-environment CI pass. The unmodified
 is therefore also running on the exact fork candidate, including the upstream
 dependency setup, CI test options, platform jobs and sanitizer jobs. Its
 outcome must be assessed separately; queued jobs provide no validation.
+Some mobile jobs have reported hosted macOS arm64 capacity failures before
+executing any steps. Those annotations are runner availability diagnostics,
+not a source or test failure; a job that never ran is not counted as passing.
+
+The same warning-filter environment change reproduces under
+`--fail-env-changed test_warnings` on the unchanged and candidate optimized
+macOS binaries. Both return ENV CHANGED with the same before/after filter
+contents. The baseline control prevents attributing that diagnostic to the
+new reports; it does not turn a dirty environment into a clean CI result.
 
 The exact proposal passes all standard upstream `prek` hooks in
 [the separate lint run](https://github.com/mehdipanjwani7-glitch/qsbr-cut/actions/runs/46742912512).
 The original NEWS-path failure is corrected. The normal source workflow now
 also replays the six real frontier plans and all six schema-2 corruption
 controls, in addition to the original artifacts.
+
+## Upstream freshness check
+
+Upstream advanced to `d2691c98dbd0208362f79ec677f3aede91d7bf6c` during the
+audit, including the `PyListBuilder` API. The existing patch applies cleanly
+to that revision. All six target scan bodies and both definitions of
+`list_get_item_ref` are byte-identical to the measured base. The
+[application check](results/native-qualification-2026-12-01/latest-main-application.json)
+records that result. It is not a build or benchmark on the newer base;
+measurements and CI remain explicitly bound to their recorded revisions.
 
 ## Before any renewed upstream proposal
 
