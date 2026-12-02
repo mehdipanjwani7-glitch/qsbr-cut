@@ -1,0 +1,305 @@
+{
+  "revision": "eff3200025a1252bbc1e81b4f965aa9aa2271452",
+  "files_sha256": {
+    "Include/abstract.h": "e772b3158c5c733f065b62d9c4589c2b679d903fbf136fa63a2b982e2f857eaa",
+    "Modules/_operator.c": "ef700bc60ee571f233d866d1950fba0b3fbbcf7313c6d2b98083f9ecd0b3770f",
+    "Modules/_testcapi/heaptype.c": "420aeaa894d7783e2a760c0e2d3ff8fd1ff0e7c94e14fd45f5e0d52db9f8a34e",
+    "Modules/_testinternalcapi/test_cases.c.h": "7b93cbb4a92471cf91dc86722fbb21c4c13e5bbd7afdef4c86f8b76fddcffcc3",
+    "Modules/_testlimitedcapi/abstract.c": "e345050fb3c2f9ac859616fe9e302d3cbb38b343aa52f13e2efead2c9a55f65f",
+    "Modules/_uuidmodule.c": "8db0ae6a3fbe96e5583239ed6b38d7b04e82e655c14c25bcfe45cc2392a54286",
+    "Modules/clinic/_testclinic_depr.c.h": "92bf16c24ad6759a1d0acde4c3d6128e1ab3ff463570445e8574ced546786dd4",
+    "Objects/abstract.c": "cadce0f53ac5d8217f7f52a837748ceea05b22f3b747e78d4a60c9fcc50781ee",
+    "Objects/descrobject.c": "9d49affe0acad7e584b3c34f41cddcd8a28c0386d25529834da9c543298dfdfd",
+    "Objects/dictobject.c": "129d6ca4d2591218a4a163a9ce18b4eb54ae795e52a98c9ce91d4951239e45ff",
+    "Objects/genericaliasobject.c": "7694da0e03ebfcd6862b69e2370a1e83a65e13caf09032699357378e0f3db66a",
+    "Objects/lazyimportobject.c": "d6236deac0699c0b4add9b2a60c86e131217f26ca8c4e9eb8c0464bd1639adcb",
+    "Objects/moduleobject.c": "df29c0760fb8625f14b2c0a0eaace46db09f72e65bf73b92485f39e6e2ae3485",
+    "Objects/odictobject.c": "5272c6cb5e8ada2987a910b934305be384f41b48f76af94ad803fd90a8c4d566",
+    "Objects/typeobject.c": "b700165bedb7e756b8e90b9fa2aeb62fd0de50870adc7203b3b138e324895dd9",
+    "Objects/unionobject.c": "937f3f16ff86b38a638bc1503d990f2132d696214f450414e3660672ad0e4208",
+    "Objects/weakrefobject.c": "64c6956375177bb9853a0e500b1550e96b3031b208d60e03f2c56331d723bc8e",
+    "Python/Python-ast.c": "4847f6ce1cd3b6e4549f8469138a17ae4894fa48265d2937ae367882e8ff2f21",
+    "Python/bytecodes.c": "b1d34e0bb4e7449bef1267a66dcd19ff7ad43f57f6f9397e5587fb1714957e59",
+    "Python/ceval.c": "82708396b924d885b5d185df01289ad7a59d3037a42f3863715123c354fe08e6",
+    "Python/codegen.c": "40e95a7855f07b8e0d6047472b4771d01090699a6f6ed8598898c74f003c9aa6",
+    "Python/executor_cases.c.h": "af70e0c2e903439531b7a85a323360f813cbfc143b15c6193d16377001989b75",
+    "Python/generated_cases.c.h": "d8d0c3ec5acbc5ddd35992edf9cc8a14d9d9b4f565347269071be2b414e5dcd8",
+    "Python/getargs.c": "9dd667b27501efe848b101f89ed40d00d55345519644f5b90cc0b9bb53602b9a",
+    "Python/import.c": "860d0e9773388c5fd3376ef147a28ab181607c367c40fde332a4afbb882df6e5",
+    "Python/optimizer_cases.c.h": "2d83ecb051744a62a03a10ddf2743992ccbf1e0c8032994d8fca49463c125df0",
+    "Include/internal/pycore_qsbr.h": "d63e0279ee76ae7f41c63c10909c74d02ad6b1a4dec7cdd8a820444bb2967c4b",
+    "Objects/clinic/listobject.c.h": "40fadd8d0845b5fbe924a899c29a13e36bbfff74e620189ce929ef8e832b6fd6",
+    "Doc/howto/free-threading-extensions.rst": "37a9c555813152025749cddd4e56b123ffde1b09c882dc5c7f255b9d6b96e3a6",
+    "InternalDocs/qsbr.md": "a1a905b48659610f11fdb7613eabaa97a6e091479107102b2bf24fe40a934277",
+    "Objects/clinic/tupleobject.c.h": "4b8d3a37a03bc490a4370aee4412856690d3deaf9a2391d632d77bda3eb1a7d4",
+    "Include/internal/pycore_optimizer.h": "542a48ad43013703f58e7b52d6019d57102551adb1036c56feafd82b395b9c79",
+    "Modules/_testinternalcapi.c": "c96558dda6e1c02a40c754b4cbba7c419f4d00fb1ee6a1e62805718d86aff2af",
+    "Python/optimizer_symbols.c": "7a02a22b54a4eb84e2c6e92888c68d58179acb87a7100b5a9a520c40a189de20"
+  },
+  "matches": [
+    {
+      "path": "Include/abstract.h",
+      "line": 759,
+      "function": "(generated DSL/inline block)",
+      "call": "PyAPI_FUNC(int) PySequence_Contains(PyObject *seq, PyObject *ob);",
+      "excerpt": "PyAPI_FUNC(Py_ssize_t) PySequence_Count(PyObject *o, PyObject *value);\n\n/* Return 1 if 'ob' is in the sequence 'seq'; 0 if 'ob' is not in the sequence\n   'seq'; -1 on error.\n\n   Use __contains__ if possible, else _PySequence_IterSearch(). */\nPyAPI_FUNC(int) PySequence_Contains(PyObject *seq, PyObject *ob);\n\n/* For DLL-level backwards compatibility */\n#undef PySequence_In\n/* Determine if the sequence 'o' contains 'value'. If an item in 'o' is equal\n   to 'value', return 1, otherwise return 0. On error, return -1.\n"
+    },
+    {
+      "path": "Modules/_operator.c",
+      "line": 504,
+      "function": "_operator_contains_impl",
+      "call": "return PySequence_Contains(a, b);",
+      "excerpt": "[clinic start generated code]*/\n\nstatic int\n_operator_contains_impl(PyObject *module, PyObject *a, PyObject *b)\n/*[clinic end generated code: output=413b4dbe82b6ffc1 input=9122a69b505fde13]*/\n{\n    return PySequence_Contains(a, b);\n}\n\n/*[clinic input]\n_operator.indexOf -> Py_ssize_t\n\n    a: object"
+    },
+    {
+      "path": "Modules/_testcapi/heaptype.c",
+      "line": 89,
+      "function": "test_from_spec_metatype_inheritance",
+      "call": "r = PySequence_Contains(subclasses, new);",
+      "excerpt": "\n    /* Assert that __subclasses__ is updated */\n    subclasses = PyObject_CallMethod(class, \"__subclasses__\", \"\");\n    if (!subclasses) {\n        goto finally;\n    }\n    r = PySequence_Contains(subclasses, new);\n    if (r < 0) {\n        goto finally;\n    }\n    if (r == 0) {\n        PyErr_SetString(PyExc_AssertionError,\n                \"subclasses not set properly!\");"
+    },
+    {
+      "path": "Modules/_testinternalcapi/test_cases.c.h",
+      "line": 5606,
+      "function": null,
+      "call": "int res = PySequence_Contains(right_o, left_o);",
+      "excerpt": "            {\n                left = stack_pointer[-2];\n                PyObject *left_o = PyStackRef_AsPyObjectBorrow(left);\n                PyObject *right_o = PyStackRef_AsPyObjectBorrow(right);\n                _PyFrame_SetStackPointer(frame, stack_pointer);\n                _PyFrame_StackPointerValidate(frame);\n                int res = PySequence_Contains(right_o, left_o);\n                _PyFrame_StackPointerInvalidate(frame);\n                if (res < 0) {\n                    JUMP_TO_LABEL(error);\n                }\n                b = (res ^ oparg) ? PyStackRef_True : PyStackRef_False;\n                l = left;"
+    },
+    {
+      "path": "Modules/_testlimitedcapi/abstract.c",
+      "line": 488,
+      "function": "sequence_contains",
+      "call": "RETURN_INT(PySequence_Contains(seq, value));",
+      "excerpt": "    if (!PyArg_ParseTuple(args, \"OO\", &seq, &value)) {\n        return NULL;\n    }\n    NULLABLE(seq);\n    NULLABLE(value);\n\n    RETURN_INT(PySequence_Contains(seq, value));\n}\n\nstatic PyObject *\nsequence_index(PyObject *self, PyObject *args)\n{\n    PyObject *seq, *value;"
+    },
+    {
+      "path": "Modules/_uuidmodule.c",
+      "line": 1659,
+      "function": "_uuid_UUID___setstate___impl",
+      "call": "int has_is_safe = PySequence_Contains(state, &_Py_ID(is_safe));",
+      "excerpt": "    int result = from_int(self, int_value, 1);\n    Py_DECREF(int_value);\n    if (result < 0) {\n        return NULL;\n    }\n\n    int has_is_safe = PySequence_Contains(state, &_Py_ID(is_safe));\n    if (has_is_safe < 0) {\n        return NULL;\n    }\n    PyObject *is_safe = has_is_safe\n        ? PyObject_GetItem(state, &_Py_ID(is_safe))\n        : Py_NewRef(Py_None);"
+    },
+    {
+      "path": "Modules/clinic/_testclinic_depr.c.h",
+      "line": 2251,
+      "function": "depr_kwd_noinline",
+      "call": "if (kwnames && PyTuple_GET_SIZE(kwnames) && ((nargs < 2) || (nargs < 3 && PySequence_Contains(kwnames, _Py_LATIN1_CHR('c'))))) {",
+      "excerpt": "    Py_ssize_t d_length;\n\n    if (!_PyArg_ParseStackAndKeywords(args, nargs, kwnames, &_parser,\n        &a, &b, &c, &d, &d_length)) {\n        goto exit;\n    }\n    if (kwnames && PyTuple_GET_SIZE(kwnames) && ((nargs < 2) || (nargs < 3 && PySequence_Contains(kwnames, _Py_LATIN1_CHR('c'))))) {\n        if (PyErr_Occurred()) { // PySequence_Contains() above can fail\n            goto exit;\n        }\n        if (PyErr_WarnEx(PyExc_DeprecationWarning,\n                \"Passing keyword arguments 'b' and 'c' to depr_kwd_noinline() is \"\n                \"deprecated. Parameters 'b' and 'c' will become positional-only \""
+    },
+    {
+      "path": "Modules/clinic/_testclinic_depr.c.h",
+      "line": 2252,
+      "function": "depr_kwd_noinline",
+      "call": "if (PyErr_Occurred()) { // PySequence_Contains() above can fail",
+      "excerpt": "\n    if (!_PyArg_ParseStackAndKeywords(args, nargs, kwnames, &_parser,\n        &a, &b, &c, &d, &d_length)) {\n        goto exit;\n    }\n    if (kwnames && PyTuple_GET_SIZE(kwnames) && ((nargs < 2) || (nargs < 3 && PySequence_Contains(kwnames, _Py_LATIN1_CHR('c'))))) {\n        if (PyErr_Occurred()) { // PySequence_Contains() above can fail\n            goto exit;\n        }\n        if (PyErr_WarnEx(PyExc_DeprecationWarning,\n                \"Passing keyword arguments 'b' and 'c' to depr_kwd_noinline() is \"\n                \"deprecated. Parameters 'b' and 'c' will become positional-only \"\n                \"in Python 3.14.\", 1))"
+    },
+    {
+      "path": "Objects/abstract.c",
+      "line": 2251,
+      "function": "PySequence_Contains",
+      "call": "PySequence_Contains(PyObject *seq, PyObject *ob)",
+      "excerpt": "}\n\n/* Return -1 if error; 1 if ob in seq; 0 if ob not in seq.\n * Use sq_contains if possible, else defer to _PySequence_IterSearch().\n */\nint\nPySequence_Contains(PyObject *seq, PyObject *ob)\n{\n    PySequenceMethods *sqm = Py_TYPE(seq)->tp_as_sequence;\n    if (sqm != NULL && sqm->sq_contains != NULL) {\n        int res = (*sqm->sq_contains)(seq, ob);\n        assert(_Py_CheckSlotResult(seq, \"__contains__\", res >= 0));\n        return res;"
+    },
+    {
+      "path": "Objects/abstract.c",
+      "line": 2255,
+      "function": "PySequence_Contains",
+      "call": "int res = (*sqm->sq_contains)(seq, ob);",
+      "excerpt": " */\nint\nPySequence_Contains(PyObject *seq, PyObject *ob)\n{\n    PySequenceMethods *sqm = Py_TYPE(seq)->tp_as_sequence;\n    if (sqm != NULL && sqm->sq_contains != NULL) {\n        int res = (*sqm->sq_contains)(seq, ob);\n        assert(_Py_CheckSlotResult(seq, \"__contains__\", res >= 0));\n        return res;\n    }\n    Py_ssize_t result = _PySequence_IterSearch(seq, ob, PY_ITERSEARCH_CONTAINS);\n    return Py_SAFE_DOWNCAST(result, Py_ssize_t, int);\n}"
+    },
+    {
+      "path": "Objects/abstract.c",
+      "line": 2268,
+      "function": "PySequence_In",
+      "call": "return PySequence_Contains(w, v);",
+      "excerpt": "\n/* Backwards compatibility */\n#undef PySequence_In\nint\nPySequence_In(PyObject *w, PyObject *v)\n{\n    return PySequence_Contains(w, v);\n}\n\nPy_ssize_t\nPySequence_Index(PyObject *s, PyObject *o)\n{\n    return _PySequence_IterSearch(s, o, PY_ITERSEARCH_INDEX);"
+    },
+    {
+      "path": "Objects/descrobject.c",
+      "line": 1134,
+      "function": "mappingproxy_contains",
+      "call": "return PySequence_Contains(pp->mapping, key);",
+      "excerpt": "mappingproxy_contains(PyObject *self, PyObject *key)\n{\n    mappingproxyobject *pp = (mappingproxyobject *)self;\n    if (PyDict_CheckExact(pp->mapping))\n        return PyDict_Contains(pp->mapping, key);\n    else\n        return PySequence_Contains(pp->mapping, key);\n}\n\nstatic PySequenceMethods mappingproxy_as_sequence = {\n    0,                                          /* sq_length */\n    0,                                          /* sq_concat */\n    0,                                          /* sq_repeat */"
+    },
+    {
+      "path": "Objects/dictobject.c",
+      "line": 6725,
+      "function": "all_contained_in",
+      "call": "ok = PySequence_Contains(other, next);",
+      "excerpt": "        PyObject *next = PyIter_Next(iter);\n        if (next == NULL) {\n            if (PyErr_Occurred())\n                ok = -1;\n            break;\n        }\n        ok = PySequence_Contains(other, next);\n        Py_DECREF(next);\n        if (ok <= 0)\n            break;\n    }\n    Py_DECREF(iter);\n    return ok;"
+    },
+    {
+      "path": "Objects/dictobject.c",
+      "line": 7164,
+      "function": "dictviews_isdisjoint",
+      "call": "int contains = PySequence_Contains(self, item);",
+      "excerpt": "\n    it = PyObject_GetIter(other);\n    if (it == NULL)\n        return NULL;\n\n    while ((item = PyIter_Next(it)) != NULL) {\n        int contains = PySequence_Contains(self, item);\n        Py_DECREF(item);\n        if (contains == -1) {\n            Py_DECREF(it);\n            return NULL;\n        }\n"
+    },
+    {
+      "path": "Objects/genericaliasobject.c",
+      "line": 827,
+      "function": "ga_dir",
+      "call": "int contains = PySequence_Contains(dir, dir_entry);",
+      "excerpt": "        }\n        else {\n            dir_entry = PyUnicode_FromString(*p);\n            if (dir_entry == NULL) {\n                goto error;\n            }\n            int contains = PySequence_Contains(dir, dir_entry);\n            if (contains < 0) {\n                goto error;\n            }\n            if (contains == 0 && PyList_Append(dir, dir_entry) < 0) {\n                goto error;\n            }"
+    },
+    {
+      "path": "Objects/lazyimportobject.c",
+      "line": 329,
+      "function": "lazy_import_add_exception_cause",
+      "call": "if (notes == NULL || PySequence_Contains(notes, note) == 0) {",
+      "excerpt": "        PyObject *note = PyUnicode_FromFormat(\n            \"lazy import of '%U' declared in %s at %s:%d\",\n            name, funcname, filename, lineno);\n        if (note != NULL) {\n            PyObject *notes;\n            if (PyObject_GetOptionalAttr(exc, &_Py_ID(__notes__), &notes) >= 0) {\n                if (notes == NULL || PySequence_Contains(notes, note) == 0) {\n                    (void)_PyException_AddNote(exc, note);\n                }\n                Py_XDECREF(notes);\n            }\n            Py_DECREF(note);\n        }"
+    },
+    {
+      "path": "Objects/moduleobject.c",
+      "line": 1205,
+      "function": "_PyModuleSpec_IsUninitializedSubmodule",
+      "call": "rc = PySequence_Contains(value, name);",
+      "excerpt": "         return 0;\n    }\n\n    PyObject *value;\n    int rc = PyObject_GetOptionalAttr(spec, &_Py_ID(_uninitialized_submodules), &value);\n    if (rc > 0) {\n        rc = PySequence_Contains(value, name);\n        Py_DECREF(value);\n    }\n    return rc;\n}\n\nint"
+    },
+    {
+      "path": "Objects/odictobject.c",
+      "line": 1063,
+      "function": "OrderedDict_setdefault_impl",
+      "call": "int exists = PySequence_Contains((PyObject *)self, key);",
+      "excerpt": "        }\n        else {\n            Py_INCREF(result);\n        }\n    }\n    else {\n        int exists = PySequence_Contains((PyObject *)self, key);\n        if (exists < 0) {\n            return NULL;\n        }\n        else if (exists) {\n            result = PyObject_GetItem((PyObject *)self, key);\n        }"
+    },
+    {
+      "path": "Objects/typeobject.c",
+      "line": 8979,
+      "function": "inherit_slots",
+      "call": "COPYSEQ(sq_contains);",
+      "excerpt": "            basebase = NULL;\n        COPYSEQ(sq_length);\n        COPYSEQ(sq_concat);\n        COPYSEQ(sq_repeat);\n        COPYSEQ(sq_item);\n        COPYSEQ(sq_ass_item);\n        COPYSEQ(sq_contains);\n        COPYSEQ(sq_inplace_concat);\n        COPYSEQ(sq_inplace_repeat);\n    }\n\n    if (type->tp_as_mapping != NULL && base->tp_as_mapping != NULL) {\n        basebase = base->tp_base;"
+    },
+    {
+      "path": "Objects/unionobject.c",
+      "line": 87,
+      "function": "unions_equal",
+      "call": "int result = PySequence_Contains(b->unhashable_args, arg_a);",
+      "excerpt": "        Py_ssize_t n = PyTuple_GET_SIZE(a->unhashable_args);\n        if (n != PyTuple_GET_SIZE(b->unhashable_args)) {\n            return 0;\n        }\n        for (Py_ssize_t i = 0; i < n; i++) {\n            PyObject *arg_a = PyTuple_GET_ITEM(a->unhashable_args, i);\n            int result = PySequence_Contains(b->unhashable_args, arg_a);\n            if (result == -1) {\n                return -1;\n            }\n            if (!result) {\n                return 0;\n            }"
+    },
+    {
+      "path": "Objects/unionobject.c",
+      "line": 97,
+      "function": "unions_equal",
+      "call": "int result = PySequence_Contains(a->unhashable_args, arg_b);",
+      "excerpt": "            if (!result) {\n                return 0;\n            }\n        }\n        for (Py_ssize_t i = 0; i < n; i++) {\n            PyObject *arg_b = PyTuple_GET_ITEM(b->unhashable_args, i);\n            int result = PySequence_Contains(a->unhashable_args, arg_b);\n            if (result == -1) {\n                return -1;\n            }\n            if (!result) {\n                return 0;\n            }"
+    },
+    {
+      "path": "Objects/unionobject.c",
+      "line": 180,
+      "function": "unionbuilder_add_single_unchecked",
+      "call": "int contains = PySequence_Contains(ub->unhashable_args, arg);",
+      "excerpt": "            ub->unhashable_args = PyList_New(0);\n            if (ub->unhashable_args == NULL) {\n                return false;\n            }\n        }\n        else {\n            int contains = PySequence_Contains(ub->unhashable_args, arg);\n            if (contains < 0) {\n                return false;\n            }\n            if (contains == 1) {\n                return true;\n            }"
+    },
+    {
+      "path": "Objects/weakrefobject.c",
+      "line": 762,
+      "function": "proxy_contains",
+      "call": "int res = PySequence_Contains(obj, value);",
+      "excerpt": "proxy_contains(PyObject *proxy, PyObject *value)\n{\n    PyObject *obj = _PyWeakref_GET_REF(proxy);\n    if (!proxy_check_ref(obj)) {\n        return -1;\n    }\n    int res = PySequence_Contains(obj, value);\n    Py_DECREF(obj);\n    return res;\n}\n\n/* mapping slots */\n"
+    },
+    {
+      "path": "Python/Python-ast.c",
+      "line": 1580,
+      "function": "ast_type_init",
+      "call": "int contains = PySequence_Contains(fields, key);",
+      "excerpt": "            goto cleanup;\n        }\n    }\n    if (kw) {\n        i = 0;  /* needed by PyDict_Next */\n        while (PyDict_Next(kw, &i, &key, &value)) {\n            int contains = PySequence_Contains(fields, key);\n            if (contains == -1) {\n                res = -1;\n                goto cleanup;\n            }\n            else if (contains == 1) {\n                int p = PySet_Discard(remaining_fields, key);"
+    },
+    {
+      "path": "Python/Python-ast.c",
+      "line": 1608,
+      "function": "ast_type_init",
+      "call": "int contains = PySequence_Contains(attributes, key);",
+      "excerpt": "                    attributes = PyObject_GetAttr((PyObject*)Py_TYPE(self), state->_attributes);\n                    if (attributes == NULL) {\n                        res = -1;\n                        goto cleanup;\n                    }\n                }\n                int contains = PySequence_Contains(attributes, key);\n                if (contains == -1) {\n                    res = -1;\n                    goto cleanup;\n                }\n                else if (contains == 0) {\n                    PyErr_Format(PyExc_TypeError,"
+    },
+    {
+      "path": "Python/bytecodes.c",
+      "line": 3314,
+      "function": "(generated DSL/inline block)",
+      "call": "int res = PySequence_Contains(right_o, left_o);",
+      "excerpt": "        };\n\n        op(_CONTAINS_OP, (left, right -- b, l, r)) {\n            PyObject *left_o = PyStackRef_AsPyObjectBorrow(left);\n            PyObject *right_o = PyStackRef_AsPyObjectBorrow(right);\n\n            int res = PySequence_Contains(right_o, left_o);\n            if (res < 0) {\n                ERROR_NO_POP();\n            }\n            b = (res ^ oparg) ? PyStackRef_True : PyStackRef_False;\n            l = left;\n            r = right;"
+    },
+    {
+      "path": "Python/ceval.c",
+      "line": 3153,
+      "function": "check_lazy_import_compatibility",
+      "call": "res = PySequence_Contains(lazy_modules, abs_name);",
+      "excerpt": "\n    abs_name = _PyImport_GetAbsName(tstate, name, globals, ilevel);\n    if (abs_name == NULL) {\n        goto error;\n    }\n\n    res = PySequence_Contains(lazy_modules, abs_name);\nerror:\n    Py_XDECREF(abs_name);\n    Py_XDECREF(lazy_modules);\n    return res;\n}\n"
+    },
+    {
+      "path": "Python/codegen.c",
+      "line": 6056,
+      "function": "codegen_pattern_helper_store_name",
+      "call": "int duplicate = PySequence_Contains(pc->stores, n);",
+      "excerpt": "{\n    if (n == NULL) {\n        ADDOP(c, loc, POP_TOP);\n        return SUCCESS;\n    }\n    // Can't assign to the same name twice:\n    int duplicate = PySequence_Contains(pc->stores, n);\n    RETURN_IF_ERROR(duplicate);\n    if (duplicate) {\n        return codegen_error_duplicate_store(c, loc, n);\n    }\n    // Rotate this object underneath any items we need to preserve:\n    Py_ssize_t rotations = pc->on_top + PyList_GET_SIZE(pc->stores) + 1;"
+    },
+    {
+      "path": "Python/codegen.c",
+      "line": 6556,
+      "function": "codegen_pattern_or",
+      "call": "int dupe = PySequence_Contains(pc->stores, name);",
+      "excerpt": "        if (codegen_pattern_helper_rotate(c, LOC(p), nrots) < 0) {\n            goto error;\n        }\n        // Update the list of previous stores with this new name, checking for\n        // duplicates:\n        PyObject *name = PyList_GET_ITEM(control, i);\n        int dupe = PySequence_Contains(pc->stores, name);\n        if (dupe < 0) {\n            goto error;\n        }\n        if (dupe) {\n            codegen_error_duplicate_store(c, LOC(p), name);\n            goto error;"
+    },
+    {
+      "path": "Python/executor_cases.c.h",
+      "line": 13721,
+      "function": "(generated DSL/inline block)",
+      "call": "int res = PySequence_Contains(right_o, left_o);",
+      "excerpt": "            stack_pointer[0] = left;\n            stack_pointer[1] = right;\n            stack_pointer += 2;\n            ASSERT_WITHIN_STACK_BOUNDS(__FILE__, __LINE__);\n            _PyFrame_SetStackPointer(frame, stack_pointer);\n            _PyFrame_StackPointerValidate(frame);\n            int res = PySequence_Contains(right_o, left_o);\n            _PyFrame_StackPointerInvalidate(frame);\n            if (res < 0) {\n                SET_CURRENT_CACHED_VALUES(0);\n                JUMP_TO_ERROR();\n            }\n            b = (res ^ oparg) ? PyStackRef_True : PyStackRef_False;"
+    },
+    {
+      "path": "Python/generated_cases.c.h",
+      "line": 5606,
+      "function": null,
+      "call": "int res = PySequence_Contains(right_o, left_o);",
+      "excerpt": "            {\n                left = stack_pointer[-2];\n                PyObject *left_o = PyStackRef_AsPyObjectBorrow(left);\n                PyObject *right_o = PyStackRef_AsPyObjectBorrow(right);\n                _PyFrame_SetStackPointer(frame, stack_pointer);\n                _PyFrame_StackPointerValidate(frame);\n                int res = PySequence_Contains(right_o, left_o);\n                _PyFrame_StackPointerInvalidate(frame);\n                if (res < 0) {\n                    JUMP_TO_LABEL(error);\n                }\n                b = (res ^ oparg) ? PyStackRef_True : PyStackRef_False;\n                l = left;"
+    },
+    {
+      "path": "Python/getargs.c",
+      "line": 1586,
+      "function": "error_unexpected_keyword_arg",
+      "call": "int match = PySequence_Contains(kwtuple, keyword);",
+      "excerpt": "        if (!PyUnicode_Check(keyword)) {\n            PyErr_SetString(PyExc_TypeError,\n                            \"keywords must be strings\");\n            return;\n        }\n\n        int match = PySequence_Contains(kwtuple, keyword);\n        if (match <= 0) {\n            if (!match) {\n                PyObject *kwlist = PySequence_List(kwtuple);\n                if (!kwlist) {\n                    return;\n                }"
+    },
+    {
+      "path": "Python/import.c",
+      "line": 3067,
+      "function": "list_frozen_module_names",
+      "call": "int found = PySequence_Contains(names, nameobj);",
+      "excerpt": "                break;\n            }\n            PyObject *nameobj = PyUnicode_FromString(p->name);\n            if (nameobj == NULL) {\n                goto error;\n            }\n            int found = PySequence_Contains(names, nameobj);\n            if (found < 0) {\n                Py_DECREF(nameobj);\n                goto error;\n            }\n            else if (found) {\n                Py_DECREF(nameobj);"
+    },
+    {
+      "path": "Python/optimizer_cases.c.h",
+      "line": 3243,
+      "function": "(generated DSL/inline block)",
+      "call": "int res = PySequence_Contains(right_o, left_o);",
+      "excerpt": "                _PyStackRef b_stackref;\n                _PyStackRef l_stackref;\n                _PyStackRef r_stackref;\n                /* Start of uop copied from bytecodes for constant evaluation */\n                PyObject *left_o = PyStackRef_AsPyObjectBorrow(left);\n                PyObject *right_o = PyStackRef_AsPyObjectBorrow(right);\n                int res = PySequence_Contains(right_o, left_o);\n                if (res < 0) {\n                    JUMP_TO_LABEL(error);\n                }\n                b_stackref = (res ^ oparg) ? PyStackRef_True : PyStackRef_False;\n                l_stackref = left;\n                r_stackref = right;"
+    }
+  ],
+  "supplementary_slot_search": {
+    "patterns": [
+      "sq_contains",
+      "PySequence_In\\("
+    ],
+    "raw_result": "eff3200025a1252bbc1e81b4f965aa9aa2271452:Include/abstract.h:767:PyAPI_FUNC(int) PySequence_In(PyObject *o, PyObject *value);\neff3200025a1252bbc1e81b4f965aa9aa2271452:Include/cpython/object.h:116:    objobjproc sq_contains;\neff3200025a1252bbc1e81b4f965aa9aa2271452:Include/internal/pycore_slots_generated.h:55:        case Py_sq_contains:\neff3200025a1252bbc1e81b4f965aa9aa2271452:Include/internal/pycore_slots_generated.h:263:        case Py_sq_contains:\neff3200025a1252bbc1e81b4f965aa9aa2271452:Include/internal/pycore_slots_generated.h:265:            return (void*)tp->tp_as_sequence->sq_contains;\neff3200025a1252bbc1e81b4f965aa9aa2271452:Include/internal/pycore_slots_generated.h:491:        case Py_sq_contains:\neff3200025a1252bbc1e81b4f965aa9aa2271452:Include/internal/pycore_slots_generated.h:492:            ht->as_sequence.sq_contains = (objobjproc)slot.sl_func;\neff3200025a1252bbc1e81b4f965aa9aa2271452:Include/internal/pycore_slots_generated.h:673:        case Py_sq_contains: return _PySlot_DTYPE_FUNC;\neff3200025a1252bbc1e81b4f965aa9aa2271452:Include/internal/pycore_slots_generated.h:787:        case Py_sq_contains:\neff3200025a1252bbc1e81b4f965aa9aa2271452:Include/internal/pycore_slots_generated.h:895:        case Py_sq_contains:\neff3200025a1252bbc1e81b4f965aa9aa2271452:Include/methodobject.h:110:   slot like sq_contains. */\neff3200025a1252bbc1e81b4f965aa9aa2271452:Include/slots_generated.h:49:#define Py_sq_contains 41\neff3200025a1252bbc1e81b4f965aa9aa2271452:Modules/_collectionsmodule.c:1886:    {Py_sq_contains, deque_contains},\neff3200025a1252bbc1e81b4f965aa9aa2271452:Modules/_dbmmodule.c:541:    {Py_sq_contains, dbm_contains},\neff3200025a1252bbc1e81b4f965aa9aa2271452:Modules/_gdbmmodule.c:714:    {Py_sq_contains, gdbm_contains},\neff3200025a1252bbc1e81b4f965aa9aa2271452:Modules/_testinternalcapi.c:3527:        int found = Py_TYPE(sequence)->tp_as_sequence->sq_contains(sequence,\neff3200025a1252bbc1e81b4f965aa9aa2271452:Modules/arraymodule.c:3144:    {Py_sq_contains, array_contains},\neff3200025a1252bbc1e81b4f965aa9aa2271452:Objects/abstract.c:2248: * Use sq_contains if possible, else defer to _PySequence_IterSearch().\neff3200025a1252bbc1e81b4f965aa9aa2271452:Objects/abstract.c:2254:    if (sqm != NULL && sqm->sq_contains != NULL) {\neff3200025a1252bbc1e81b4f965aa9aa2271452:Objects/abstract.c:2255:        int res = (*sqm->sq_contains)(seq, ob);\neff3200025a1252bbc1e81b4f965aa9aa2271452:Objects/abstract.c:2266:PySequence_In(PyObject *w, PyObject *v)\neff3200025a1252bbc1e81b4f965aa9aa2271452:Objects/bytearrayobject.c:2873:    bytearray_contains,                     /* sq_contains */\neff3200025a1252bbc1e81b4f965aa9aa2271452:Objects/bytesobject.c:1869:    bytes_contains      /*sq_contains*/\neff3200025a1252bbc1e81b4f965aa9aa2271452:Objects/descrobject.c:1145:    mappingproxy_contains,                      /* sq_contains */\neff3200025a1252bbc1e81b4f965aa9aa2271452:Objects/dictobject.c:5496:    dict_contains,              /* sq_contains */\neff3200025a1252bbc1e81b4f965aa9aa2271452:Objects/dictobject.c:6846:    dictkeys_contains,                  /* sq_contains */\neff3200025a1252bbc1e81b4f965aa9aa2271452:Objects/dictobject.c:7294:    dictitems_contains,                 /* sq_contains */\neff3200025a1252bbc1e81b4f965aa9aa2271452:Objects/dictobject.c:7386:    0,                                  /* sq_contains */\neff3200025a1252bbc1e81b4f965aa9aa2271452:Objects/frameobject.c:1112:    .sq_contains = framelocalsproxy_contains,\neff3200025a1252bbc1e81b4f965aa9aa2271452:Objects/listobject.c:3733:    list_contains,                              /* sq_contains */\neff3200025a1252bbc1e81b4f965aa9aa2271452:Objects/odictobject.c:257:sq_contains       __contains__     -                   dict_contains\neff3200025a1252bbc1e81b4f965aa9aa2271452:Objects/odictobject.c:401:__contains__     tp_as_sequence.sq_contains\neff3200025a1252bbc1e81b4f965aa9aa2271452:Objects/rangeobject.c:703:    range_contains,             /* sq_contains */\neff3200025a1252bbc1e81b4f965aa9aa2271452:Objects/setobject.c:2857:    set_contains,                       /* sq_contains */\neff3200025a1252bbc1e81b4f965aa9aa2271452:Objects/tupleobject.c:905:    tuple_contains,                             /* sq_contains */\neff3200025a1252bbc1e81b4f965aa9aa2271452:Objects/typeobject.c:8979:        COPYSEQ(sq_contains);\neff3200025a1252bbc1e81b4f965aa9aa2271452:Objects/typeobject.c:10816:slot_sq_contains(PyObject *self, PyObject *value)\neff3200025a1252bbc1e81b4f965aa9aa2271452:Objects/typeobject.c:11893:    SQSLOT(__contains__, sq_contains, slot_sq_contains, wrap_objobjproc,\neff3200025a1252bbc1e81b4f965aa9aa2271452:Objects/unicodeobject.c:14212:    PyUnicode_Contains, /* sq_contains */\neff3200025a1252bbc1e81b4f965aa9aa2271452:Objects/weakrefobject.c:892:    proxy_contains,             /* sq_contains */\neff3200025a1252bbc1e81b4f965aa9aa2271452:Python/context.c:825:    .sq_contains = context_tp_contains\neff3200025a1252bbc1e81b4f965aa9aa2271452:Python/hamt.c:2839:    .sq_contains = hamt_tp_contains,\neff3200025a1252bbc1e81b4f965aa9aa2271452:Python/slots_generated.c:48:    \"Py_sq_contains\",\n",
+    "scope": "Textual C/header search including metadata; not a whole-program or third-party call graph."
+  },
+  "manual_dispatch_review": [
+    {
+      "path": "Objects/typeobject.c",
+      "line": 10187,
+      "function": "wrap_objobjproc",
+      "reason": "Stored objobjproc function pointer, including contains descriptor."
+    },
+    {
+      "path": "Modules/_testinternalcapi.c",
+      "line": 3527,
+      "reason": "Candidate epoch probe direct slot call; test instrumentation."
+    }
+  ],
+  "optimizer_direct_target_excluded": {
+    "predicate": "sym_is_safe_const on both operands",
+    "contract_source": "Python/optimizer_symbols.c:269",
+    "reason": "Allowed exact constant types exclude list and tuple at this revision."
+  }
+}

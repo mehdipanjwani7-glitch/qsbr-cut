@@ -1,0 +1,8 @@
+{
+  "patch_applies": true,
+  "patched_test_ast_parses": true,
+  "probe_original_matches_upstream_fixture": true,
+  "probe_stable_caller_matches_patched_fixture": true,
+  "patched_test_sha256": "7fd5eaf46ee740152c8554ae231a193a15e64ce69dd340ce37a19d1bc4bad339",
+  "runtime_worktree_edited": false
+}

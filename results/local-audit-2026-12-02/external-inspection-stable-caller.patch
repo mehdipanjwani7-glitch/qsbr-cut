@@ -1,0 +1,35 @@
+--- a/Lib/test/test_external_inspection.py
++++ b/Lib/test/test_external_inspection.py
+@@ -2796,10 +2796,13 @@
+             sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+             sock.connect(('localhost', {port}))
+ 
+-            def foo():
++            def bar():
+                 sock.sendall(b"ready")
+                 time.sleep(10_000)
+ 
++            def foo():
++                bar()
++
+             foo()
+             """
+         )
+@@ -2816,15 +2819,11 @@
+         )
+         self.assertIsNotNone(foo_frame, "Could not find foo frame")
+ 
+-        # Can catch either sock.sendall (line 7) or time.sleep (line 8)
++        # After bar signals readiness, foo stays suspended at the bar() call.
+         location = foo_frame.location
+-        valid_locations = [
+-            (7, 7, 4, 26),  # sock.sendall(b"ready")
+-            (8, 8, 4, 22),  # time.sleep(10_000)
+-        ]
+         actual = (location.lineno, location.end_lineno,
+                   location.col_offset, location.end_col_offset)
+-        self.assertIn(actual, valid_locations)
++        self.assertEqual(actual, (11, 11, 4, 9))
+ 
+     @skip_if_not_supported
+     @unittest.skipIf(sys._is_gil_enabled(), "Requires free-threading")

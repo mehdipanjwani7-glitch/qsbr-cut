@@ -1,5 +1,12 @@
 # Runtime readiness review — 1 December 2026
 
+Follow-up: the [2 December local review packet](LOCAL_REVIEW_2026-12-02.md)
+records two further checker fixes (33 tests now pass), an expanded direct
+caller audit, and a deterministic same-process reproduction of the inspection
+fixture's rejected location on unchanged and candidate binaries. The original
+child-process test and MSan have not been rerun; full CI remains not green.
+All follow-up changes remain local and unpublished.
+
 The six-scan candidate has a measurable local effect, but it is **not ready
 for another CPython PR**. A maintainer has said there is nothing actionable
 yet in [the parent issue](https://github.com/python/cpython/issues/162705),
@@ -124,11 +131,13 @@ passed. A cancelled job is not counted as passing.
 MSan failed in the existing external-inspection exact-location test:
 it sampled `(8, 8, 4, 8)`, while the assertion allows only
 `(7, 7, 4, 26)` or `(8, 8, 4, 22)`. The observed span corresponds to
-the `time` lookup before the sleep call. Source inspection suggests a race
-between readiness signalling and that next opcode, but **baseline
-reproduction has not been established**. The local test skips because the
-OS does not grant remote-debugging permission. No test has been changed or
-weakened to conceal the failure, and the full CI result is not green.
+the `time` lookup before the sleep call. The 2 December follow-up reproduces
+that tuple under deterministic same-process scheduling on the unchanged
+baseline and candidate; this is not the original child-process test or an
+MSan run. The original local test skips because the OS does not grant
+child-process remote-debugging permission. A separate strict-invariant fixture
+patch is prepared locally and remains unapplied. No test has been weakened
+to conceal the failure, and the full CI result is not green.
 The [job summary](results/native-qualification-2026-12-01/official-ci-result.json)
 and [MSan job log](results/native-qualification-2026-12-01/official-msan.log)
 preserve the result.

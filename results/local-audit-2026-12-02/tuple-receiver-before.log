@@ -1,0 +1,15 @@
+test_tuple_receiver_contract_does_not_cover_other_object_parameters (test_cut.SourceTests.test_tuple_receiver_contract_does_not_cover_other_object_parameters) ... FAIL
+
+======================================================================
+FAIL: test_tuple_receiver_contract_does_not_cover_other_object_parameters (test_cut.SourceTests.test_tuple_receiver_contract_does_not_cover_other_object_parameters)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-01/invention-lab.nosync/qsbr-cut/test_cut.py", line 114, in test_tuple_receiver_contract_does_not_cover_other_object_parameters
+    with self.assertRaises(Unsupported):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Unsupported not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.105s
+
+FAILED (failures=1)

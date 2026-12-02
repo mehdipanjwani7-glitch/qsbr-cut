@@ -1,0 +1,36 @@
+test_unknown_object_arguments_are_not_treated_as_live_parameters (test_cut.SourceTests.test_unknown_object_arguments_are_not_treated_as_live_parameters) ... 
+  test_unknown_object_arguments_are_not_treated_as_live_parameters (test_cut.SourceTests.test_unknown_object_arguments_are_not_treated_as_live_parameters) (argument='comparison operand') ... FAIL
+  test_unknown_object_arguments_are_not_treated_as_live_parameters (test_cut.SourceTests.test_unknown_object_arguments_are_not_treated_as_live_parameters) (argument='acquisition receiver') ... FAIL
+  test_unknown_object_arguments_are_not_treated_as_live_parameters (test_cut.SourceTests.test_unknown_object_arguments_are_not_treated_as_live_parameters) (argument='array operand') ... FAIL
+
+======================================================================
+FAIL: test_unknown_object_arguments_are_not_treated_as_live_parameters (test_cut.SourceTests.test_unknown_object_arguments_are_not_treated_as_live_parameters) (argument='comparison operand')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-01/invention-lab.nosync/qsbr-cut/test_cut.py", line 103, in test_unknown_object_arguments_are_not_treated_as_live_parameters
+    with self.subTest(argument=name), self.assertRaises(Unsupported):
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Unsupported not raised
+
+======================================================================
+FAIL: test_unknown_object_arguments_are_not_treated_as_live_parameters (test_cut.SourceTests.test_unknown_object_arguments_are_not_treated_as_live_parameters) (argument='acquisition receiver')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-01/invention-lab.nosync/qsbr-cut/test_cut.py", line 103, in test_unknown_object_arguments_are_not_treated_as_live_parameters
+    with self.subTest(argument=name), self.assertRaises(Unsupported):
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Unsupported not raised
+
+======================================================================
+FAIL: test_unknown_object_arguments_are_not_treated_as_live_parameters (test_cut.SourceTests.test_unknown_object_arguments_are_not_treated_as_live_parameters) (argument='array operand')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-01/invention-lab.nosync/qsbr-cut/test_cut.py", line 103, in test_unknown_object_arguments_are_not_treated_as_live_parameters
+    with self.subTest(argument=name), self.assertRaises(Unsupported):
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Unsupported not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.043s
+
+FAILED (failures=3)

@@ -1,0 +1,1 @@
+{"repetitions": 100, "first": [{"variant": "original", "location": [8, 8, 4, 8]}, {"variant": "stable-caller", "location": [11, 11, 4, 9]}], "last": [{"variant": "original", "location": [8, 8, 4, 8]}, {"variant": "stable-caller", "location": [11, 11, 4, 9]}]}

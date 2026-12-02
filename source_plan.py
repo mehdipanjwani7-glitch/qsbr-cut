@@ -39,6 +39,19 @@ class SourcePlan:
         "PyLong_FromSsize_t",
         "PyErr_SetString",
     }
+    OBJECT_ARGUMENTS = {
+        "list_get_item_ref": (0,),
+        "Py_DECREF": (0,),
+        "PyObject_RichCompareBool": (0, 1),
+        "Py_SIZE": (0,),
+        "PyTuple_GET_SIZE": (0,),
+        "PyTuple_GET_ITEM": (0,),
+        "_PyTuple_CAST": (0,),
+        "PyErr_SetString": (0,),
+    }
+    # Runtime-owned singleton/exception references used by the pinned adapter.
+    # Other globals do not inherit the caller's parameter-liveness contract.
+    OBJECT_GLOBALS = {"Py_None", "Py_True", "Py_False", "PyExc_ValueError"}
 
     def __init__(self, source, function):
         self.raw = source if isinstance(source, bytes) else source.encode()
@@ -64,7 +77,8 @@ class SourcePlan:
         while declarator.type != "function_declarator":
             declarator = declarator.child_by_field_name("declarator")
         parameters = declarator.child_by_field_name("parameters")
-        for p in parameters.named_children:
+        receiver = None
+        for parameter_index, p in enumerate(parameters.named_children):
             if p.type != "parameter_declaration":
                 raise Unsupported("Unknown parameter form")
             typ = self.text(p.child_by_field_name("type"))
@@ -74,6 +88,8 @@ class SourcePlan:
                 if d.type != "pointer_declarator":
                     raise Unsupported("Expected object pointer parameter")
                 self.held.add(name)
+                if parameter_index == 0:
+                    receiver = name
                 if typ == "PyTupleObject":
                     self.immutable.add(name)
             elif typ not in {"Py_ssize_t", "int", "long"}:
@@ -82,10 +98,10 @@ class SourcePlan:
                 raise Unsupported("Non-object pointer/array parameters are not modeled")
             else:
                 self.scalar_parameters.add(name)
-        if function.startswith("tuple_"):
+        if function.startswith("tuple_") and receiver is not None:
             # This must additionally be bound to the actual tuple method/slot by
             # the driver. A function name alone is not an immutable-type proof.
-            self.immutable |= self.held - {"el", "value"}
+            self.immutable.add(receiver)
         self.acquisitions = {}
         for declaration in [n for n in walk(self.body) if n.type == "declaration"]:
             for d in declaration.named_children:
@@ -134,6 +150,10 @@ class SourcePlan:
                 call = self.text(n.child_by_field_name("function"))
                 if call not in self.APIS:
                     raise Unsupported("Missing API contract: " + call)
+                args = n.child_by_field_name("arguments").named_children
+                for index in self.OBJECT_ARGUMENTS.get(call, ()):
+                    if index >= len(args) or not self.object_operand(args[index]):
+                        raise Unsupported("Unproved object argument to " + call)
                 parent = n.parent
                 if call == "Py_DECREF" and (
                     parent.type != "expression_statement" or parent.named_children != [n]
@@ -178,6 +198,34 @@ class SourcePlan:
     def add(self, n):
         self.nodes.append(n)
         return len(self.nodes) - 1
+
+    @staticmethod
+    def unwrap_operand(n):
+        while n.type in {"cast_expression", "parenthesized_expression"}:
+            n = n.child_by_field_name("value") or n.named_children[0]
+        return n
+
+    def immutable_operand(self, n):
+        n = self.unwrap_operand(n)
+        return n.type == "identifier" and self.text(n) in self.immutable
+
+    def object_operand(self, n):
+        """Require a known lifetime origin; the CFG checks owned-slot state."""
+        n = self.unwrap_operand(n)
+        if n.type == "identifier":
+            return self.text(n) in self.held | set(self.slots) | self.OBJECT_GLOBALS
+        if n.type == "call_expression":
+            if self.text(n.child_by_field_name("function")) == "PyTuple_GET_ITEM":
+                args = n.child_by_field_name("arguments").named_children
+                return len(args) == 2 and self.immutable_operand(args[0])
+        if n.type == "subscript_expression":
+            array = self.unwrap_operand(n.child_by_field_name("argument"))
+            return (
+                array.type == "field_expression"
+                and self.text(array.child_by_field_name("field")) == "ob_item"
+                and self.immutable_operand(array.child_by_field_name("argument"))
+            )
+        return False
 
     def uses(self, n):
         return tuple(

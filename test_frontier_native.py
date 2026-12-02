@@ -92,10 +92,10 @@ class NativeEmissionTests(unittest.TestCase):
         self.run_source(source, edits, "assert(list_probe(4096) == 0 && reports == 4);")
 
     def test_callback_can_reset_a_nonlocal_index(self):
-        source = """static int list_probe(int limit) {
+        source = """static int list_probe(PyObject *a, PyObject *b, int limit) {
     int rounds = 0;
     for(i=0;rounds<limit;i++) {
-        PyObject_RichCompareBool(NULL, NULL, 0);
+        PyObject_RichCompareBool(a, b, 0);
         rounds++;
     }
     return rounds;
@@ -103,6 +103,7 @@ class NativeEmissionTests(unittest.TestCase):
 """
         edits, _ = SourcePlan(source, "list_probe").edits()
         support = """
+typedef struct { int unused; } PyObject;
 static Py_ssize_t i;
 static int PyObject_RichCompareBool(void *a, void *b, int op) {
     (void)a; (void)b; (void)op; i=0; return 0;
@@ -111,7 +112,11 @@ static int PyObject_RichCompareBool(void *a, void *b, int op) {
         # Add support after planning so offsets remain relative to the input.
         for offset, text in sorted(edits, reverse=True):
             source = source[:offset] + text + source[offset:]
-        self.run_source(support + source, [], "assert(list_probe(4096) == 4096 && reports == 4);")
+        self.run_source(
+            support + source,
+            [],
+            "PyObject a, b; assert(list_probe(&a, &b, 4096) == 4096 && reports == 4);",
+        )
 
 
 if __name__ == "__main__":

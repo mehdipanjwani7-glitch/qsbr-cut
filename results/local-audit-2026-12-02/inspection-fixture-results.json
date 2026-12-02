@@ -1,0 +1,250 @@
+{
+  "cpython_base": "ce50df41e3b9aa68b10bbe49cbb57382d6201ec8",
+  "runtime_candidate": "eff3200025a1252bbc1e81b4f965aa9aa2271452",
+  "original_fixture_matches_upstream_test": true,
+  "probe_sha256": "7a5fbc855b1739997f1e7372d12ab02589e3b920c2693afec12b2e6f2a936c8b",
+  "patch_sha256": "5fcc5252465e3010f756f88de871d1cfb80f5a64e4c1ae887445fc8938f099ed",
+  "arms": [
+    {
+      "binary": "build-opt/python.baseline.exe",
+      "sha256": "49891042d386fa73af3e8a004ec40c023ad8b29010472459026bb84452c33bf7",
+      "seconds": 0.303,
+      "result": {
+        "repetitions": 100,
+        "first": [
+          {
+            "variant": "original",
+            "location": [
+              8,
+              8,
+              4,
+              8
+            ]
+          },
+          {
+            "variant": "stable-caller",
+            "location": [
+              11,
+              11,
+              4,
+              9
+            ]
+          }
+        ],
+        "last": [
+          {
+            "variant": "original",
+            "location": [
+              8,
+              8,
+              4,
+              8
+            ]
+          },
+          {
+            "variant": "stable-caller",
+            "location": [
+              11,
+              11,
+              4,
+              9
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "binary": "build-opt/python.exe",
+      "sha256": "d8dcc97d85f93745949f640d4ef46207cb5085b78f53679341242fe1058f7c09",
+      "seconds": 0.27,
+      "result": {
+        "repetitions": 100,
+        "first": [
+          {
+            "variant": "original",
+            "location": [
+              8,
+              8,
+              4,
+              8
+            ]
+          },
+          {
+            "variant": "stable-caller",
+            "location": [
+              11,
+              11,
+              4,
+              9
+            ]
+          }
+        ],
+        "last": [
+          {
+            "variant": "original",
+            "location": [
+              8,
+              8,
+              4,
+              8
+            ]
+          },
+          {
+            "variant": "stable-caller",
+            "location": [
+              11,
+              11,
+              4,
+              9
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "binary": "build-free/python.baseline.exe",
+      "sha256": "a47ce83411c140c8ec116256219cc401a3b2a185efbf9a4b5a07107c9c3f8817",
+      "seconds": 0.53,
+      "result": {
+        "repetitions": 100,
+        "first": [
+          {
+            "variant": "original",
+            "location": [
+              8,
+              8,
+              4,
+              8
+            ]
+          },
+          {
+            "variant": "stable-caller",
+            "location": [
+              11,
+              11,
+              4,
+              9
+            ]
+          }
+        ],
+        "last": [
+          {
+            "variant": "original",
+            "location": [
+              8,
+              8,
+              4,
+              8
+            ]
+          },
+          {
+            "variant": "stable-caller",
+            "location": [
+              11,
+              11,
+              4,
+              9
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "binary": "build-free/python.exe",
+      "sha256": "c1ed9569681a716094396dec1f3cef67d7ca4078e8e234eb1dc1fb094dbabd91",
+      "seconds": 0.489,
+      "result": {
+        "repetitions": 100,
+        "first": [
+          {
+            "variant": "original",
+            "location": [
+              8,
+              8,
+              4,
+              8
+            ]
+          },
+          {
+            "variant": "stable-caller",
+            "location": [
+              11,
+              11,
+              4,
+              9
+            ]
+          }
+        ],
+        "last": [
+          {
+            "variant": "original",
+            "location": [
+              8,
+              8,
+              4,
+              8
+            ]
+          },
+          {
+            "variant": "stable-caller",
+            "location": [
+              11,
+              11,
+              4,
+              9
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "binary": "build-gil/python.exe",
+      "sha256": "3961bf35edf1e71a8da304a899ebcb7b0bbca6bc5e9e3ebc70e0d2e1668d9f07",
+      "seconds": 0.495,
+      "result": {
+        "repetitions": 100,
+        "first": [
+          {
+            "variant": "original",
+            "location": [
+              8,
+              8,
+              4,
+              8
+            ]
+          },
+          {
+            "variant": "stable-caller",
+            "location": [
+              11,
+              11,
+              4,
+              9
+            ]
+          }
+        ],
+        "last": [
+          {
+            "variant": "original",
+            "location": [
+              8,
+              8,
+              4,
+              8
+            ]
+          },
+          {
+            "variant": "stable-caller",
+            "location": [
+              11,
+              11,
+              4,
+              9
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "scope": "Self-process deterministic scheduling reproduces the MSan assertion tuple on unchanged macOS baseline and candidate; not an MSan or child-process run. No OS permission bypass. Proposed fixture patch remains private and separate from runtime patch."
+}

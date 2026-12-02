@@ -84,6 +84,38 @@ class SourceTests(unittest.TestCase):
         self.assertEqual(set(cert["reused_monotone_loop_indices"].values()), {"i"})
         self.assertTrue(any("(size_t)i" in text for _, text in edits))
 
+    def test_unknown_object_arguments_are_not_treated_as_live_parameters(self):
+        variants = {
+            "comparison operand": "extern PyObject *foreign;\n"
+            + self.SOURCE.replace(
+                "PyObject_RichCompareBool(obj,value,Py_EQ)",
+                "PyObject_RichCompareBool(obj,foreign,Py_EQ)",
+            ),
+            "acquisition receiver": "extern PyObject *foreign;\n"
+            + self.SOURCE.replace("(PyListObject *)self,i", "(PyListObject *)foreign,i"),
+            "array operand": "extern PyObject **foreign_items;\n"
+            + self.SOURCE.replace(
+                "PyObject_RichCompareBool(obj,value,Py_EQ)",
+                "PyObject_RichCompareBool(foreign_items[i],value,Py_EQ)",
+            ),
+        }
+        for name, source in variants.items():
+            with self.subTest(argument=name), self.assertRaises(Unsupported):
+                SourcePlan(source, "list_probe").edits()
+
+    def test_tuple_receiver_contract_does_not_cover_other_object_parameters(self):
+        source = """static int tuple_probe(PyObject *self, PyObject *other) {
+        for(Py_ssize_t i=0; i<Py_SIZE(other); i++) {
+            int cmp=PyObject_RichCompareBool(PyTuple_GET_ITEM(other,i), self, Py_EQ);
+            if(cmp) return cmp;
+        }
+        return 0;
+        }"""
+        with self.assertRaises(Unsupported):
+            SourcePlan(source, "tuple_probe").edits()
+        typed = source.replace("PyObject *other", "PyTupleObject *other")
+        SourcePlan(typed, "tuple_probe").edits()
+
     def test_counter_write_uses_separate_budget(self):
         text = self.SOURCE.replace("int cmp=", "if(i<0) i=0; int cmp=")
         edits, cert = SourcePlan(text, "list_probe").edits()

@@ -1,0 +1,58 @@
+[
+  {
+    "argv": [
+      "uvx",
+      "ruff",
+      "--version"
+    ],
+    "cwd": "/Users/muhammadmehdi/Documents/Codex/2026-12-01/invention-lab.nosync/qsbr-cut",
+    "exit_code": 0,
+    "log": "ruff-version.log"
+  },
+  {
+    "argv": [
+      "uvx",
+      "ruff",
+      "check",
+      "."
+    ],
+    "cwd": "/Users/muhammadmehdi/Documents/Codex/2026-12-01/invention-lab.nosync/qsbr-cut",
+    "exit_code": 0,
+    "log": "lint.log"
+  },
+  {
+    "argv": [
+      "uvx",
+      "ruff",
+      "format",
+      "--check",
+      "source_plan.py",
+      "test_cut.py",
+      "test_frontier_native.py"
+    ],
+    "cwd": "/Users/muhammadmehdi/Documents/Codex/2026-12-01/invention-lab.nosync/qsbr-cut",
+    "exit_code": 0,
+    "log": "format.log"
+  },
+  {
+    "argv": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "cwd": "/Users/muhammadmehdi/Documents/Codex/2026-12-01/invention-lab.nosync/qsbr-cut",
+    "exit_code": 0,
+    "log": "diff-check.log"
+  },
+  {
+    "argv": [
+      "git",
+      "apply",
+      "--check",
+      "/Users/muhammadmehdi/Documents/Codex/2026-12-01/invention-lab.nosync/qsbr-cut/results/local-audit-2026-12-02/external-inspection-stable-caller.patch"
+    ],
+    "cwd": "/Users/muhammadmehdi/Documents/Codex/2026-12-01/invention-lab.nosync/cpython-upstream-pr.nosync",
+    "exit_code": 0,
+    "log": "fixture-application.log"
+  }
+]
