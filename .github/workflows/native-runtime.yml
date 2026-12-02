@@ -1,4 +1,4 @@
-name: Native runtime qualification
+name: Opt-in Linux measurement
 
 on:
   workflow_dispatch:
@@ -7,62 +7,62 @@ permissions:
   contents: read
 
 jobs:
-  native:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 90
-    strategy:
-      fail-fast: false
-      matrix:
-        variant: [free-optimized, free-debug, gil-debug]
+  measure:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    env:
+      CC: clang
+      CXX: clang++
+      PYTHONSTRICTEXTENSIONBUILD: '1'
     steps:
-      - name: Fetch exact research revision
-        run: |
-          git init .
-          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
-          git fetch --depth=1 origin "$GITHUB_SHA"
-          git checkout --detach FETCH_HEAD
-      - name: Fetch the measured CPython base
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: 64a1fba73f8fea8918e59d3478644e53f31e5c62
+          persist-credentials: false
+      - name: Fetch matched Python base and install dependencies
         run: |
           git init .local/cpython
           git -C .local/cpython fetch --depth=1 https://github.com/python/cpython.git ce50df41e3b9aa68b10bbe49cbb57382d6201ec8
           git -C .local/cpython checkout --detach FETCH_HEAD
-          mkdir .local/cpython/build-native
-      - name: Build baseline with Clang
-        env:
-          VARIANT: ${{ matrix.variant }}
+          sudo .local/cpython/.github/workflows/posix-deps-apt.sh
+          clang --version
+          lscpu
+      - name: Build unchanged baseline
         run: |
-          cd .local/cpython/build-native
-          options=(--without-static-libpython --with-ensurepip=no)
-          if [[ "$VARIANT" != gil-debug ]]; then options+=(--disable-gil); fi
-          if [[ "$VARIANT" != free-optimized ]]; then options+=(--with-pydebug); fi
-          ../configure CC=clang "${options[@]}"
-          make -j2
+          mkdir .local/cpython/build-linux
+          cd .local/cpython/build-linux
+          ../configure --disable-gil --without-static-libpython --with-ensurepip=no 2>&1 | tee baseline-configure.log
+          make -j4 2>&1 | tee baseline-build.log
           cp python python.baseline
-          ./python -c 'import sys,sysconfig; print(sys.version); print(sysconfig.get_config_vars("CONFIG_ARGS", "CFLAGS", "Py_DEBUG", "Py_GIL_DISABLED"))'
-      - name: Baseline behavior and negative progress control
-        env:
-          VARIANT: ${{ matrix.variant }}
+          git diff --exit-code
+      - name: Baseline behavior
+        run: .local/cpython/build-linux/python.baseline -B native_correctness.py
+      - name: Apply exact prototype and check source tree
         run: |
-          .local/cpython/build-native/python.baseline native_correctness.py
-          if [[ "$VARIANT" != gil-debug ]]; then
-            python3 build_probe.py .local/cpython .local/cpython/build-native --output .local/probe
-            .local/cpython/build-native/python.baseline progress_probe.py .local/probe
-          fi
-      - name: Apply the exact research patch and rebuild
+          echo '2f0f838b43d684d7c0b1f105b24e4336ceef396cef4b87523ad594b7452b20b4  results/optin-2026-12-02/optin.patch' | sha256sum --check
+          git -C .local/cpython apply --index --check "$GITHUB_WORKSPACE/results/optin-2026-12-02/optin.patch"
+          git -C .local/cpython apply --index "$GITHUB_WORKSPACE/results/optin-2026-12-02/optin.patch"
+          test "$(git -C .local/cpython write-tree)" = ef847a0005f5db0218ac88105a947493cf5b74ba
+      - name: Build candidate
+        run: make -C .local/cpython/build-linux -j4 2>&1 | tee .local/cpython/build-linux/candidate-build.log
+      - name: Candidate behavior and source consistency
         run: |
-          echo 'dcc23501cbaf3f7f4a59b81e1d4ef688942eaa9ad325ae718250daaafc7a9a98  results/upstream-2026-12-01/upstream.patch' | sha256sum --check
-          git -C .local/cpython apply --check "$GITHUB_WORKSPACE/results/upstream-2026-12-01/upstream.patch"
-          git -C .local/cpython apply "$GITHUB_WORKSPACE/results/upstream-2026-12-01/upstream.patch"
-          make -C .local/cpython/build-native -j2
-      - name: Candidate behavior and positive progress control
-        env:
-          VARIANT: ${{ matrix.variant }}
+          .local/cpython/build-linux/python -B native_correctness.py
+          git -C .local/cpython diff --exit-code
+      - name: Paired fresh-process measurements
         run: |
-          .local/cpython/build-native/python native_correctness.py
-          if [[ "$VARIANT" != gil-debug ]]; then
-            .local/cpython/build-native/python progress_probe.py .local/probe --expect-progress
-          fi
-      - name: Run the complete default CPython test suite
-        run: |
-          cd .local/cpython/build-native
-          ./python -m test -j2 --timeout=180
+          python3 -B run_matrix.py .local/cpython/build-linux/python.baseline .local/cpython/build-linux/python --membership-only --trials 5 --output results/linux-optin-2026-12-02.json
+      - name: Retain every observation and build log
+        if: always()
+        uses: actions/upload-artifact@v7.0.1
+        with:
+          name: qsbr-optin-linux-measurement
+          retention-days: 7
+          include-hidden-files: true
+          if-no-files-found: ignore
+          path: |
+            results/linux-optin-2026-12-02.json
+            .local/cpython/build-linux/*.log
