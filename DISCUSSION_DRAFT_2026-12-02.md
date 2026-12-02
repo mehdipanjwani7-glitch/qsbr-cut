@@ -1,7 +1,9 @@
 # Proposed direction for the QSBR scan discussion
 
-Local draft. Not sent or submitted. The source reference below points to the
-local repository report; it is not a published web link.
+Discussion draft. Not sent or submitted to Python maintainers. The source
+references are now permanent public links. The implemented tier-one-only
+prototype and current validation status are described in the
+[published review](PUBLISHED_REVIEW.md).
 
 I’d favour **explicit internal opt-in** for now. The audit makes a good case
 that periodic reports can reduce temporary memory buildup. It makes a
@@ -54,6 +56,10 @@ rerun.[1]
 
 ## Source
 
-[1]: LOCAL_REVIEW_2026-12-02.md
+[1]: https://github.com/mehdipanjwani7-glitch/qsbr-cut/blob/1ace153f03690ae4a1700f195c46bfd04281bf81/LOCAL_REVIEW_2026-12-02.md
 
-[1] [Local Python review packet, 2 December 2026](LOCAL_REVIEW_2026-12-02.md).
+[1] [Python review packet, 2 December 2026](https://github.com/mehdipanjwani7-glitch/qsbr-cut/blob/1ace153f03690ae4a1700f195c46bfd04281bf81/LOCAL_REVIEW_2026-12-02.md).
+
+The later [opt-in implementation and fresh measurements](https://github.com/mehdipanjwani7-glitch/qsbr-cut/blob/1ace153f03690ae4a1700f195c46bfd04281bf81/OPTIN_REVIEW_2026-12-02.md)
+are separate from the original six-loop candidate. Linux and sanitizer runs
+are linked from the published review; their results remain pending.
