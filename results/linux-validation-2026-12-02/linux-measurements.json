@@ -1,0 +1,2395 @@
+{
+  "qualification": {
+    "status": "passed"
+  },
+  "protocol": {
+    "trials": 5,
+    "operations": [
+      "contains"
+    ],
+    "memory": "Fixed 64 MiB total array payload, two workers, 8M-element scan; both workers must complete within scan",
+    "performance": "Five measured scans after three warmups per fresh process, 256 and 1M elements",
+    "order": "Baseline first on even trials; patched first on odd trials",
+    "predeclared_maximum_large_scan_slowdown_percent": 10,
+    "predeclared_minimum_incremental_memory_reduction_percent": 50,
+    "gate_scope": "Local experiment criteria, not upstream acceptance criteria",
+    "interpretation": "Local build and machine only; no enterprise or wall-time/RSS bound"
+  },
+  "machine": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "samples": [
+    {
+      "trial": 0,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "list",
+        "operation": "contains",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (ce50df4:ce50df4, Dec  2 2026, 08:32:00) [Clang 21.1.8 (6ubuntu1)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no' 'CC=clang' 'CXX=clang++'",
+        "CC": "clang",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "before_peak_mib": 81.55078125,
+        "peak_mib": 154.30078125,
+        "incremental_peak_mib": 72.75,
+        "scan_seconds": 0.078008657,
+        "scan_began_ns": 479733128908,
+        "scan_finished_ns": 479811137565,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 479733180790,
+            "finished_ns": 479776189019,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 479733171065,
+            "finished_ns": 479788170790,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 0,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "list",
+        "operation": "contains",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (ce50df4-dirty:ce50df4, Dec  2 2026, 08:33:11) [Clang 21.1.8 (6ubuntu1)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no' 'CC=clang' 'CXX=clang++'",
+        "CC": "clang",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "before_peak_mib": 79.72265625,
+        "peak_mib": 84.22265625,
+        "incremental_peak_mib": 4.5,
+        "scan_seconds": 0.072833254,
+        "scan_began_ns": 479908873583,
+        "scan_finished_ns": 479981706837,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 479908927881,
+            "finished_ns": 479921374423,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 479908922970,
+            "finished_ns": 479923458335,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 0,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "contains",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (ce50df4:ce50df4, Dec  2 2026, 08:32:00) [Clang 21.1.8 (6ubuntu1)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no' 'CC=clang' 'CXX=clang++'",
+        "CC": "clang",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          3.266e-06,
+          3.48e-06,
+          3.004e-06,
+          2.69e-06,
+          2.587e-06
+        ],
+        "median_seconds": 3.004e-06
+      }
+    },
+    {
+      "trial": 0,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "contains",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (ce50df4-dirty:ce50df4, Dec  2 2026, 08:33:11) [Clang 21.1.8 (6ubuntu1)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no' 'CC=clang' 'CXX=clang++'",
+        "CC": "clang",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          2.878e-06,
+          3.238e-06,
+          2.697e-06,
+          2.677e-06,
+          2.611e-06
+        ],
+        "median_seconds": 2.697e-06
+      }
+    },
+    {
+      "trial": 0,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "contains",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (ce50df4:ce50df4, Dec  2 2026, 08:32:00) [Clang 21.1.8 (6ubuntu1)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no' 'CC=clang' 'CXX=clang++'",
+        "CC": "clang",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          0.008218392,
+          0.008720036,
+          0.009384903,
+          0.009185728,
+          0.009013623
+        ],
+        "median_seconds": 0.009013623
+      }
+    },
+    {
+      "trial": 0,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "contains",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (ce50df4-dirty:ce50df4, Dec  2 2026, 08:33:11) [Clang 21.1.8 (6ubuntu1)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no' 'CC=clang' 'CXX=clang++'",
+        "CC": "clang",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          0.00763658,
+          0.008037345,
+          0.00842817,
+          0.008432916,
+          0.007697925
+        ],
+        "median_seconds": 0.008037345
+      }
+    },
+    {
+      "trial": 0,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (ce50df4:ce50df4, Dec  2 2026, 08:32:00) [Clang 21.1.8 (6ubuntu1)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no' 'CC=clang' 'CXX=clang++'",
+        "CC": "clang",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "before_peak_mib": 79.87890625,
+        "peak_mib": 152.50390625,
+        "incremental_peak_mib": 72.625,
+        "scan_seconds": 0.062949139,
+        "scan_began_ns": 480384090530,
+        "scan_finished_ns": 480447039669,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 480384144528,
+            "finished_ns": 480429828700,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 480384128427,
+            "finished_ns": 480435744902,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 0,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (ce50df4-dirty:ce50df4, Dec  2 2026, 08:33:11) [Clang 21.1.8 (6ubuntu1)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no' 'CC=clang' 'CXX=clang++'",
+        "CC": "clang",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "before_peak_mib": 79.8046875,
+        "peak_mib": 84.3046875,
+        "incremental_peak_mib": 4.5,
+        "scan_seconds": 0.055992845,
+        "scan_began_ns": 480537591501,
+        "scan_finished_ns": 480593584346,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 480537632364,
+            "finished_ns": 480550603659,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 480537624413,
+            "finished_ns": 480552157427,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 0,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (ce50df4:ce50df4, Dec  2 2026, 08:32:00) [Clang 21.1.8 (6ubuntu1)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no' 'CC=clang' 'CXX=clang++'",
+        "CC": "clang",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          2.485e-06,
+          2.729e-06,
+          2.131e-06,
+          2.078e-06,
+          1.887e-06
+        ],
+        "median_seconds": 2.131e-06
+      }
+    },
+    {
+      "trial": 0,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (ce50df4-dirty:ce50df4, Dec  2 2026, 08:33:11) [Clang 21.1.8 (6ubuntu1)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no' 'CC=clang' 'CXX=clang++'",
+        "CC": "clang",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          2.732e-06,
+          3.13e-06,
+          2.598e-06,
+          2.454e-06,
+          2.465e-06
+        ],
+        "median_seconds": 2.598e-06
+      }
+    },
+    {
+      "trial": 0,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (ce50df4:ce50df4, Dec  2 2026, 08:32:00) [Clang 21.1.8 (6ubuntu1)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no' 'CC=clang' 'CXX=clang++'",
+        "CC": "clang",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          0.007140693,
+          0.006429644,
+          0.006432003,
+          0.006438019,
+          0.006344766
+        ],
+        "median_seconds": 0.006432003
+      }
+    },
+    {
+      "trial": 0,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (ce50df4-dirty:ce50df4, Dec  2 2026, 08:33:11) [Clang 21.1.8 (6ubuntu1)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no' 'CC=clang' 'CXX=clang++'",
+        "CC": "clang",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          0.006213023,
+          0.00618977,
+          0.006350667,
+          0.006517935,
+          0.006254302
+        ],
+        "median_seconds": 0.006254302
+      }
+    },
+    {
+      "trial": 1,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "list",
+        "operation": "contains",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (ce50df4-dirty:ce50df4, Dec  2 2026, 08:33:11) [Clang 21.1.8 (6ubuntu1)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no' 'CC=clang' 'CXX=clang++'",
+        "CC": "clang",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "before_peak_mib": 79.5546875,
+        "peak_mib": 84.0546875,
+        "incremental_peak_mib": 4.5,
+        "scan_seconds": 0.077033048,
+        "scan_began_ns": 480982295509,
+        "scan_finished_ns": 481059328557,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 480982327172,
+            "finished_ns": 480996691137,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 480982332618,
+            "finished_ns": 480998526689,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 1,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "list",
+        "operation": "contains",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (ce50df4:ce50df4, Dec  2 2026, 08:32:00) [Clang 21.1.8 (6ubuntu1)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no' 'CC=clang' 'CXX=clang++'",
+        "CC": "clang",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "before_peak_mib": 79.609375,
+        "peak_mib": 152.234375,
+        "incremental_peak_mib": 72.625,
+        "scan_seconds": 0.085807161,
+        "scan_began_ns": 481150720184,
+        "scan_finished_ns": 481236527345,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 481150759423,
+            "finished_ns": 481203982171,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 481150753803,
+            "finished_ns": 481204815374,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 1,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "contains",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (ce50df4-dirty:ce50df4, Dec  2 2026, 08:33:11) [Clang 21.1.8 (6ubuntu1)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no' 'CC=clang' 'CXX=clang++'",
+        "CC": "clang",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          3.056e-06,
+          3.791e-06,
+          3.325e-06,
+          3.219e-06,
+          2.919e-06
+        ],
+        "median_seconds": 3.219e-06
+      }
+    },
+    {
+      "trial": 1,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "contains",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (ce50df4:ce50df4, Dec  2 2026, 08:32:00) [Clang 21.1.8 (6ubuntu1)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no' 'CC=clang' 'CXX=clang++'",
+        "CC": "clang",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          2.661e-06,
+          3.036e-06,
+          2.611e-06,
+          2.496e-06,
+          2.209e-06
+        ],
+        "median_seconds": 2.611e-06
+      }
+    },
+    {
+      "trial": 1,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "contains",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (ce50df4-dirty:ce50df4, Dec  2 2026, 08:33:11) [Clang 21.1.8 (6ubuntu1)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no' 'CC=clang' 'CXX=clang++'",
+        "CC": "clang",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          0.008192979,
+          0.008921421,
+          0.008336103,
+          0.008137024,
+          0.008403003
+        ],
+        "median_seconds": 0.008336103
+      }
+    },
+    {
+      "trial": 1,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "contains",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (ce50df4:ce50df4, Dec  2 2026, 08:32:00) [Clang 21.1.8 (6ubuntu1)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no' 'CC=clang' 'CXX=clang++'",
+        "CC": "clang",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          0.008852253,
+          0.008476448,
+          0.008643813,
+          0.008551002,
+          0.008420478
+        ],
+        "median_seconds": 0.008551002
+      }
+    },
+    {
+      "trial": 1,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (ce50df4-dirty:ce50df4, Dec  2 2026, 08:33:11) [Clang 21.1.8 (6ubuntu1)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no' 'CC=clang' 'CXX=clang++'",
+        "CC": "clang",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "before_peak_mib": 79.8046875,
+        "peak_mib": 84.3046875,
+        "incremental_peak_mib": 4.5,
+        "scan_seconds": 0.057019437,
+        "scan_began_ns": 481629289699,
+        "scan_finished_ns": 481686309136,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 481629340840,
+            "finished_ns": 481641777277,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 481629336237,
+            "finished_ns": 481643548645,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 1,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (ce50df4:ce50df4, Dec  2 2026, 08:32:00) [Clang 21.1.8 (6ubuntu1)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no' 'CC=clang' 'CXX=clang++'",
+        "CC": "clang",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "before_peak_mib": 79.6796875,
+        "peak_mib": 152.4296875,
+        "incremental_peak_mib": 72.75,
+        "scan_seconds": 0.066908098,
+        "scan_began_ns": 481769374392,
+        "scan_finished_ns": 481836282490,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 481769402153,
+            "finished_ns": 481812756016,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 481769399876,
+            "finished_ns": 481819150711,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 1,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (ce50df4-dirty:ce50df4, Dec  2 2026, 08:33:11) [Clang 21.1.8 (6ubuntu1)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no' 'CC=clang' 'CXX=clang++'",
+        "CC": "clang",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          2.443e-06,
+          2.571e-06,
+          2.149e-06,
+          2.071e-06,
+          2.054e-06
+        ],
+        "median_seconds": 2.149e-06
+      }
+    },
+    {
+      "trial": 1,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (ce50df4:ce50df4, Dec  2 2026, 08:32:00) [Clang 21.1.8 (6ubuntu1)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no' 'CC=clang' 'CXX=clang++'",
+        "CC": "clang",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          2.555e-06,
+          2.578e-06,
+          1.975e-06,
+          1.944e-06,
+          1.941e-06
+        ],
+        "median_seconds": 1.975e-06
+      }
+    },
+    {
+      "trial": 1,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (ce50df4-dirty:ce50df4, Dec  2 2026, 08:33:11) [Clang 21.1.8 (6ubuntu1)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no' 'CC=clang' 'CXX=clang++'",
+        "CC": "clang",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          0.007009365,
+          0.006582954,
+          0.006599383,
+          0.006815291,
+          0.00617199
+        ],
+        "median_seconds": 0.006599383
+      }
+    },
+    {
+      "trial": 1,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (ce50df4:ce50df4, Dec  2 2026, 08:32:00) [Clang 21.1.8 (6ubuntu1)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no' 'CC=clang' 'CXX=clang++'",
+        "CC": "clang",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          0.006535588,
+          0.00723851,
+          0.006633433,
+          0.007220446,
+          0.007015297
+        ],
+        "median_seconds": 0.007015297
+      }
+    },
+    {
+      "trial": 2,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "list",
+        "operation": "contains",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (ce50df4:ce50df4, Dec  2 2026, 08:32:00) [Clang 21.1.8 (6ubuntu1)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no' 'CC=clang' 'CXX=clang++'",
+        "CC": "clang",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "before_peak_mib": 79.44921875,
+        "peak_mib": 152.19921875,
+        "incremental_peak_mib": 72.75,
+        "scan_seconds": 0.081091458,
+        "scan_began_ns": 482196818877,
+        "scan_finished_ns": 482277910335,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 482196848959,
+            "finished_ns": 482242643839,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 482196983942,
+            "finished_ns": 482251444650,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 2,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "list",
+        "operation": "contains",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (ce50df4-dirty:ce50df4, Dec  2 2026, 08:33:11) [Clang 21.1.8 (6ubuntu1)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no' 'CC=clang' 'CXX=clang++'",
+        "CC": "clang",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "before_peak_mib": 79.76171875,
+        "peak_mib": 84.26171875,
+        "incremental_peak_mib": 4.5,
+        "scan_seconds": 0.071027051,
+        "scan_began_ns": 482382246816,
+        "scan_finished_ns": 482453273867,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 482382279213,
+            "finished_ns": 482396172296,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 482382281911,
+            "finished_ns": 482396674720,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 2,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "contains",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (ce50df4:ce50df4, Dec  2 2026, 08:32:00) [Clang 21.1.8 (6ubuntu1)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no' 'CC=clang' 'CXX=clang++'",
+        "CC": "clang",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          3.091e-06,
+          3.227e-06,
+          2.702e-06,
+          2.574e-06,
+          2.416e-06
+        ],
+        "median_seconds": 2.702e-06
+      }
+    },
+    {
+      "trial": 2,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "contains",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (ce50df4-dirty:ce50df4, Dec  2 2026, 08:33:11) [Clang 21.1.8 (6ubuntu1)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no' 'CC=clang' 'CXX=clang++'",
+        "CC": "clang",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          3.93e-06,
+          3.209e-06,
+          2.797e-06,
+          2.687e-06,
+          3.557e-06
+        ],
+        "median_seconds": 3.209e-06
+      }
+    },
+    {
+      "trial": 2,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "contains",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (ce50df4:ce50df4, Dec  2 2026, 08:32:00) [Clang 21.1.8 (6ubuntu1)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no' 'CC=clang' 'CXX=clang++'",
+        "CC": "clang",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          0.008440947,
+          0.008584097,
+          0.00888208,
+          0.009012622,
+          0.008944861
+        ],
+        "median_seconds": 0.00888208
+      }
+    },
+    {
+      "trial": 2,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "contains",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (ce50df4-dirty:ce50df4, Dec  2 2026, 08:33:11) [Clang 21.1.8 (6ubuntu1)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no' 'CC=clang' 'CXX=clang++'",
+        "CC": "clang",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          0.00815882,
+          0.008585463,
+          0.008164619,
+          0.007934635,
+          0.008548357
+        ],
+        "median_seconds": 0.008164619
+      }
+    },
+    {
+      "trial": 2,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (ce50df4:ce50df4, Dec  2 2026, 08:32:00) [Clang 21.1.8 (6ubuntu1)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no' 'CC=clang' 'CXX=clang++'",
+        "CC": "clang",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "before_peak_mib": 79.51953125,
+        "peak_mib": 152.26953125,
+        "incremental_peak_mib": 72.75,
+        "scan_seconds": 0.069150332,
+        "scan_began_ns": 482850102623,
+        "scan_finished_ns": 482919252955,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 482850126690,
+            "finished_ns": 482894540322,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 482850131706,
+            "finished_ns": 482902597366,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 2,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (ce50df4-dirty:ce50df4, Dec  2 2026, 08:33:11) [Clang 21.1.8 (6ubuntu1)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no' 'CC=clang' 'CXX=clang++'",
+        "CC": "clang",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "before_peak_mib": 79.75,
+        "peak_mib": 84.375,
+        "incremental_peak_mib": 4.625,
+        "scan_seconds": 0.052725845,
+        "scan_began_ns": 483011333794,
+        "scan_finished_ns": 483064059639,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 483011380167,
+            "finished_ns": 483031529981,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 483011398498,
+            "finished_ns": 483032125229,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 2,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (ce50df4:ce50df4, Dec  2 2026, 08:32:00) [Clang 21.1.8 (6ubuntu1)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no' 'CC=clang' 'CXX=clang++'",
+        "CC": "clang",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          2.188e-06,
+          2.524e-06,
+          2.015e-06,
+          1.909e-06,
+          1.957e-06
+        ],
+        "median_seconds": 2.015e-06
+      }
+    },
+    {
+      "trial": 2,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (ce50df4-dirty:ce50df4, Dec  2 2026, 08:33:11) [Clang 21.1.8 (6ubuntu1)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no' 'CC=clang' 'CXX=clang++'",
+        "CC": "clang",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          2.435e-06,
+          2.661e-06,
+          2.145e-06,
+          2.006e-06,
+          2.035e-06
+        ],
+        "median_seconds": 2.145e-06
+      }
+    },
+    {
+      "trial": 2,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (ce50df4:ce50df4, Dec  2 2026, 08:32:00) [Clang 21.1.8 (6ubuntu1)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no' 'CC=clang' 'CXX=clang++'",
+        "CC": "clang",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          0.00632034,
+          0.006272454,
+          0.00645285,
+          0.006375342,
+          0.007210744
+        ],
+        "median_seconds": 0.006375342
+      }
+    },
+    {
+      "trial": 2,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (ce50df4-dirty:ce50df4, Dec  2 2026, 08:33:11) [Clang 21.1.8 (6ubuntu1)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no' 'CC=clang' 'CXX=clang++'",
+        "CC": "clang",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          0.006007627,
+          0.005945929,
+          0.006221088,
+          0.006639457,
+          0.006362223
+        ],
+        "median_seconds": 0.006221088
+      }
+    },
+    {
+      "trial": 3,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "list",
+        "operation": "contains",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (ce50df4-dirty:ce50df4, Dec  2 2026, 08:33:11) [Clang 21.1.8 (6ubuntu1)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no' 'CC=clang' 'CXX=clang++'",
+        "CC": "clang",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "before_peak_mib": 79.6953125,
+        "peak_mib": 84.3203125,
+        "incremental_peak_mib": 4.625,
+        "scan_seconds": 0.071314823,
+        "scan_began_ns": 483445622821,
+        "scan_finished_ns": 483516937644,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 483445669090,
+            "finished_ns": 483459307800,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 483445653798,
+            "finished_ns": 483460670482,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 3,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "list",
+        "operation": "contains",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (ce50df4:ce50df4, Dec  2 2026, 08:32:00) [Clang 21.1.8 (6ubuntu1)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no' 'CC=clang' 'CXX=clang++'",
+        "CC": "clang",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "before_peak_mib": 79.73828125,
+        "peak_mib": 152.48828125,
+        "incremental_peak_mib": 72.75,
+        "scan_seconds": 0.082180128,
+        "scan_began_ns": 483606424124,
+        "scan_finished_ns": 483688604252,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 483606482873,
+            "finished_ns": 483647903917,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 483606459161,
+            "finished_ns": 483656385994,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 3,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "contains",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (ce50df4-dirty:ce50df4, Dec  2 2026, 08:33:11) [Clang 21.1.8 (6ubuntu1)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no' 'CC=clang' 'CXX=clang++'",
+        "CC": "clang",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          2.906e-06,
+          3.324e-06,
+          3.014e-06,
+          2.905e-06,
+          2.428e-06
+        ],
+        "median_seconds": 2.906e-06
+      }
+    },
+    {
+      "trial": 3,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "contains",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (ce50df4:ce50df4, Dec  2 2026, 08:32:00) [Clang 21.1.8 (6ubuntu1)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no' 'CC=clang' 'CXX=clang++'",
+        "CC": "clang",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          2.719e-06,
+          3.177e-06,
+          2.801e-06,
+          2.648e-06,
+          2.696e-06
+        ],
+        "median_seconds": 2.719e-06
+      }
+    },
+    {
+      "trial": 3,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "contains",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (ce50df4-dirty:ce50df4, Dec  2 2026, 08:33:11) [Clang 21.1.8 (6ubuntu1)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no' 'CC=clang' 'CXX=clang++'",
+        "CC": "clang",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          0.009320656,
+          0.008066413,
+          0.007528678,
+          0.007830871,
+          0.007691439
+        ],
+        "median_seconds": 0.007830871
+      }
+    },
+    {
+      "trial": 3,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "contains",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (ce50df4:ce50df4, Dec  2 2026, 08:32:00) [Clang 21.1.8 (6ubuntu1)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no' 'CC=clang' 'CXX=clang++'",
+        "CC": "clang",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          0.008564408,
+          0.007920205,
+          0.007943924,
+          0.008783277,
+          0.009109168
+        ],
+        "median_seconds": 0.008564408
+      }
+    },
+    {
+      "trial": 3,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (ce50df4-dirty:ce50df4, Dec  2 2026, 08:33:11) [Clang 21.1.8 (6ubuntu1)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no' 'CC=clang' 'CXX=clang++'",
+        "CC": "clang",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "before_peak_mib": 79.78515625,
+        "peak_mib": 84.28515625,
+        "incremental_peak_mib": 4.5,
+        "scan_seconds": 0.054591416,
+        "scan_began_ns": 484088341374,
+        "scan_finished_ns": 484142932790,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 484088397163,
+            "finished_ns": 484100144735,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 484088392967,
+            "finished_ns": 484102818699,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 3,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (ce50df4:ce50df4, Dec  2 2026, 08:32:00) [Clang 21.1.8 (6ubuntu1)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no' 'CC=clang' 'CXX=clang++'",
+        "CC": "clang",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "before_peak_mib": 79.76953125,
+        "peak_mib": 152.51953125,
+        "incremental_peak_mib": 72.75,
+        "scan_seconds": 0.067930654,
+        "scan_began_ns": 484223309192,
+        "scan_finished_ns": 484291239846,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 484223354798,
+            "finished_ns": 484268347546,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 484223339736,
+            "finished_ns": 484273330521,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 3,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (ce50df4-dirty:ce50df4, Dec  2 2026, 08:33:11) [Clang 21.1.8 (6ubuntu1)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no' 'CC=clang' 'CXX=clang++'",
+        "CC": "clang",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          2.512e-06,
+          2.462e-06,
+          2.231e-06,
+          2.132e-06,
+          2.164e-06
+        ],
+        "median_seconds": 2.231e-06
+      }
+    },
+    {
+      "trial": 3,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (ce50df4:ce50df4, Dec  2 2026, 08:32:00) [Clang 21.1.8 (6ubuntu1)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no' 'CC=clang' 'CXX=clang++'",
+        "CC": "clang",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          2.261e-06,
+          2.46e-06,
+          2.012e-06,
+          1.743e-06,
+          1.75e-06
+        ],
+        "median_seconds": 2.012e-06
+      }
+    },
+    {
+      "trial": 3,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (ce50df4-dirty:ce50df4, Dec  2 2026, 08:33:11) [Clang 21.1.8 (6ubuntu1)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no' 'CC=clang' 'CXX=clang++'",
+        "CC": "clang",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          0.00610501,
+          0.005979448,
+          0.006028245,
+          0.005983283,
+          0.005877027
+        ],
+        "median_seconds": 0.005983283
+      }
+    },
+    {
+      "trial": 3,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (ce50df4:ce50df4, Dec  2 2026, 08:32:00) [Clang 21.1.8 (6ubuntu1)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no' 'CC=clang' 'CXX=clang++'",
+        "CC": "clang",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          0.007070025,
+          0.006537478,
+          0.006409761,
+          0.006539575,
+          0.006350069
+        ],
+        "median_seconds": 0.006537478
+      }
+    },
+    {
+      "trial": 4,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "list",
+        "operation": "contains",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (ce50df4:ce50df4, Dec  2 2026, 08:32:00) [Clang 21.1.8 (6ubuntu1)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no' 'CC=clang' 'CXX=clang++'",
+        "CC": "clang",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "before_peak_mib": 79.7578125,
+        "peak_mib": 152.5078125,
+        "incremental_peak_mib": 72.75,
+        "scan_seconds": 0.093145721,
+        "scan_began_ns": 484671955580,
+        "scan_finished_ns": 484765101301,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 484672030029,
+            "finished_ns": 484712984960,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 484672043572,
+            "finished_ns": 484725508442,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 4,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "list",
+        "operation": "contains",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (ce50df4-dirty:ce50df4, Dec  2 2026, 08:33:11) [Clang 21.1.8 (6ubuntu1)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no' 'CC=clang' 'CXX=clang++'",
+        "CC": "clang",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "before_peak_mib": 79.8203125,
+        "peak_mib": 84.3203125,
+        "incremental_peak_mib": 4.5,
+        "scan_seconds": 0.07047969,
+        "scan_began_ns": 484866214980,
+        "scan_finished_ns": 484936694670,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 484866377279,
+            "finished_ns": 484880203600,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 484866256390,
+            "finished_ns": 484880944052,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 4,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "contains",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (ce50df4:ce50df4, Dec  2 2026, 08:32:00) [Clang 21.1.8 (6ubuntu1)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no' 'CC=clang' 'CXX=clang++'",
+        "CC": "clang",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          3.068e-06,
+          3.285e-06,
+          2.3086e-05,
+          2.717e-06,
+          2.572e-06
+        ],
+        "median_seconds": 3.068e-06
+      }
+    },
+    {
+      "trial": 4,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "contains",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (ce50df4-dirty:ce50df4, Dec  2 2026, 08:33:11) [Clang 21.1.8 (6ubuntu1)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no' 'CC=clang' 'CXX=clang++'",
+        "CC": "clang",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          3.016e-06,
+          3.391e-06,
+          2.996e-06,
+          2.721e-06,
+          2.765e-06
+        ],
+        "median_seconds": 2.996e-06
+      }
+    },
+    {
+      "trial": 4,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "contains",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (ce50df4:ce50df4, Dec  2 2026, 08:32:00) [Clang 21.1.8 (6ubuntu1)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no' 'CC=clang' 'CXX=clang++'",
+        "CC": "clang",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          0.008672457,
+          0.008383967,
+          0.00811679,
+          0.008625436,
+          0.008915959
+        ],
+        "median_seconds": 0.008625436
+      }
+    },
+    {
+      "trial": 4,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "contains",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (ce50df4-dirty:ce50df4, Dec  2 2026, 08:33:11) [Clang 21.1.8 (6ubuntu1)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no' 'CC=clang' 'CXX=clang++'",
+        "CC": "clang",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          0.008538559,
+          0.00826432,
+          0.007603985,
+          0.008232193,
+          0.007918296
+        ],
+        "median_seconds": 0.008232193
+      }
+    },
+    {
+      "trial": 4,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (ce50df4:ce50df4, Dec  2 2026, 08:32:00) [Clang 21.1.8 (6ubuntu1)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no' 'CC=clang' 'CXX=clang++'",
+        "CC": "clang",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "before_peak_mib": 79.6484375,
+        "peak_mib": 152.2734375,
+        "incremental_peak_mib": 72.625,
+        "scan_seconds": 0.067379305,
+        "scan_began_ns": 485315498599,
+        "scan_finished_ns": 485382877904,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 485315541109,
+            "finished_ns": 485363751014,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 485315535897,
+            "finished_ns": 485365641271,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 4,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (ce50df4-dirty:ce50df4, Dec  2 2026, 08:33:11) [Clang 21.1.8 (6ubuntu1)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no' 'CC=clang' 'CXX=clang++'",
+        "CC": "clang",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "before_peak_mib": 79.78515625,
+        "peak_mib": 85.41015625,
+        "incremental_peak_mib": 5.625,
+        "scan_seconds": 0.057258865,
+        "scan_began_ns": 485476831060,
+        "scan_finished_ns": 485534089925,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 485476872560,
+            "finished_ns": 485489534281,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 485476864987,
+            "finished_ns": 485492344306,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 4,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (ce50df4:ce50df4, Dec  2 2026, 08:32:00) [Clang 21.1.8 (6ubuntu1)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no' 'CC=clang' 'CXX=clang++'",
+        "CC": "clang",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          2.549e-06,
+          2.587e-06,
+          2.168e-06,
+          3.121e-06,
+          2.009e-06
+        ],
+        "median_seconds": 2.549e-06
+      }
+    },
+    {
+      "trial": 4,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (ce50df4-dirty:ce50df4, Dec  2 2026, 08:33:11) [Clang 21.1.8 (6ubuntu1)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no' 'CC=clang' 'CXX=clang++'",
+        "CC": "clang",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          2.185e-06,
+          2.253e-06,
+          1.912e-06,
+          1.793e-06,
+          1.715e-06
+        ],
+        "median_seconds": 1.912e-06
+      }
+    },
+    {
+      "trial": 4,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (ce50df4:ce50df4, Dec  2 2026, 08:32:00) [Clang 21.1.8 (6ubuntu1)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no' 'CC=clang' 'CXX=clang++'",
+        "CC": "clang",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          0.006018909,
+          0.006559051,
+          0.006526989,
+          0.006160289,
+          0.006243112
+        ],
+        "median_seconds": 0.006243112
+      }
+    },
+    {
+      "trial": 4,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (ce50df4-dirty:ce50df4, Dec  2 2026, 08:33:11) [Clang 21.1.8 (6ubuntu1)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no' 'CC=clang' 'CXX=clang++'",
+        "CC": "clang",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          0.006124344,
+          0.006366186,
+          0.006100408,
+          0.006043812,
+          0.006035846
+        ],
+        "median_seconds": 0.006100408
+      }
+    }
+  ],
+  "executables": {
+    "baseline": {
+      "path": "python.baseline",
+      "sha256": "983335db8940f34de837a08968c1b854bbd4ddf5722e30ee17649c99d209d7a6"
+    },
+    "patched": {
+      "path": "python",
+      "sha256": "a591245a7f2af6a80efe918410e1e97c93361f7f2e5aa856c5e6cc1477025027"
+    }
+  },
+  "summary": [
+    {
+      "kind": "list",
+      "operation": "contains",
+      "baseline": {
+        "memory_peak_mib": 152.48828125,
+        "memory_increment_mib": 72.75,
+        "all_workers_completed_during_scan": true,
+        "median_seconds_256": 2.719e-06,
+        "median_seconds_1000000": 0.008625436
+      },
+      "patched": {
+        "memory_peak_mib": 84.26171875,
+        "memory_increment_mib": 4.5,
+        "all_workers_completed_during_scan": true,
+        "median_seconds_256": 2.996e-06,
+        "median_seconds_1000000": 0.008164619
+      },
+      "large_scan_slowdown_percent": -5.342535728049002,
+      "performance_gate_passed": true,
+      "memory_gate_passed": true
+    },
+    {
+      "kind": "tuple",
+      "operation": "contains",
+      "baseline": {
+        "memory_peak_mib": 152.4296875,
+        "memory_increment_mib": 72.75,
+        "all_workers_completed_during_scan": true,
+        "median_seconds_256": 2.015e-06,
+        "median_seconds_1000000": 0.006432003
+      },
+      "patched": {
+        "memory_peak_mib": 84.3046875,
+        "memory_increment_mib": 4.5,
+        "all_workers_completed_during_scan": true,
+        "median_seconds_256": 2.149e-06,
+        "median_seconds_1000000": 0.006221088
+      },
+      "large_scan_slowdown_percent": -3.279149589948893,
+      "performance_gate_passed": true,
+      "memory_gate_passed": true
+    }
+  ]
+}

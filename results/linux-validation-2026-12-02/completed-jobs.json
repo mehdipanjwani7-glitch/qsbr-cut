@@ -1,0 +1,122 @@
+[
+  {
+    "name": "free-optimized",
+    "job_id": 143319630436,
+    "conclusion": "success",
+    "raw_log_sha256": "63d268ea8786dcf6413b548244f2946aa9a729e2b32ed14b58d424e427f8bdde",
+    "summary_lines": [
+      "2026-12-02T08:23:07.8248068Z == Tests result: SUCCESS ==",
+      "2026-12-02T08:23:07.8248519Z Total tests: run=239",
+      "2026-12-02T08:23:07.8248763Z Total test files: run=5/5",
+      "2026-12-02T08:23:07.8248913Z Result: SUCCESS",
+      "2026-12-02T08:29:02.7216011Z == Tests result: SUCCESS ==",
+      "2026-12-02T08:29:02.7223065Z Total tests: run=56,278 skipped=2,731",
+      "2026-12-02T08:29:02.7223344Z Total test files: run=561/564 skipped=16 resource_denied=3",
+      "2026-12-02T08:29:02.7223558Z Result: SUCCESS"
+    ]
+  },
+  {
+    "name": "free-debug",
+    "job_id": 143319630641,
+    "conclusion": "success",
+    "raw_log_sha256": "5e0520e6026a3d76e574a8f6ea959c2d53dd98dbe06d68f393ffe35e493fd090",
+    "summary_lines": [
+      "2026-12-02T08:28:09.7876159Z == Tests result: SUCCESS ==",
+      "2026-12-02T08:28:09.7877300Z Total tests: run=239",
+      "2026-12-02T08:28:09.7877602Z Total test files: run=5/5",
+      "2026-12-02T08:28:09.7877874Z Result: SUCCESS",
+      "2026-12-02T08:28:18.2407389Z == Tests result: SUCCESS ==",
+      "2026-12-02T08:28:18.2408573Z Total tests: run=239",
+      "2026-12-02T08:28:18.2408943Z Total test files: run=5/5",
+      "2026-12-02T08:28:18.2409312Z Result: SUCCESS",
+      "2026-12-02T08:41:15.4850803Z == Tests result: SUCCESS ==",
+      "2026-12-02T08:41:15.4868386Z Total tests: run=56,278 skipped=2,676",
+      "2026-12-02T08:41:15.4868977Z Total test files: run=561/564 skipped=16 resource_denied=3",
+      "2026-12-02T08:41:15.4869530Z Result: SUCCESS"
+    ]
+  },
+  {
+    "name": "gil-debug",
+    "job_id": 143319630426,
+    "conclusion": "success",
+    "raw_log_sha256": "007b22138b46a90b90dae73bdc676f328610f8edaad48bc30ed43e29fbc5adbc",
+    "summary_lines": [
+      "2026-12-02T08:26:27.6914574Z == Tests result: SUCCESS ==",
+      "2026-12-02T08:26:27.6915193Z Total tests: run=233",
+      "2026-12-02T08:26:27.6915383Z Total test files: run=4/4",
+      "2026-12-02T08:26:27.6915575Z Result: SUCCESS",
+      "2026-12-02T08:26:33.9621390Z == Tests result: SUCCESS ==",
+      "2026-12-02T08:26:33.9621997Z Total tests: run=233",
+      "2026-12-02T08:26:33.9622178Z Total test files: run=4/4",
+      "2026-12-02T08:26:33.9622364Z Result: SUCCESS",
+      "2026-12-02T08:34:37.0936333Z == Tests result: SUCCESS ==",
+      "2026-12-02T08:34:37.0947244Z Total tests: run=56,128 skipped=2,649",
+      "2026-12-02T08:34:37.0947634Z Total test files: run=561/564 skipped=78 resource_denied=3",
+      "2026-12-02T08:34:37.0947890Z Result: SUCCESS"
+    ]
+  },
+  {
+    "name": "baseline-msan-free",
+    "job_id": 143319645720,
+    "conclusion": "success",
+    "raw_log_sha256": "43f03891c8a4061ee17e1f74e1698a6cdbeaa62f048589ede4f759f265cb9517",
+    "summary_lines": [
+      "2026-12-02T08:35:27.2637114Z == Tests result: SUCCESS ==",
+      "2026-12-02T08:35:27.2648499Z Total tests: run=50,202 skipped=4,295",
+      "2026-12-02T08:35:27.2648821Z Total test files: run=556/564 skipped=53 resource_denied=8",
+      "2026-12-02T08:35:27.2649111Z Result: SUCCESS"
+    ]
+  },
+  {
+    "name": "candidate-msan-official",
+    "job_id": 143319630579,
+    "conclusion": "success",
+    "raw_log_sha256": "43d87044b88585f8459b42ba21fe690a09b1911766e6b99b0969118a28bb4cf0",
+    "summary_lines": [
+      "2026-12-02T08:35:18.6985766Z 0:10:40 load avg: 6.33 mem:  724.8 MiB [269/564] test_external_inspection passed",
+      "2026-12-02T08:47:07.1246378Z == Tests result: SUCCESS ==",
+      "2026-12-02T08:47:07.1259442Z Total tests: run=50,069 skipped=4,268",
+      "2026-12-02T08:47:07.1259940Z Total test files: run=556/564 skipped=108 resource_denied=8",
+      "2026-12-02T08:47:07.1260387Z Result: SUCCESS"
+    ]
+  },
+  {
+    "name": "candidate-asan-free",
+    "job_id": 143319630537,
+    "conclusion": "success",
+    "raw_log_sha256": "3f2101531e5c9ef32358ba828b0d4a9b61764e256756fc1dce46061468c70f13",
+    "summary_lines": [
+      "2026-12-02T08:35:16.7370543Z 0:06:08 load avg: 7.54 mem:  208.0 MiB [268/564] test_external_inspection passed -- running (1): test_embed (37.3 sec)",
+      "2026-12-02T08:44:40.0394809Z == Tests result: SUCCESS ==",
+      "2026-12-02T08:44:40.0415620Z Total tests: run=51,609 skipped=2,473",
+      "2026-12-02T08:44:40.0416194Z Total test files: run=555/564 skipped=42 resource_denied=9",
+      "2026-12-02T08:44:40.0416709Z Result: SUCCESS"
+    ]
+  },
+  {
+    "name": "baseline-msan-official",
+    "job_id": 143319645359,
+    "conclusion": "success",
+    "raw_log_sha256": "f79a460aadf3b14a9f27301f892928d71e6a677b15ef99c414c82eb5c571beef",
+    "summary_lines": [
+      "2026-12-02T08:35:27.1677633Z 0:10:27 load avg: 6.49 mem:  743.0 MiB [269/564] test_external_inspection passed",
+      "2026-12-02T08:47:10.7191520Z == Tests result: SUCCESS ==",
+      "2026-12-02T08:47:10.7200863Z Total tests: run=50,068 skipped=4,268",
+      "2026-12-02T08:47:10.7201242Z Total test files: run=556/564 skipped=108 resource_denied=8",
+      "2026-12-02T08:47:10.7201555Z Result: SUCCESS"
+    ]
+  },
+  {
+    "name": "candidate-msan-free",
+    "job_id": 143319630616,
+    "conclusion": "success",
+    "raw_log_sha256": "6e5291c05503cd64bbe5051b8f884bd162f4750e0a876e18511deac53ef1b087",
+    "summary_lines": [
+      "2026-12-02T08:38:27.6565379Z 0:12:53 load avg: 7.29 mem:  218.6 MiB [271/564] test_external_inspection passed (32.2 sec) -- running (2): test_exceptions (35.2 sec), test_embed (1 min 2 sec)",
+      "2026-12-02T08:51:37.9128836Z == Tests result: SUCCESS ==",
+      "2026-12-02T08:51:37.9142745Z Total tests: run=50,206 skipped=4,296",
+      "2026-12-02T08:51:37.9143208Z Total test files: run=556/564 skipped=53 resource_denied=8",
+      "2026-12-02T08:51:37.9143609Z Result: SUCCESS"
+    ]
+  }
+]

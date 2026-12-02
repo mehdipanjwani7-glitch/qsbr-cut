@@ -39,32 +39,24 @@ on both unchanged and candidate binaries. Disk-pressure interruptions,
 retries, the ZIP recovery and the independent proxy diagnostic remain in
 the evidence. This is not called a clean single-invocation full-suite pass.
 
-## Linux validation launched on 2 December 2026
+## Linux validation completed on 2 December 2026
 
-The following runs are **in progress**, not passing results yet:
+All six [candidate Linux and sanitizer jobs](https://github.com/mehdipanjwani7-glitch/cpython/actions/runs/46840509208)
+passed, together with both [matched MSan baseline controls](https://github.com/mehdipanjwani7-glitch/cpython/actions/runs/46840513916).
+This includes free-threaded optimized/debug, GIL debug, official GIL MSan,
+experimental free-threaded MSan and free-threaded ASan.
 
-* [Candidate Linux and sanitizer validation](https://github.com/mehdipanjwani7-glitch/cpython/actions/runs/46840509208):
-  free-threaded optimized, free-threaded debug, GIL debug, the official GIL
-  MSan configuration, experimental free-threaded MSan, and free-threaded ASan.
-* [Matched unchanged-Python MSan controls](https://github.com/mehdipanjwani7-glitch/cpython/actions/runs/46840513916):
-  the same GIL and free-threaded MSan configurations on the measured base.
+The [second-platform measurement run](https://github.com/mehdipanjwani7-glitch/qsbr-cut/actions/runs/46841774286)
+also passed: 60 membership-only observations, with median incremental peak
+memory 72.75 -> 4.50 MiB for both lists and tuples. Long scans showed no
+slowdown in this run; short-scan medians increased. These are bounded
+stress-workload observations, not universal application results.
 
-The [candidate CI wrapper](https://github.com/mehdipanjwani7-glitch/cpython/commit/aed442b839c716b235d1d6fea09ef8fd8e6faad6)
-and [baseline CI wrapper](https://github.com/mehdipanjwani7-glitch/cpython/commit/c1d7edcd3149cfc7529db9eaba90f00b56b10645)
-each change only the workflow file relative to their respective source
-commits. Their published workflow contents match the locally linted files.
-Native jobs check out the immutable runtime commit. Sanitizer jobs use the
-upstream reusable sanitizer workflow without modifying its build/test steps.
-
-The free-threaded MSan job uses an input supported by that reusable workflow
-but is outside the standard upstream sanitizer matrix; its outcome must be
-interpreted alongside the matched baseline. The standard MSan configuration
-does not enable free-threading and therefore cannot by itself validate the
-new reporting path.
-
-No fixture correction has been mixed into these runs, and a failed or
-unavailable job will not be counted as passing. Updated outcomes belong in
-a subsequent dated result record rather than rewriting the local audit.
+The [full Linux result record](LINUX_VALIDATION_2026-12-02.md) includes source
+identities, case/skip counts, sanitizer limitations, measurement details
+and committed raw logs. The original external-inspection fixture passed
+unchanged; no fixture correction was mixed into these runs.
+The dated local audits remain historical snapshots.
 
 ## Design discussion
 

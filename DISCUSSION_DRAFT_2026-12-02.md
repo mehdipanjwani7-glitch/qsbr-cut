@@ -41,18 +41,20 @@ itself; the selected caller and relevant outer frames would need review.[1]
 
 ## What would justify going further
 
-The drop from about **96.9 to 6.1 MiB** in median incremental peak memory shows
-the mechanism matters in the tested stress workload. That measurement is for
-the existing six-loop candidate, not an opt-in implementation. I’d want to
-see whether an opted-in path captures that benefit in a real application
-where long scans overlap with concurrent container updates, and measure
-short-search overhead on another platform. An opt-in implementation would
-need its own correctness and performance measurements.[1]
+The new tier-one opt-in prototype has its own measurements. Its macOS
+membership-only matrix reduced median incremental peak memory from about
+96.9 to 6.1 MiB, with long-scan slowdowns of about 3.6% and 4.1% for lists
+and tuples. A separate Linux matrix found 72.75 to 4.5 MiB for both types,
+with no observed long-scan slowdown but higher short-scan medians.[2][3]
 
-The checker fixes improve confidence in what the checker validates, but they
-don’t answer the caller-contract question. Likewise, reproducing the fixture
-failure on the baseline is useful evidence, not a substitute for an MSan
-rerun.[1]
+All six candidate Linux jobs and both matched baseline MSan controls
+passed. The original external-inspection fixture was unchanged and passed
+in these runs; the separate proposed fixture correction was not applied.[3]
+
+These results support further review of the limited prototype. I’d still
+want a representative real application with overlapping scans and updates,
+broader short-search measurements, and agreement on the whole-thread caller
+contract. Passing the checker and sanitizers does not establish that contract.
 
 ## Source
 
@@ -60,6 +62,7 @@ rerun.[1]
 
 [1] [Python review packet, 2 December 2026](https://github.com/mehdipanjwani7-glitch/qsbr-cut/blob/1ace153f03690ae4a1700f195c46bfd04281bf81/LOCAL_REVIEW_2026-12-02.md).
 
-The later [opt-in implementation and fresh measurements](https://github.com/mehdipanjwani7-glitch/qsbr-cut/blob/1ace153f03690ae4a1700f195c46bfd04281bf81/OPTIN_REVIEW_2026-12-02.md)
-are separate from the original six-loop candidate. Linux and sanitizer runs
-are linked from the published review; their results remain pending.
+[2] [Opt-in implementation and fresh macOS measurements](https://github.com/mehdipanjwani7-glitch/qsbr-cut/blob/1ace153f03690ae4a1700f195c46bfd04281bf81/OPTIN_REVIEW_2026-12-02.md)
+are separate from the original six-loop candidate.
+
+[3] [Linux and sanitizer qualification, including limitations](LINUX_VALIDATION_2026-12-02.md).
