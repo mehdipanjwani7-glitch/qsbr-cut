@@ -1,0 +1,22 @@
+{
+  "binary_sha256": "49891042d386fa73af3e8a004ec40c023ad8b29010472459026bb84452c33bf7",
+  "system_bypasses_localhost_with_empty_no_proxy": true,
+  "environment_only_bypasses_localhost": false,
+  "original_fixture": {
+    "tests": 4,
+    "errors": [
+      "test.test_urllib2_localnet.ProxyAuthTests.test_proxy_qop_auth_works",
+      "test.test_urllib2_localnet.ProxyAuthTests.test_proxy_with_bad_password_raises_httperror",
+      "test.test_urllib2_localnet.ProxyAuthTests.test_proxy_with_no_password_raises_httperror"
+    ],
+    "failures": [],
+    "successful": false
+  },
+  "environment_only_control": {
+    "tests": 4,
+    "errors": [],
+    "failures": [],
+    "successful": true
+  },
+  "scope": "Diagnostic control for host proxy bypass dependency; original tests and assertions unchanged. Not a clean full-suite or platform integration pass."
+}

@@ -1,0 +1,40 @@
+/Users/muhammadmehdi/Documents/Codex/2026-12-01/invention-lab.nosync/cpython-upstream-pr.nosync/build-opt/python.exe ../Tools/cases_generator/opcode_id_generator.py \
+	    -o ../Include/opcode_ids.h.new ../Python/bytecodes.c
+/Users/muhammadmehdi/Documents/Codex/2026-12-01/invention-lab.nosync/cpython-upstream-pr.nosync/build-opt/python.exe ../Tools/build/update_file.py ../Include/opcode_ids.h ../Include/opcode_ids.h.new
+/Users/muhammadmehdi/Documents/Codex/2026-12-01/invention-lab.nosync/cpython-upstream-pr.nosync/build-opt/python.exe ../Tools/cases_generator/target_generator.py \
+	    -o ../Python/opcode_targets.h.new ../Python/bytecodes.c
+/Users/muhammadmehdi/Documents/Codex/2026-12-01/invention-lab.nosync/cpython-upstream-pr.nosync/build-opt/python.exe ../Tools/build/update_file.py ../Python/opcode_targets.h ../Python/opcode_targets.h.new
+/Users/muhammadmehdi/Documents/Codex/2026-12-01/invention-lab.nosync/cpython-upstream-pr.nosync/build-opt/python.exe ../Tools/cases_generator/uop_id_generator.py \
+	    -o ../Include/internal/pycore_uop_ids.h.new ../Python/bytecodes.c
+/Users/muhammadmehdi/Documents/Codex/2026-12-01/invention-lab.nosync/cpython-upstream-pr.nosync/build-opt/python.exe ../Tools/build/update_file.py ../Include/internal/pycore_uop_ids.h ../Include/internal/pycore_uop_ids.h.new
+/Users/muhammadmehdi/Documents/Codex/2026-12-01/invention-lab.nosync/cpython-upstream-pr.nosync/build-opt/python.exe ../Tools/cases_generator/py_metadata_generator.py \
+	    -o ../Lib/_opcode_metadata.py.new ../Python/bytecodes.c
+/Users/muhammadmehdi/Documents/Codex/2026-12-01/invention-lab.nosync/cpython-upstream-pr.nosync/build-opt/python.exe ../Tools/build/update_file.py ../Lib/_opcode_metadata.py ../Lib/_opcode_metadata.py.new
+/Users/muhammadmehdi/Documents/Codex/2026-12-01/invention-lab.nosync/cpython-upstream-pr.nosync/build-opt/python.exe ../Tools/cases_generator/tier1_generator.py \
+	    -o ../Python/generated_cases.c.h.new ../Python/bytecodes.c
+/Users/muhammadmehdi/Documents/Codex/2026-12-01/invention-lab.nosync/cpython-upstream-pr.nosync/build-opt/python.exe ../Tools/build/update_file.py ../Python/generated_cases.c.h ../Python/generated_cases.c.h.new
+/Users/muhammadmehdi/Documents/Codex/2026-12-01/invention-lab.nosync/cpython-upstream-pr.nosync/build-opt/python.exe ../Tools/cases_generator/tier2_generator.py \
+	    -o ../Python/executor_cases.c.h.new ../Python/bytecodes.c
+/Users/muhammadmehdi/Documents/Codex/2026-12-01/invention-lab.nosync/cpython-upstream-pr.nosync/build-opt/python.exe ../Tools/build/update_file.py ../Python/executor_cases.c.h ../Python/executor_cases.c.h.new
+/Users/muhammadmehdi/Documents/Codex/2026-12-01/invention-lab.nosync/cpython-upstream-pr.nosync/build-opt/python.exe ../Tools/cases_generator/optimizer_generator.py \
+	    -o ../Python/optimizer_cases.c.h.new \
+	    ../Python/optimizer_bytecodes.c \
+	    ../Python/bytecodes.c
+/Users/muhammadmehdi/Documents/Codex/2026-12-01/invention-lab.nosync/cpython-upstream-pr.nosync/build-opt/python.exe ../Tools/build/update_file.py ../Python/optimizer_cases.c.h ../Python/optimizer_cases.c.h.new
+/Users/muhammadmehdi/Documents/Codex/2026-12-01/invention-lab.nosync/cpython-upstream-pr.nosync/build-opt/python.exe ../Tools/cases_generator/record_function_generator.py \
+	    -o ../Python/record_functions.c.h.new ../Python/bytecodes.c
+/Users/muhammadmehdi/Documents/Codex/2026-12-01/invention-lab.nosync/cpython-upstream-pr.nosync/build-opt/python.exe ../Tools/build/update_file.py ../Python/record_functions.c.h ../Python/record_functions.c.h.new
+/Users/muhammadmehdi/Documents/Codex/2026-12-01/invention-lab.nosync/cpython-upstream-pr.nosync/build-opt/python.exe ../Tools/cases_generator/opcode_metadata_generator.py \
+	    -o ../Include/internal/pycore_opcode_metadata.h.new ../Python/bytecodes.c
+/Users/muhammadmehdi/Documents/Codex/2026-12-01/invention-lab.nosync/cpython-upstream-pr.nosync/build-opt/python.exe ../Tools/build/update_file.py ../Include/internal/pycore_opcode_metadata.h ../Include/internal/pycore_opcode_metadata.h.new
+/Users/muhammadmehdi/Documents/Codex/2026-12-01/invention-lab.nosync/cpython-upstream-pr.nosync/build-opt/python.exe ../Tools/cases_generator/uop_metadata_generator.py -o \
+	    ../Include/internal/pycore_uop_metadata.h.new ../Python/bytecodes.c
+/Users/muhammadmehdi/Documents/Codex/2026-12-01/invention-lab.nosync/cpython-upstream-pr.nosync/build-opt/python.exe ../Tools/build/update_file.py ../Include/internal/pycore_uop_metadata.h ../Include/internal/pycore_uop_metadata.h.new
+/Users/muhammadmehdi/Documents/Codex/2026-12-01/invention-lab.nosync/cpython-upstream-pr.nosync/build-opt/python.exe ../Tools/cases_generator/tier1_generator.py \
+	    -o ../Modules/_testinternalcapi/test_cases.c.h.new ../Python/bytecodes.c \
+		../Modules/_testinternalcapi/testbytecodes.c
+/Users/muhammadmehdi/Documents/Codex/2026-12-01/invention-lab.nosync/cpython-upstream-pr.nosync/build-opt/python.exe ../Tools/build/update_file.py ../Modules/_testinternalcapi/test_cases.c.h ../Modules/_testinternalcapi/test_cases.c.h.new
+/Users/muhammadmehdi/Documents/Codex/2026-12-01/invention-lab.nosync/cpython-upstream-pr.nosync/build-opt/python.exe ../Tools/cases_generator/target_generator.py \
+	    -o ../Modules/_testinternalcapi/test_targets.h.new ../Python/bytecodes.c \
+		../Modules/_testinternalcapi/testbytecodes.c
+/Users/muhammadmehdi/Documents/Codex/2026-12-01/invention-lab.nosync/cpython-upstream-pr.nosync/build-opt/python.exe ../Tools/build/update_file.py ../Modules/_testinternalcapi/test_targets.h ../Modules/_testinternalcapi/test_targets.h.new

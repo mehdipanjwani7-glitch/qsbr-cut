@@ -1,0 +1,150 @@
+Using random seed: 4049032391
+0:00:00 load avg: 2.88 mem:   30.6 MiB Run 100 tests in parallel using 1 worker process (timeout: 3 min, worker timeout: 4 min 30 sec)
+0:00:00 load avg: 2.88 mem:   32.0 MiB [  1/100] test_super passed
+0:00:03 load avg: 2.81 mem:   23.1 MiB [  2/100] test_support passed
+0:00:03 load avg: 2.81 mem:   23.3 MiB [  3/100] test_symtable passed
+0:00:03 load avg: 2.81 mem:   23.3 MiB [  4/100] test_syntax passed
+0:00:05 load avg: 2.81 mem:   23.2 MiB [  5/100] test_sys passed
+0:00:05 load avg: 2.81 mem:   23.4 MiB [  6/100] test_sys_setprofile passed
+0:00:06 load avg: 2.82 mem:   23.2 MiB [  7/100] test_sys_settrace passed
+0:00:06 load avg: 2.82 mem:   23.4 MiB [  8/100] test_sysconfig passed
+0:00:06 load avg: 2.82 mem:   23.4 MiB [  9/100] test_syslog passed
+0:00:07 load avg: 2.82 mem:   23.5 MiB [ 10/100] test_tabnanny passed
+0:00:17 load avg: 2.99 mem:   16.9 MiB [ 11/100] test_tarfile passed
+r:gz
+r|gz
+0:00:17 load avg: 2.99 mem:   19.0 MiB [ 12/100] test_tcl skipped
+test_tcl skipped -- No module named '_tkinter'
+0:00:18 load avg: 2.99 mem:   19.0 MiB [ 13/100] test_tempfile passed
+0:00:19 load avg: 2.99 mem:   19.0 MiB [ 14/100] test_termios passed
+0:00:19 load avg: 2.99 mem:   19.0 MiB [ 15/100] test_textwrap passed
+0:00:21 load avg: 2.99 mem:   19.1 MiB [ 16/100] test_thread passed
+0:00:21 load avg: 2.99 mem:   19.1 MiB [ 17/100] test_thread_local_bytecode passed
+0:00:21 load avg: 2.99 mem:   19.1 MiB [ 18/100] test_threadedtempfile passed
+0:00:37 load avg: 3.15 mem:   19.1 MiB [ 19/100] test_threading passed
+0:00:38 load avg: 3.15 mem:   19.1 MiB [ 20/100] test_threading_local passed
+0:00:43 load avg: 3.21 mem:   19.1 MiB [ 21/100] test_threadsignals passed
+0:00:46 load avg: 3.20 mem:   19.0 MiB [ 22/100] test_time passed
+0:00:47 load avg: 3.20 mem:   19.0 MiB [ 23/100] test_timeit passed
+0:00:47 load avg: 3.20 mem:   19.0 MiB [ 24/100] test_timeout passed
+0:00:47 load avg: 3.20 mem:   19.0 MiB [ 25/100] test_tkinter skipped
+test_tkinter skipped -- No module named '_tkinter'
+0:00:47 load avg: 3.20 mem:   19.0 MiB [ 26/100] test_tokenize passed
+0:00:47 load avg: 3.20 mem:   19.0 MiB [ 27/100] test_tomllib passed
+0:00:50 load avg: 3.20 mem:   19.0 MiB [ 28/100] test_tools passed
+0:00:51 load avg: 3.34 mem:   19.0 MiB [ 29/100] test_trace passed
+0:00:55 load avg: 3.34 mem:   19.0 MiB [ 30/100] test_traceback passed
+0:00:56 load avg: 3.31 mem:   19.0 MiB [ 31/100] test_tracemalloc passed
+0:00:56 load avg: 3.31 mem:   19.0 MiB [ 32/100] test_tstring passed
+0:00:57 load avg: 3.31 mem:   19.0 MiB [ 33/100] test_ttk skipped
+test_ttk skipped -- No module named '_tkinter'
+0:00:57 load avg: 3.31 mem:   19.0 MiB [ 34/100] test_ttk_textonly skipped
+test_ttk_textonly skipped -- No module named '_tkinter'
+0:00:57 load avg: 3.31 mem:   19.0 MiB [ 35/100] test_tty passed
+0:00:57 load avg: 3.31 mem:   19.0 MiB [ 36/100] test_tuple passed
+0:00:57 load avg: 3.31 mem:   19.1 MiB [ 37/100] test_turtle skipped
+test_turtle skipped -- No module named '_tkinter'
+0:00:57 load avg: 3.31 mem:   19.1 MiB [ 38/100] test_type_aliases passed
+0:00:57 load avg: 3.31 mem:   19.1 MiB [ 39/100] test_type_annotations passed
+0:00:58 load avg: 3.31 mem:   19.1 MiB [ 40/100] test_type_cache passed
+0:00:58 load avg: 3.31 mem:   19.1 MiB [ 41/100] test_type_comments passed
+0:00:58 load avg: 3.31 mem:   19.1 MiB [ 42/100] test_type_params passed
+<test string>:2: SyntaxWarning: invalid decimal literal
+0:00:58 load avg: 3.31 mem:   19.1 MiB [ 43/100] test_typechecks passed
+0:00:58 load avg: 3.31 mem:   19.1 MiB [ 44/100] test_types passed
+0:00:58 load avg: 3.31 mem:   19.1 MiB [ 45/100] test_typing passed
+0:00:59 load avg: 3.31 mem:   19.1 MiB [ 46/100] test_ucn passed
+0:00:59 load avg: 3.31 mem:   19.1 MiB [ 47/100] test_unary passed
+0:00:59 load avg: 3.31 mem:   19.1 MiB [ 48/100] test_unicode_file passed
+0:00:59 load avg: 3.31 mem:   19.1 MiB [ 49/100] test_unicode_file_functions passed
+0:00:59 load avg: 3.31 mem:   19.1 MiB [ 50/100] test_unicode_identifiers passed
+0:01:00 load avg: 3.31 mem:   19.1 MiB [ 51/100] test_unicodedata passed
+0:01:04 load avg: 3.37 mem:   19.1 MiB [ 52/100] test_unittest passed
+0:01:04 load avg: 3.37 mem:   19.1 MiB [ 53/100] test_unpack passed
+0:01:04 load avg: 3.37 mem:   19.1 MiB [ 54/100] test_unpack_ex passed
+0:01:04 load avg: 3.37 mem:   19.1 MiB [ 55/100] test_unparse passed
+0:01:05 load avg: 3.37 mem:   19.1 MiB [ 56/100] test_urllib passed
+0:01:05 load avg: 3.37 mem:   19.1 MiB [ 57/100] test_urllib2 passed
+0:01:08 load avg: 3.34 mem:   19.3 MiB [ 58/100/1] test_urllib2_localnet failed (3 errors)
+test test_urllib2_localnet failed -- multiple errors occurred; run in verbose mode for details
+0:01:08 load avg: 3.34 mem:   19.4 MiB [ 59/100/1] test_urllib2net skipped (resource denied)
+test_urllib2net skipped -- Use of the 'network' resource not enabled
+0:01:08 load avg: 3.34 mem:   19.4 MiB [ 60/100/1] test_urllib_response passed
+0:01:08 load avg: 3.34 mem:   19.4 MiB [ 61/100/1] test_urllibnet skipped (resource denied)
+test_urllibnet skipped -- Use of the 'network' resource not enabled
+0:01:08 load avg: 3.34 mem:   19.4 MiB [ 62/100/1] test_urlparse passed
+0:01:09 load avg: 3.34 mem:   19.5 MiB [ 63/100/1] test_userdict passed
+0:01:09 load avg: 3.34 mem:   19.5 MiB [ 64/100/1] test_userlist passed
+0:01:10 load avg: 3.34 mem:   19.5 MiB [ 65/100/1] test_userstring passed
+0:01:11 load avg: 3.31 mem:   19.5 MiB [ 66/100/1] test_utf8_mode passed
+0:01:11 load avg: 3.31 mem:   19.5 MiB [ 67/100/1] test_utf8source passed
+0:01:11 load avg: 3.31 mem:   19.5 MiB [ 68/100/1] test_uuid passed
+0:01:15 load avg: 3.31 mem:   19.5 MiB [ 69/100/1] test_venv passed
+Could not find platform dependent libraries <exec_prefix>
+WARN: Could not find the platform standard library directory! sys.exec_prefix is set to /usr/local, is this correct?
+0:01:20 load avg: 3.04 mem:   19.4 MiB [ 70/100/1] test_wait3 passed
+0:01:26 load avg: 3.11 mem:   19.4 MiB [ 71/100/1] test_wait4 passed
+0:01:27 load avg: 3.11 mem:   19.5 MiB [ 72/100/2] test_warnings failed (env changed)
+Warning -- warnings.filters was modified by test_warnings
+Warning --   Before: (3839038128576, [('default', None, <class 'DeprecationWarning'>, '__main__', 0), ('ignore', None, <class 'DeprecationWarning'>, None, 0), ('ignore', None, <class 'PendingDeprecationWarning'>, None, 0), ('ignore', None, <class 'ImportWarning'>, None, 0), ('ignore', None, <class 'ResourceWarning'>, None, 0)], [('default', None, <class 'DeprecationWarning'>, '__main__', 0), ('ignore', None, <class 'DeprecationWarning'>, None, 0), ('ignore', None, <class 'PendingDeprecationWarning'>, None, 0), ('ignore', None, <class 'ImportWarning'>, None, 0), ('ignore', None, <class 'ResourceWarning'>, None, 0)])
+Warning --   After:  (3839038128576, [('default', None, <class 'DeprecationWarning'>, '__main__', 0), ('ignore', None, <class 'DeprecationWarning'>, None, 0), ('ignore', None, <class 'PendingDeprecationWarning'>, None, 0), ('ignore', None, <class 'ImportWarning'>, None, 0), ('ignore', None, <class 'ResourceWarning'>, None, 0)], [])
+0:01:27 load avg: 3.11 mem:   19.5 MiB [ 73/100/2] test_wave passed
+0:01:28 load avg: 3.11 mem:   19.5 MiB [ 74/100/2] test_weakref passed
+0:01:28 load avg: 3.11 mem:   19.5 MiB [ 75/100/2] test_weakset passed
+0:01:29 load avg: 3.11 mem:   19.5 MiB [ 76/100/2] test_webbrowser passed
+0:01:29 load avg: 3.11 mem:   19.5 MiB [ 77/100/2] test_winapi skipped
+test_winapi skipped -- No module named '_winapi'
+0:01:29 load avg: 3.11 mem:   19.5 MiB [ 78/100/2] test_winreg skipped
+test_winreg skipped -- No module named 'winreg'
+0:01:29 load avg: 3.11 mem:   19.5 MiB [ 79/100/2] test_winsound skipped (resource denied)
+test_winsound skipped -- Use of the 'audio' resource not enabled
+0:01:29 load avg: 3.11 mem:   19.5 MiB [ 80/100/2] test_with passed
+0:01:29 load avg: 3.11 mem:   19.5 MiB [ 81/100/2] test_wmi skipped
+test_wmi skipped -- No module named '_wmi'
+0:01:29 load avg: 3.11 mem:   19.5 MiB [ 82/100/2] test_wsgiref passed
+0:01:29 load avg: 3.11 mem:   19.5 MiB [ 83/100/2] test_xml passed
+0:01:29 load avg: 3.11 mem:   19.5 MiB [ 84/100/2] test_xml_dom_minicompat passed
+0:01:30 load avg: 3.11 mem:   19.5 MiB [ 85/100/2] test_xml_dom_xmlbuilder passed
+0:01:30 load avg: 3.11 mem:   19.4 MiB [ 86/100/2] test_xml_etree passed
+0:01:31 load avg: 3.02 mem:   19.4 MiB [ 87/100/2] test_xml_etree_c passed
+0:01:31 load avg: 3.02 mem:   19.4 MiB [ 88/100/2] test_xmlrpc passed
+0:01:31 load avg: 3.02 mem:   19.4 MiB [ 89/100/2] test_xpickle skipped (resource denied)
+test_xpickle skipped -- Use of the 'xpickle' resource not enabled
+0:01:31 load avg: 3.02 mem:   19.4 MiB [ 90/100/2] test_xxlimited passed
+0:01:31 load avg: 3.02 mem:   19.4 MiB [ 91/100/2] test_xxtestfuzz passed
+0:01:32 load avg: 3.02 mem:   19.4 MiB [ 92/100/2] test_yield_from passed
+0:01:32 load avg: 3.02 mem:   19.4 MiB [ 93/100/2] test_zipapp passed
+0:01:43 load avg: 3.33 mem:   19.8 MiB [ 94/100/3] test_zipfile failed (136 errors)
+test test_zipfile failed -- multiple errors occurred; run in verbose mode for details
+0:01:43 load avg: 3.33 mem:   19.8 MiB [ 95/100/3] test_zipfile64 skipped (resource denied)
+test_zipfile64 skipped -- test requires loads of disk-space bytes and a long time to run
+0:01:44 load avg: 3.33 mem:   19.8 MiB [ 96/100/3] test_zipimport passed
+0:01:44 load avg: 3.33 mem:   19.8 MiB [ 97/100/3] test_zipimport_support passed
+0:01:44 load avg: 3.33 mem:   19.9 MiB [ 98/100/3] test_zlib passed
+0:01:45 load avg: 3.33 mem:   19.9 MiB [ 99/100/3] test_zoneinfo passed
+0:01:46 load avg: 3.46 mem:   20.0 MiB [100/100/3] test_zstd passed
+
+== Tests result: FAILURE ==
+
+3 tests expected to be skipped (not listed)
+
+5 tests skipped:
+    test_tcl test_tkinter test_ttk test_ttk_textonly test_turtle
+
+5 tests skipped (resource denied):
+    test_urllib2net test_urllibnet test_winsound test_xpickle
+    test_zipfile64
+
+1 test altered the execution environment (env changed):
+    test_warnings:
+        warnings.filters was modified
+
+2 tests failed:
+    test_urllib2_localnet test_zipfile
+
+84 tests OK.
+
+Total duration: 1 min 46 sec
+Total tests: run=9,161 skipped=212
+Total test files: run=95/100 failed=2 env_changed=1 skipped=8 resource_denied=5
+Result: FAILURE

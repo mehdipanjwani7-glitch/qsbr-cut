@@ -12,6 +12,14 @@ import subprocess
 
 
 WORKLOADS = (("memory", 8_000_000, 1024), ("performance", 256, 5), ("performance", 1_000_000, 5))
+OPERATIONS = ("contains", "index", "count")
+
+
+def selected_operations(report):
+    operations = report["protocol"].get("operations", list(OPERATIONS))
+    if type(operations) is not list or tuple(operations) not in (OPERATIONS, ("contains",)):
+        raise ValueError("Unsupported experiment operation scope")
+    return tuple(operations)
 
 
 def qualify(report):
@@ -43,7 +51,7 @@ def qualify(report):
             range(trials),
             ("baseline", "patched"),
             ("list", "tuple"),
-            ("contains", "index", "count"),
+            selected_operations(report),
             WORKLOADS,
         )
     )
@@ -132,7 +140,7 @@ def qualify(report):
 
 def summarize(report):
     summaries = []
-    for kind, operation in itertools.product(("list", "tuple"), ("contains", "index", "count")):
+    for kind, operation in itertools.product(("list", "tuple"), selected_operations(report)):
         rows = [
             s
             for s in report["samples"]
@@ -180,6 +188,11 @@ def main():
     p.add_argument("patched", type=Path)
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--trials", type=int, default=5)
+    p.add_argument(
+        "--membership-only",
+        action="store_true",
+        help="Qualify only list/tuple membership, recording the narrower scope",
+    )
     a = p.parse_args()
     if not 3 <= a.trials <= 10:
         p.error("Use 3..10 independent paired trials")
@@ -189,6 +202,7 @@ def main():
         "qualification": {"status": "running"},
         "protocol": {
             "trials": a.trials,
+            "operations": ["contains"] if a.membership_only else list(OPERATIONS),
             "memory": "Fixed 64 MiB total array payload, two workers, 8M-element scan; both workers must complete within scan",
             "performance": "Five measured scans after three warmups per fresh process, 256 and 1M elements",
             "order": "Baseline first on even trials; patched first on odd trials",
@@ -210,7 +224,7 @@ def main():
         a.output.write_text(json.dumps(report, indent=2) + "\n")
 
     for trial in range(a.trials):
-        for kind, operation in itertools.product(("list", "tuple"), ("contains", "index", "count")):
+        for kind, operation in itertools.product(("list", "tuple"), selected_operations(report)):
             for mode, size, rounds in WORKLOADS:
                 for label in ("baseline", "patched") if trial % 2 == 0 else ("patched", "baseline"):
                     command = [

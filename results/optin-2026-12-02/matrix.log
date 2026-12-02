@@ -1,0 +1,49 @@
+Completed paired trial 1/5
+Completed paired trial 2/5
+Completed paired trial 3/5
+Completed paired trial 4/5
+Completed paired trial 5/5
+[
+  {
+    "kind": "list",
+    "operation": "contains",
+    "baseline": {
+      "memory_peak_mib": 178.59375,
+      "memory_increment_mib": 96.890625,
+      "all_workers_completed_during_scan": true,
+      "median_seconds_256": 2.417e-06,
+      "median_seconds_1000000": 0.008694167
+    },
+    "patched": {
+      "memory_peak_mib": 87.734375,
+      "memory_increment_mib": 6.109375,
+      "all_workers_completed_during_scan": true,
+      "median_seconds_256": 2.459e-06,
+      "median_seconds_1000000": 0.009006958
+    },
+    "large_scan_slowdown_percent": 3.5977109710453092,
+    "performance_gate_passed": true,
+    "memory_gate_passed": true
+  },
+  {
+    "kind": "tuple",
+    "operation": "contains",
+    "baseline": {
+      "memory_peak_mib": 178.515625,
+      "memory_increment_mib": 96.875,
+      "all_workers_completed_during_scan": true,
+      "median_seconds_256": 1.958e-06,
+      "median_seconds_1000000": 0.007049583
+    },
+    "patched": {
+      "memory_peak_mib": 87.734375,
+      "memory_increment_mib": 6.09375,
+      "all_workers_completed_during_scan": true,
+      "median_seconds_256": 2.042e-06,
+      "median_seconds_1000000": 0.0073385
+    },
+    "large_scan_slowdown_percent": 4.098355888568173,
+    "performance_gate_passed": true,
+    "memory_gate_passed": true
+  }
+]

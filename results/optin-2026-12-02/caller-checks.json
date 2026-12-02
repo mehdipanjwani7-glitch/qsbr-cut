@@ -1,0 +1,65 @@
+{
+  "base": "ce50df41e3b9aa68b10bbe49cbb57382d6201ec8",
+  "unchanged_functions": [
+    {
+      "file": "Objects/listobject.c",
+      "function": "list_index_impl",
+      "unchanged_from_base": true,
+      "sha256": "8f565447a0be468f032c14842a48fed63834b30134f3696a36a602d26ad6e692"
+    },
+    {
+      "file": "Objects/listobject.c",
+      "function": "list_count_impl",
+      "unchanged_from_base": true,
+      "sha256": "884fcf1b560c5196cb422f559870bb3d7e119d91357b3233622e58b6e8765be0"
+    },
+    {
+      "file": "Objects/tupleobject.c",
+      "function": "tuple_index_impl",
+      "unchanged_from_base": true,
+      "sha256": "d5b645e950b13ba0ff41f8df01b759a4cdf06b64d5467c4440b2bcbbfcec10df"
+    },
+    {
+      "file": "Objects/tupleobject.c",
+      "function": "tuple_count_impl",
+      "unchanged_from_base": true,
+      "sha256": "12363787f4529bcd18c7952abce10241f858b86eb7e49bbdf673f4249838cde5"
+    },
+    {
+      "file": "Objects/abstract.c",
+      "function": "PySequence_Contains",
+      "unchanged_from_base": true,
+      "sha256": "8d1fe87812c23e07eca416e530acce0db45bde2f507f2b7565ebc8f104b080ba"
+    },
+    {
+      "file": "Objects/abstract.c",
+      "function": "PySequence_In",
+      "unchanged_from_base": true,
+      "sha256": "7b7ba813f17a9a5872dd196f1ef5526d8ad992f0a48a7f4954d044c405474a04"
+    }
+  ],
+  "entry_contract": "Only tier-one interpreter membership opts in for exact list/tuple; generic C API, slots, methods, subclasses and tier two retain existing dispatch.",
+  "entry_proof_limit": "Pinned-source/manual review and native tests, not a whole-program lifetime certificate.",
+  "bytecode_storage_review": {
+    "table_retirement": "co_tlbc table resize uses delayed free; _PyCode_GetTLBCFast returns a bytecode entry rather than retaining a table pointer.",
+    "active_bytecode_lifetime": "Entries are separate allocations. _Py_ClearUnusedTLBC stops the world and frees only indices not in use by live threads; main bytecode is embedded in live code object.",
+    "source": [
+      "Objects/codeobject.c:3290",
+      "Objects/codeobject.c:3388",
+      "Objects/codeobject.c:3527",
+      "Include/internal/pycore_code.h:565"
+    ]
+  },
+  "tested_configuration_equivalence": {
+    "scope": "Restricting generated entry to tier one leaves all six preprocessed translation units identical for the three tested configurations. It excludes untested tier-two opt-in, not a claim to have run tier two.",
+    "preprocessed_sha256": {
+      "build-optin/Python/ceval.c": "8c7e3dd440198bd33775a34f1a39199a00077b7c3a5bdced1494ddca2010e864",
+      "build-optin/Modules/_testinternalcapi.c": "fcefb1deb12a4d4c5762f2de73005ce958e0c27a30d61e30da2bb8fd40871e19",
+      "build-debug/Python/ceval.c": "9109c176579f61b2a20fd6568768f7b13325a16367f92340c738ade9a33f3416",
+      "build-debug/Modules/_testinternalcapi.c": "007e096fa4a286a7ae684d7be91ac72740c44a57649f917e6b62044fd92a3e9e",
+      "build-gil-check/Python/ceval.c": "c6e053b3ca52d91688e46d062400bfcd0d8e5f8fb3f8b6e6a800fc103c3be203",
+      "build-gil-check/Modules/_testinternalcapi.c": "504565d132ae4ae91973b6b6fd58e9d89a59a8cf6817f72c2cb47b1a83deb54f"
+    },
+    "identical_before_after": true
+  }
+}

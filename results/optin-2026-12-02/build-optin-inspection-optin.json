@@ -1,0 +1,6 @@
+{
+  "paired_schedules": 100,
+  "sample_count": 200,
+  "binary_sha256": "ed575392c2d07af408d2ae9a8bd688e212f70f31f86679ff8a221cf3e4ccdac8",
+  "scope": "Self-process trace control on new opt-in candidate; not MSan or original child-process fixture"
+}

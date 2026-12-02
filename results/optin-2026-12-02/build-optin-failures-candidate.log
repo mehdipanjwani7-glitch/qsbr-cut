@@ -1,0 +1,1472 @@
+== CPython 3.16.0a2+dev free-threading build (heads/experiment/qsbr-bytecode-optin-dirty:ce50df4, Dec 2 2026, 07:25:13) [Clang 21.0.0 (clang-2100.3.34.2)]
+== macOS-27.0.1-arm64-arm-64bit-Mach-O little-endian
+== Python build: free_threading release
+== cwd: /Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/build-optin/build/test_python_worker_68783æ
+== CPU count: 8
+== encodings: locale=FS=utf-8
+== resources: all test resources are disabled, use -u option to unskip tests
+
+Using random seed: 1951632776
+0:00:00 load avg: 2.70 mem:   31.5 MiB Run 3 tests in parallel using 1 worker process (timeout: 3 min, worker timeout: 4 min 30 sec)
+0:00:02 load avg: 2.81 mem:   33.2 MiB [1/3/1] test_urllib2_localnet failed (3 errors)
+test_basic_auth_httperror (test.test_urllib2_localnet.BasicAuthTests.test_basic_auth_httperror) ... ok
+test_basic_auth_success (test.test_urllib2_localnet.BasicAuthTests.test_basic_auth_success) ... ok
+test_proxy_qop_auth_int_works_or_throws_urlerror (test.test_urllib2_localnet.ProxyAuthTests.test_proxy_qop_auth_int_works_or_throws_urlerror) ... ok
+test_proxy_qop_auth_works (test.test_urllib2_localnet.ProxyAuthTests.test_proxy_qop_auth_works) ... ERROR
+test_proxy_with_bad_password_raises_httperror (test.test_urllib2_localnet.ProxyAuthTests.test_proxy_with_bad_password_raises_httperror) ... ERROR
+test_proxy_with_no_password_raises_httperror (test.test_urllib2_localnet.ProxyAuthTests.test_proxy_with_no_password_raises_httperror) ... ERROR
+test_200 (test.test_urllib2_localnet.TestUrlopen.test_200) ... ok
+test_200_with_parameters (test.test_urllib2_localnet.TestUrlopen.test_200_with_parameters) ... ok
+test_404 (test.test_urllib2_localnet.TestUrlopen.test_404) ... ok
+test_basic (test.test_urllib2_localnet.TestUrlopen.test_basic) ... ok
+test_chunked (test.test_urllib2_localnet.TestUrlopen.test_chunked) ... ok
+test_geturl (test.test_urllib2_localnet.TestUrlopen.test_geturl) ... ok
+test_https (test.test_urllib2_localnet.TestUrlopen.test_https) ... stopping HTTPS server
+joining HTTPS thread
+ok
+test_https_sni (test.test_urllib2_localnet.TestUrlopen.test_https_sni) ... stopping HTTPS server
+joining HTTPS thread
+ok
+test_info (test.test_urllib2_localnet.TestUrlopen.test_info) ... ok
+test_issue16464 (test.test_urllib2_localnet.TestUrlopen.test_issue16464) ... ok
+test_iteration (test.test_urllib2_localnet.TestUrlopen.test_iteration) ... ok
+test_line_iteration (test.test_urllib2_localnet.TestUrlopen.test_line_iteration) ... ok
+test_redirection (test.test_urllib2_localnet.TestUrlopen.test_redirection) ... ok
+test_sending_headers (test.test_urllib2_localnet.TestUrlopen.test_sending_headers) ... ok
+test_sending_headers_camel (test.test_urllib2_localnet.TestUrlopen.test_sending_headers_camel) ... ok
+
+======================================================================
+ERROR: test_proxy_qop_auth_works (test.test_urllib2_localnet.ProxyAuthTests.test_proxy_qop_auth_works)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/urllib/request.py", line 1445, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+              encode_chunked=req.has_header('Transfer-encoding'))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/http/client.py", line 1480, in request
+    self._send_request(method, url, body, headers, encode_chunked,
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                       continue_timeout)
+                       ^^^^^^^^^^^^^^^^^
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/http/client.py", line 1529, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/http/client.py", line 1470, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked,
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                      expect_continue=expect_continue,
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                      continue_timeout=self._continue_timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/http/client.py", line 1189, in _send_output
+    self.send(msg)
+    ~~~~~~~~~^^^^^
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/http/client.py", line 1131, in send
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/http/client.py", line 1093, in connect
+    self.sock = self._create_connection(
+                ~~~~~~~~~~~~~~~~~~~~~~~^
+        (self.host,self.port), self.timeout, self.source_address)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/socket.py", line 898, in create_connection
+    raise exceptions[0]
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/socket.py", line 883, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+ConnectionRefusedError: [Errno 61] Connection refused
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/test/test_urllib2_localnet.py", line 385, in test_proxy_qop_auth_works
+    with self.opener.open(self.URL) as result:
+         ~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/urllib/request.py", line 492, in open
+    response = self._open(req, data)
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/urllib/request.py", line 509, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+                              '_open', req)
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/urllib/request.py", line 469, in _call_chain
+    result = func(*args)
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/urllib/request.py", line 1480, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/urllib/request.py", line 1454, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error [Errno 61] Connection refused>
+
+======================================================================
+ERROR: test_proxy_with_bad_password_raises_httperror (test.test_urllib2_localnet.ProxyAuthTests.test_proxy_with_bad_password_raises_httperror)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/urllib/request.py", line 1445, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+              encode_chunked=req.has_header('Transfer-encoding'))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/http/client.py", line 1480, in request
+    self._send_request(method, url, body, headers, encode_chunked,
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                       continue_timeout)
+                       ^^^^^^^^^^^^^^^^^
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/http/client.py", line 1529, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/http/client.py", line 1470, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked,
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                      expect_continue=expect_continue,
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                      continue_timeout=self._continue_timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/http/client.py", line 1189, in _send_output
+    self.send(msg)
+    ~~~~~~~~~^^^^^
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/http/client.py", line 1131, in send
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/http/client.py", line 1093, in connect
+    self.sock = self._create_connection(
+                ~~~~~~~~~~~~~~~~~~~~~~~^
+        (self.host,self.port), self.timeout, self.source_address)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/socket.py", line 898, in create_connection
+    raise exceptions[0]
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/socket.py", line 883, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+ConnectionRefusedError: [Errno 61] Connection refused
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/test/test_urllib2_localnet.py", line 370, in test_proxy_with_bad_password_raises_httperror
+    self.opener.open(self.URL)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/urllib/request.py", line 492, in open
+    response = self._open(req, data)
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/urllib/request.py", line 509, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+                              '_open', req)
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/urllib/request.py", line 469, in _call_chain
+    result = func(*args)
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/urllib/request.py", line 1480, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/urllib/request.py", line 1454, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error [Errno 61] Connection refused>
+
+======================================================================
+ERROR: test_proxy_with_no_password_raises_httperror (test.test_urllib2_localnet.ProxyAuthTests.test_proxy_with_no_password_raises_httperror)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/urllib/request.py", line 1445, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+              encode_chunked=req.has_header('Transfer-encoding'))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/http/client.py", line 1480, in request
+    self._send_request(method, url, body, headers, encode_chunked,
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                       continue_timeout)
+                       ^^^^^^^^^^^^^^^^^
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/http/client.py", line 1529, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/http/client.py", line 1470, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked,
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                      expect_continue=expect_continue,
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                      continue_timeout=self._continue_timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/http/client.py", line 1189, in _send_output
+    self.send(msg)
+    ~~~~~~~~~^^^^^
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/http/client.py", line 1131, in send
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/http/client.py", line 1093, in connect
+    self.sock = self._create_connection(
+                ~~~~~~~~~~~~~~~~~~~~~~~^
+        (self.host,self.port), self.timeout, self.source_address)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/socket.py", line 898, in create_connection
+    raise exceptions[0]
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/socket.py", line 883, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+ConnectionRefusedError: [Errno 61] Connection refused
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/test/test_urllib2_localnet.py", line 377, in test_proxy_with_no_password_raises_httperror
+    self.opener.open(self.URL)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/urllib/request.py", line 492, in open
+    response = self._open(req, data)
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/urllib/request.py", line 509, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+                              '_open', req)
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/urllib/request.py", line 469, in _call_chain
+    result = func(*args)
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/urllib/request.py", line 1480, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/urllib/request.py", line 1454, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error [Errno 61] Connection refused>
+
+----------------------------------------------------------------------
+Ran 21 tests in 2.342s
+
+FAILED (errors=3)
+test test_urllib2_localnet failed
+0:00:08 load avg: 2.98 mem:   32.7 MiB [2/3/2] test_zipfile failed (17 errors)
+test.test_zipfile._path.test_complexity (unittest.loader.ModuleSkipped.test.test_zipfile._path.test_complexity) ... skipped 'Unable to import big_o'
+test_at (test.test_zipfile._path.test_path.TestPath.test_at) ... ok
+test_backslash_not_separator (test.test_zipfile._path.test_path.TestPath.test_backslash_not_separator)
+In a zip file, backslashes are not separators. ... ok
+test_dir_parent (test.test_zipfile._path.test_path.TestPath.test_dir_parent) ... ok
+test_encoding_warnings (test.test_zipfile._path.test_path.TestPath.test_encoding_warnings)
+EncodingWarning must blame the read_text and open calls. ... skipped 'Requires warn_default_encoding'
+test_eq_hash (test.test_zipfile._path.test_path.TestPath.test_eq_hash) ... ok
+test_extract_orig_with_implied_dirs (test.test_zipfile._path.test_path.TestPath.test_extract_orig_with_implied_dirs)
+A zip file wrapped in a Path should extract even with implied dirs. ... ok
+test_filename (test.test_zipfile._path.test_path.TestPath.test_filename) ... ok
+test_getinfo_missing (test.test_zipfile._path.test_path.TestPath.test_getinfo_missing)
+Validate behavior of getinfo on original zipfile after wrapping. ... ok
+test_glob_character_class_syntax (test.test_zipfile._path.test_path.TestPath.test_glob_character_class_syntax) ... ok
+test_glob_chars (test.test_zipfile._path.test_path.TestPath.test_glob_chars) ... ok
+test_glob_dirs (test.test_zipfile._path.test_path.TestPath.test_glob_dirs) ... ok
+test_glob_does_not_overmatch_dot (test.test_zipfile._path.test_path.TestPath.test_glob_does_not_overmatch_dot) ... ok
+test_glob_empty (test.test_zipfile._path.test_path.TestPath.test_glob_empty) ... ok
+test_glob_recursive (test.test_zipfile._path.test_path.TestPath.test_glob_recursive) ... ok
+test_glob_single_char (test.test_zipfile._path.test_path.TestPath.test_glob_single_char) ... ok
+test_glob_subdir (test.test_zipfile._path.test_path.TestPath.test_glob_subdir) ... ok
+test_glob_subdirs (test.test_zipfile._path.test_path.TestPath.test_glob_subdirs) ... ok
+test_inheritance (test.test_zipfile._path.test_path.TestPath.test_inheritance) ... ok
+test_interface (test.test_zipfile._path.test_path.TestPath.test_interface) ... ok
+test_is_file_missing (test.test_zipfile._path.test_path.TestPath.test_is_file_missing) ... ok
+test_is_symlink (test.test_zipfile._path.test_path.TestPath.test_is_symlink) ... ok
+test_iterdir_and_types (test.test_zipfile._path.test_path.TestPath.test_iterdir_and_types) ... ok
+test_iterdir_on_file (test.test_zipfile._path.test_path.TestPath.test_iterdir_on_file) ... ok
+test_joinpath (test.test_zipfile._path.test_path.TestPath.test_joinpath) ... ok
+test_joinpath_constant_time (test.test_zipfile._path.test_path.TestPath.test_joinpath_constant_time)
+Ensure joinpath on items in zipfile is linear time. ... ok
+test_joinpath_multiple (test.test_zipfile._path.test_path.TestPath.test_joinpath_multiple) ... ok
+test_malformed_paths (test.test_zipfile._path.test_path.TestPath.test_malformed_paths)
+Path should handle malformed paths gracefully. ... ok
+test_match_and_glob (test.test_zipfile._path.test_path.TestPath.test_match_and_glob) ... ok
+test_missing_dir_parent (test.test_zipfile._path.test_path.TestPath.test_missing_dir_parent) ... ok
+test_mutability (test.test_zipfile._path.test_path.TestPath.test_mutability)
+If the underlying zipfile is changed, the Path object should ... ok
+test_open (test.test_zipfile._path.test_path.TestPath.test_open) ... ok
+test_open_binary_invalid_args (test.test_zipfile._path.test_path.TestPath.test_open_binary_invalid_args) ... ok
+test_open_encoding_errors (test.test_zipfile._path.test_path.TestPath.test_open_encoding_errors) ... ok
+test_open_encoding_utf16 (test.test_zipfile._path.test_path.TestPath.test_open_encoding_utf16) ... ok
+test_open_extant_directory (test.test_zipfile._path.test_path.TestPath.test_open_extant_directory)
+Attempting to open a directory raises IsADirectoryError. ... ok
+test_open_missing_directory (test.test_zipfile._path.test_path.TestPath.test_open_missing_directory)
+Attempting to open a missing directory raises FileNotFoundError. ... ok
+test_open_write (test.test_zipfile._path.test_path.TestPath.test_open_write)
+If the zipfile is open for write, it should be possible to ... ok
+test_parent (test.test_zipfile._path.test_path.TestPath.test_parent) ... ok
+test_pathlike_construction (test.test_zipfile._path.test_path.TestPath.test_pathlike_construction)
+zipfile.Path should be constructable from a path-like object ... ok
+test_pickle (test.test_zipfile._path.test_path.TestPath.test_pickle) ... ok
+test_read (test.test_zipfile._path.test_path.TestPath.test_read) ... ok
+test_read_does_not_close (test.test_zipfile._path.test_path.TestPath.test_read_does_not_close) ... ok
+test_relative_to (test.test_zipfile._path.test_path.TestPath.test_relative_to) ... ok
+test_root_name (test.test_zipfile._path.test_path.TestPath.test_root_name)
+The name of the root should be the name of the zipfile ... ok
+test_root_on_disk (test.test_zipfile._path.test_path.TestPath.test_root_on_disk)
+The name/stem of the root should match the zipfile on disk. ... ok
+test_root_parent (test.test_zipfile._path.test_path.TestPath.test_root_parent) ... ok
+test_root_unnamed (test.test_zipfile._path.test_path.TestPath.test_root_unnamed)
+It is an error to attempt to get the name ... ok
+test_stem (test.test_zipfile._path.test_path.TestPath.test_stem)
+The final path component, without its suffix ... ok
+test_str (test.test_zipfile._path.test_path.TestPath.test_str)
+An unnamed zip file is indicated by ":zipfile:" ... ok
+test_subclass (test.test_zipfile._path.test_path.TestPath.test_subclass) ... ok
+test_subdir_is_dir (test.test_zipfile._path.test_path.TestPath.test_subdir_is_dir) ... ok
+test_suffix (test.test_zipfile._path.test_path.TestPath.test_suffix)
+The suffix of the root should be the suffix of the zipfile. ... ok
+test_suffix_no_filename (test.test_zipfile._path.test_path.TestPath.test_suffix_no_filename) ... ok
+test_suffixes (test.test_zipfile._path.test_path.TestPath.test_suffixes)
+The suffix of the root should be the suffix of the zipfile. ... ok
+test_traverse_pathlike (test.test_zipfile._path.test_path.TestPath.test_traverse_pathlike) ... ok
+test_traverse_truediv (test.test_zipfile._path.test_path.TestPath.test_traverse_truediv) ... ok
+test_unsupported_names (test.test_zipfile._path.test_path.TestPath.test_unsupported_names)
+Path segments with special characters are readable. ... ok
+test_read_with_bad_crc (test.test_zipfile.test_core.Bzip2BadCrcTests.test_read_with_bad_crc)
+Tests that files with bad CRCs raise a BadZipFile exception when read. ... ok
+test_testzip_with_bad_crc (test.test_zipfile.test_core.Bzip2BadCrcTests.test_testzip_with_bad_crc)
+Tests that files with bad CRCs return their name from testzip. ... ok
+test_read1_output_is_bounded (test.test_zipfile.test_core.Bzip2BoundedDecompressTests.test_read1_output_is_bounded) ... ok
+test_remove_by_name (test.test_zipfile.test_core.Bzip2RemoveTests.test_remove_by_name) ... ok
+test_remove_by_name_duplicated (test.test_zipfile.test_core.Bzip2RemoveTests.test_remove_by_name_duplicated) ... ok
+test_remove_by_name_nonexist (test.test_zipfile.test_core.Bzip2RemoveTests.test_remove_by_name_nonexist) ... ok
+test_remove_by_zinfo (test.test_zipfile.test_core.Bzip2RemoveTests.test_remove_by_zinfo) ... ok
+test_remove_by_zinfo_duplicated (test.test_zipfile.test_core.Bzip2RemoveTests.test_remove_by_zinfo_duplicated) ... ok
+test_remove_by_zinfo_nonexist (test.test_zipfile.test_core.Bzip2RemoveTests.test_remove_by_zinfo_nonexist) ... ok
+test_remove_closed (test.test_zipfile.test_core.Bzip2RemoveTests.test_remove_closed) ... ok
+test_remove_mode_r (test.test_zipfile.test_core.Bzip2RemoveTests.test_remove_mode_r) ... ok
+test_remove_mode_w (test.test_zipfile.test_core.Bzip2RemoveTests.test_remove_mode_w) ... ok
+test_remove_mode_x (test.test_zipfile.test_core.Bzip2RemoveTests.test_remove_mode_x) ... ok
+test_remove_writing (test.test_zipfile.test_core.Bzip2RemoveTests.test_remove_writing) ... ok
+test_remove_zip64 (test.test_zipfile.test_core.Bzip2RemoveTests.test_remove_zip64) ... ok
+test_repack_basic (test.test_zipfile.test_core.Bzip2RepackTests.test_repack_basic)
+Should remove local file entries for deleted files. ... ok
+test_repack_bytes_after_removed_files (test.test_zipfile.test_core.Bzip2RepackTests.test_repack_bytes_after_removed_files)
+Should keep extra bytes if there are bytes after stale local file entries. ... ok
+test_repack_bytes_before_first_file (test.test_zipfile.test_core.Bzip2RepackTests.test_repack_bytes_before_first_file)
+Should preserve random bytes before the first recorded local file entry. ... ok
+test_repack_bytes_before_removed_files (test.test_zipfile.test_core.Bzip2RepackTests.test_repack_bytes_before_removed_files)
+Should preserve if there are bytes before stale local file entries. ... ok
+test_repack_bytes_between_removed_files (test.test_zipfile.test_core.Bzip2RepackTests.test_repack_bytes_between_removed_files)
+Should strip only local file entries before random bytes. ... ok
+test_repack_closed (test.test_zipfile.test_core.Bzip2RepackTests.test_repack_closed) ... ok
+test_repack_file_entry_before_first_file (test.test_zipfile.test_core.Bzip2RepackTests.test_repack_file_entry_before_first_file)
+Should preserve seemingly valid file entries not forming consecutive ... ok
+test_repack_magic_before_first_file (test.test_zipfile.test_core.Bzip2RepackTests.test_repack_magic_before_first_file)
+Should preserve random signature bytes not forming a valid file entry ... ok
+test_repack_mode_r (test.test_zipfile.test_core.Bzip2RepackTests.test_repack_mode_r) ... ok
+test_repack_mode_w (test.test_zipfile.test_core.Bzip2RepackTests.test_repack_mode_w) ... ok
+test_repack_mode_x (test.test_zipfile.test_core.Bzip2RepackTests.test_repack_mode_x) ... ok
+test_repack_overlapping_blocks (test.test_zipfile.test_core.Bzip2RepackTests.test_repack_overlapping_blocks) ... ok
+test_repack_prepended_bytes (test.test_zipfile.test_core.Bzip2RepackTests.test_repack_prepended_bytes) ... ok
+test_repack_propagation (test.test_zipfile.test_core.Bzip2RepackTests.test_repack_propagation)
+Should call internal API with adequate parameters. ... ok
+test_repack_reading (test.test_zipfile.test_core.Bzip2RepackTests.test_repack_reading) ... ok
+test_repack_removed_bad_header_offset (test.test_zipfile.test_core.Bzip2RepackTests.test_repack_removed_bad_header_offset)
+Should raise when provided ZipInfo objects has differing header offset. ... ok
+test_repack_removed_bad_header_offset2 (test.test_zipfile.test_core.Bzip2RepackTests.test_repack_removed_bad_header_offset2)
+Should raise when provided ZipInfo objects has differing header offset. ... ok
+test_repack_removed_bad_non_removed (test.test_zipfile.test_core.Bzip2RepackTests.test_repack_removed_bad_non_removed)
+Should raise when provided ZipInfo objects are not removed. ... ok
+test_repack_removed_basic (test.test_zipfile.test_core.Bzip2RepackTests.test_repack_removed_basic)
+Should remove local file entries for provided deleted files. ... ok
+test_repack_removed_bytes_between_files (test.test_zipfile.test_core.Bzip2RepackTests.test_repack_removed_bytes_between_files)
+Should not remove bytes between local file entries. ... ok
+test_repack_removed_partial (test.test_zipfile.test_core.Bzip2RepackTests.test_repack_removed_partial)
+Should remove local file entries only for provided deleted files. ... ok
+test_repack_removed_prepended_bytes (test.test_zipfile.test_core.Bzip2RepackTests.test_repack_removed_prepended_bytes) ... ok
+test_repack_scan_unsigned_data_descriptor (test.test_zipfile.test_core.Bzip2RepackTests.test_repack_scan_unsigned_data_descriptor)
+By default (strict_descriptor=True) the scan does not reclaim an ... ok
+test_repack_writing (test.test_zipfile.test_core.Bzip2RepackTests.test_repack_writing) ... ok
+test_basic (test.test_zipfile.test_core.Bzip2TestZip64InSmallFiles.test_basic) ... ok
+test_too_many_files (test.test_zipfile.test_core.Bzip2TestZip64InSmallFiles.test_too_many_files) ... ok
+test_too_many_files_append (test.test_zipfile.test_core.Bzip2TestZip64InSmallFiles.test_too_many_files_append) ... ok
+test_open (test.test_zipfile.test_core.Bzip2TestsWithRandomBinaryFiles.test_open) ... ok
+test_random_open (test.test_zipfile.test_core.Bzip2TestsWithRandomBinaryFiles.test_random_open) ... ok
+test_read (test.test_zipfile.test_core.Bzip2TestsWithRandomBinaryFiles.test_read) ... ok
+test_basic (test.test_zipfile.test_core.Bzip2TestsWithSourceFile.test_basic) ... ok
+test_compresslevel_basic (test.test_zipfile.test_core.Bzip2TestsWithSourceFile.test_compresslevel_basic) ... ok
+test_iterlines (test.test_zipfile.test_core.Bzip2TestsWithSourceFile.test_iterlines) ... ok
+test_low_compression (test.test_zipfile.test_core.Bzip2TestsWithSourceFile.test_low_compression)
+Check for cases where compressed data is larger than original. ... ok
+test_open (test.test_zipfile.test_core.Bzip2TestsWithSourceFile.test_open) ... ok
+test_open_with_pathlike (test.test_zipfile.test_core.Bzip2TestsWithSourceFile.test_open_with_pathlike) ... ok
+test_per_file_compresslevel (test.test_zipfile.test_core.Bzip2TestsWithSourceFile.test_per_file_compresslevel)
+Check that files within a Zip archive can have different ... ok
+test_random_open (test.test_zipfile.test_core.Bzip2TestsWithSourceFile.test_random_open) ... ok
+test_read1 (test.test_zipfile.test_core.Bzip2TestsWithSourceFile.test_read1) ... ok
+test_read1_10 (test.test_zipfile.test_core.Bzip2TestsWithSourceFile.test_read1_10) ... ok
+test_read_return_size (test.test_zipfile.test_core.Bzip2TestsWithSourceFile.test_read_return_size) ... ok
+test_readline (test.test_zipfile.test_core.Bzip2TestsWithSourceFile.test_readline) ... ok
+test_readline_read (test.test_zipfile.test_core.Bzip2TestsWithSourceFile.test_readline_read) ... ok
+test_readlines (test.test_zipfile.test_core.Bzip2TestsWithSourceFile.test_readlines) ... ok
+test_repr (test.test_zipfile.test_core.Bzip2TestsWithSourceFile.test_repr) ... ok
+test_truncated_zipfile (test.test_zipfile.test_core.Bzip2TestsWithSourceFile.test_truncated_zipfile) ... ok
+test_writestr_compression (test.test_zipfile.test_core.Bzip2TestsWithSourceFile.test_writestr_compression) ... ok
+test_writestr_compresslevel (test.test_zipfile.test_core.Bzip2TestsWithSourceFile.test_writestr_compresslevel) ... ok
+test_writing_errors (test.test_zipfile.test_core.Bzip2TestsWithSourceFile.test_writing_errors) ... ok
+test_zipextfile_attrs (test.test_zipfile.test_core.Bzip2TestsWithSourceFile.test_zipextfile_attrs) ... ok
+test_close_after_close (test.test_zipfile.test_core.Bzip2WriterTests.test_close_after_close) ... ok
+test_issue44439 (test.test_zipfile.test_core.Bzip2WriterTests.test_issue44439) ... ok
+test_write_after_close (test.test_zipfile.test_core.Bzip2WriterTests.test_write_after_close) ... ok
+test_zipwritefile_attrs (test.test_zipfile.test_core.Bzip2WriterTests.test_zipwritefile_attrs) ... ok
+test_bad_use (test.test_zipfile.test_core.CommandLineTest.test_bad_use) ... ok
+test_create_command (test.test_zipfile.test_core.CommandLineTest.test_create_command) ... ok
+test_extract_command (test.test_zipfile.test_core.CommandLineTest.test_extract_command) ... ok
+test_list_command (test.test_zipfile.test_core.CommandLineTest.test_list_command) ... ok
+test_test_command (test.test_zipfile.test_core.CommandLineTest.test_test_command) ... ok
+test_bad_password (test.test_zipfile.test_core.DecryptionTests.test_bad_password) ... ok
+test_good_password (test.test_zipfile.test_core.DecryptionTests.test_good_password) ... ok
+test_no_password (test.test_zipfile.test_core.DecryptionTests.test_no_password) ... ok
+test_seek_tell (test.test_zipfile.test_core.DecryptionTests.test_seek_tell) ... ok
+test_unicode_password (test.test_zipfile.test_core.DecryptionTests.test_unicode_password) ... ok
+test_read_with_bad_crc (test.test_zipfile.test_core.DeflateBadCrcTests.test_read_with_bad_crc)
+Tests that files with bad CRCs raise a BadZipFile exception when read. ... ok
+test_testzip_with_bad_crc (test.test_zipfile.test_core.DeflateBadCrcTests.test_testzip_with_bad_crc)
+Tests that files with bad CRCs return their name from testzip. ... ok
+test_read1_output_is_bounded (test.test_zipfile.test_core.DeflateBoundedDecompressTests.test_read1_output_is_bounded) ... ok
+test_remove_by_name (test.test_zipfile.test_core.DeflateRemoveTests.test_remove_by_name) ... ok
+test_remove_by_name_duplicated (test.test_zipfile.test_core.DeflateRemoveTests.test_remove_by_name_duplicated) ... ok
+test_remove_by_name_nonexist (test.test_zipfile.test_core.DeflateRemoveTests.test_remove_by_name_nonexist) ... ok
+test_remove_by_zinfo (test.test_zipfile.test_core.DeflateRemoveTests.test_remove_by_zinfo) ... ok
+test_remove_by_zinfo_duplicated (test.test_zipfile.test_core.DeflateRemoveTests.test_remove_by_zinfo_duplicated) ... ok
+test_remove_by_zinfo_nonexist (test.test_zipfile.test_core.DeflateRemoveTests.test_remove_by_zinfo_nonexist) ... ok
+test_remove_closed (test.test_zipfile.test_core.DeflateRemoveTests.test_remove_closed) ... ok
+test_remove_mode_r (test.test_zipfile.test_core.DeflateRemoveTests.test_remove_mode_r) ... ok
+test_remove_mode_w (test.test_zipfile.test_core.DeflateRemoveTests.test_remove_mode_w) ... ok
+test_remove_mode_x (test.test_zipfile.test_core.DeflateRemoveTests.test_remove_mode_x) ... ok
+test_remove_writing (test.test_zipfile.test_core.DeflateRemoveTests.test_remove_writing) ... ok
+test_remove_zip64 (test.test_zipfile.test_core.DeflateRemoveTests.test_remove_zip64) ... ok
+test_repack_basic (test.test_zipfile.test_core.DeflateRepackTests.test_repack_basic)
+Should remove local file entries for deleted files. ... ok
+test_repack_bytes_after_removed_files (test.test_zipfile.test_core.DeflateRepackTests.test_repack_bytes_after_removed_files)
+Should keep extra bytes if there are bytes after stale local file entries. ... ok
+test_repack_bytes_before_first_file (test.test_zipfile.test_core.DeflateRepackTests.test_repack_bytes_before_first_file)
+Should preserve random bytes before the first recorded local file entry. ... ok
+test_repack_bytes_before_removed_files (test.test_zipfile.test_core.DeflateRepackTests.test_repack_bytes_before_removed_files)
+Should preserve if there are bytes before stale local file entries. ... ok
+test_repack_bytes_between_removed_files (test.test_zipfile.test_core.DeflateRepackTests.test_repack_bytes_between_removed_files)
+Should strip only local file entries before random bytes. ... ok
+test_repack_closed (test.test_zipfile.test_core.DeflateRepackTests.test_repack_closed) ... ok
+test_repack_file_entry_before_first_file (test.test_zipfile.test_core.DeflateRepackTests.test_repack_file_entry_before_first_file)
+Should preserve seemingly valid file entries not forming consecutive ... ok
+test_repack_magic_before_first_file (test.test_zipfile.test_core.DeflateRepackTests.test_repack_magic_before_first_file)
+Should preserve random signature bytes not forming a valid file entry ... ok
+test_repack_mode_r (test.test_zipfile.test_core.DeflateRepackTests.test_repack_mode_r) ... ok
+test_repack_mode_w (test.test_zipfile.test_core.DeflateRepackTests.test_repack_mode_w) ... ok
+test_repack_mode_x (test.test_zipfile.test_core.DeflateRepackTests.test_repack_mode_x) ... ok
+test_repack_overlapping_blocks (test.test_zipfile.test_core.DeflateRepackTests.test_repack_overlapping_blocks) ... ok
+test_repack_prepended_bytes (test.test_zipfile.test_core.DeflateRepackTests.test_repack_prepended_bytes) ... ok
+test_repack_propagation (test.test_zipfile.test_core.DeflateRepackTests.test_repack_propagation)
+Should call internal API with adequate parameters. ... ok
+test_repack_reading (test.test_zipfile.test_core.DeflateRepackTests.test_repack_reading) ... ok
+test_repack_removed_bad_header_offset (test.test_zipfile.test_core.DeflateRepackTests.test_repack_removed_bad_header_offset)
+Should raise when provided ZipInfo objects has differing header offset. ... ok
+test_repack_removed_bad_header_offset2 (test.test_zipfile.test_core.DeflateRepackTests.test_repack_removed_bad_header_offset2)
+Should raise when provided ZipInfo objects has differing header offset. ... ok
+test_repack_removed_bad_non_removed (test.test_zipfile.test_core.DeflateRepackTests.test_repack_removed_bad_non_removed)
+Should raise when provided ZipInfo objects are not removed. ... ok
+test_repack_removed_basic (test.test_zipfile.test_core.DeflateRepackTests.test_repack_removed_basic)
+Should remove local file entries for provided deleted files. ... ok
+test_repack_removed_bytes_between_files (test.test_zipfile.test_core.DeflateRepackTests.test_repack_removed_bytes_between_files)
+Should not remove bytes between local file entries. ... ok
+test_repack_removed_partial (test.test_zipfile.test_core.DeflateRepackTests.test_repack_removed_partial)
+Should remove local file entries only for provided deleted files. ... ok
+test_repack_removed_prepended_bytes (test.test_zipfile.test_core.DeflateRepackTests.test_repack_removed_prepended_bytes) ... ok
+test_repack_scan_unsigned_data_descriptor (test.test_zipfile.test_core.DeflateRepackTests.test_repack_scan_unsigned_data_descriptor)
+By default (strict_descriptor=True) the scan does not reclaim an ... ok
+test_repack_writing (test.test_zipfile.test_core.DeflateRepackTests.test_repack_writing) ... ok
+test_basic (test.test_zipfile.test_core.DeflateTestZip64InSmallFiles.test_basic) ... ok
+test_too_many_files (test.test_zipfile.test_core.DeflateTestZip64InSmallFiles.test_too_many_files) ... ok
+test_too_many_files_append (test.test_zipfile.test_core.DeflateTestZip64InSmallFiles.test_too_many_files_append) ... ok
+test_open (test.test_zipfile.test_core.DeflateTestsWithRandomBinaryFiles.test_open) ... ok
+test_random_open (test.test_zipfile.test_core.DeflateTestsWithRandomBinaryFiles.test_random_open) ... ok
+test_read (test.test_zipfile.test_core.DeflateTestsWithRandomBinaryFiles.test_read) ... ok
+test_basic (test.test_zipfile.test_core.DeflateTestsWithSourceFile.test_basic) ... ok
+test_compresslevel_basic (test.test_zipfile.test_core.DeflateTestsWithSourceFile.test_compresslevel_basic) ... ok
+test_iterlines (test.test_zipfile.test_core.DeflateTestsWithSourceFile.test_iterlines) ... ok
+test_low_compression (test.test_zipfile.test_core.DeflateTestsWithSourceFile.test_low_compression)
+Check for cases where compressed data is larger than original. ... ok
+test_open (test.test_zipfile.test_core.DeflateTestsWithSourceFile.test_open) ... ok
+test_open_with_pathlike (test.test_zipfile.test_core.DeflateTestsWithSourceFile.test_open_with_pathlike) ... ok
+test_per_file_compression (test.test_zipfile.test_core.DeflateTestsWithSourceFile.test_per_file_compression)
+Check that files within a Zip archive can have different ... ok
+test_per_file_compresslevel (test.test_zipfile.test_core.DeflateTestsWithSourceFile.test_per_file_compresslevel)
+Check that files within a Zip archive can have different ... ok
+test_random_open (test.test_zipfile.test_core.DeflateTestsWithSourceFile.test_random_open) ... ok
+test_read1 (test.test_zipfile.test_core.DeflateTestsWithSourceFile.test_read1) ... ok
+test_read1_10 (test.test_zipfile.test_core.DeflateTestsWithSourceFile.test_read1_10) ... ok
+test_read_return_size (test.test_zipfile.test_core.DeflateTestsWithSourceFile.test_read_return_size) ... ok
+test_readline (test.test_zipfile.test_core.DeflateTestsWithSourceFile.test_readline) ... ok
+test_readline_read (test.test_zipfile.test_core.DeflateTestsWithSourceFile.test_readline_read) ... ok
+test_readlines (test.test_zipfile.test_core.DeflateTestsWithSourceFile.test_readlines) ... ok
+test_repr (test.test_zipfile.test_core.DeflateTestsWithSourceFile.test_repr) ... ok
+test_truncated_zipfile (test.test_zipfile.test_core.DeflateTestsWithSourceFile.test_truncated_zipfile) ... ok
+test_writestr_compression (test.test_zipfile.test_core.DeflateTestsWithSourceFile.test_writestr_compression) ... ok
+test_writestr_compresslevel (test.test_zipfile.test_core.DeflateTestsWithSourceFile.test_writestr_compresslevel) ... ok
+test_writing_errors (test.test_zipfile.test_core.DeflateTestsWithSourceFile.test_writing_errors) ... ok
+test_zipextfile_attrs (test.test_zipfile.test_core.DeflateTestsWithSourceFile.test_zipextfile_attrs) ... ok
+test_close_after_close (test.test_zipfile.test_core.DeflateWriterTests.test_close_after_close) ... ok
+test_issue44439 (test.test_zipfile.test_core.DeflateWriterTests.test_issue44439) ... ok
+test_write_after_close (test.test_zipfile.test_core.DeflateWriterTests.test_write_after_close) ... ok
+test_zipwritefile_attrs (test.test_zipfile.test_core.DeflateWriterTests.test_zipwritefile_attrs) ... ok
+test_add_comment (test.test_zipfile.test_core.EncodedMetadataTests.test_add_comment) ... ok
+test_cli_with_metadata_encoding (test.test_zipfile.test_core.EncodedMetadataTests.test_cli_with_metadata_encoding) ... ok
+test_cli_with_metadata_encoding_extract (test.test_zipfile.test_core.EncodedMetadataTests.test_cli_with_metadata_encoding_extract) ... ok
+test_read_after_append (test.test_zipfile.test_core.EncodedMetadataTests.test_read_after_append) ... ok
+test_read_with_incorrect_metadata_encoding (test.test_zipfile.test_core.EncodedMetadataTests.test_read_with_incorrect_metadata_encoding) ... ok
+test_read_with_metadata_encoding (test.test_zipfile.test_core.EncodedMetadataTests.test_read_with_metadata_encoding) ... ok
+test_read_with_unsuitable_metadata_encoding (test.test_zipfile.test_core.EncodedMetadataTests.test_read_with_unsuitable_metadata_encoding) ... ok
+test_read_without_metadata_encoding (test.test_zipfile.test_core.EncodedMetadataTests.test_read_without_metadata_encoding) ... ok
+test_write_with_metadata_encoding (test.test_zipfile.test_core.EncodedMetadataTests.test_write_with_metadata_encoding) ... ok
+test_extract (test.test_zipfile.test_core.ExtractTests.test_extract) ... ok
+test_extract_all (test.test_zipfile.test_core.ExtractTests.test_extract_all) ... ok
+test_extract_all_with_target (test.test_zipfile.test_core.ExtractTests.test_extract_all_with_target) ... ok
+test_extract_all_with_target_pathlike (test.test_zipfile.test_core.ExtractTests.test_extract_all_with_target_pathlike) ... ok
+test_extract_hackers_arcnames_common_cases (test.test_zipfile.test_core.ExtractTests.test_extract_hackers_arcnames_common_cases) ... ok
+test_extract_hackers_arcnames_posix_only (test.test_zipfile.test_core.ExtractTests.test_extract_hackers_arcnames_posix_only) ... ok
+test_extract_hackers_arcnames_windows_only (test.test_zipfile.test_core.ExtractTests.test_extract_hackers_arcnames_windows_only)
+Test combination of path fixing and windows name sanitization. ... skipped 'Requires \\ as path separator.'
+test_extract_with_target (test.test_zipfile.test_core.ExtractTests.test_extract_with_target) ... ok
+test_extract_with_target_pathlike (test.test_zipfile.test_core.ExtractTests.test_extract_with_target_pathlike) ... ok
+test_sanitize_windows_name (test.test_zipfile.test_core.ExtractTests.test_sanitize_windows_name) ... ok
+test_lazy_import (test.test_zipfile.test_core.LazyImportTest.test_lazy_import) ... ok
+test_read_with_bad_crc (test.test_zipfile.test_core.LzmaBadCrcTests.test_read_with_bad_crc)
+Tests that files with bad CRCs raise a BadZipFile exception when read. ... ok
+test_testzip_with_bad_crc (test.test_zipfile.test_core.LzmaBadCrcTests.test_testzip_with_bad_crc)
+Tests that files with bad CRCs return their name from testzip. ... ok
+test_read1_output_is_bounded (test.test_zipfile.test_core.LzmaBoundedDecompressTests.test_read1_output_is_bounded) ... ok
+test_remove_by_name (test.test_zipfile.test_core.LzmaRemoveTests.test_remove_by_name) ... ok
+test_remove_by_name_duplicated (test.test_zipfile.test_core.LzmaRemoveTests.test_remove_by_name_duplicated) ... ok
+test_remove_by_name_nonexist (test.test_zipfile.test_core.LzmaRemoveTests.test_remove_by_name_nonexist) ... ok
+test_remove_by_zinfo (test.test_zipfile.test_core.LzmaRemoveTests.test_remove_by_zinfo) ... ok
+test_remove_by_zinfo_duplicated (test.test_zipfile.test_core.LzmaRemoveTests.test_remove_by_zinfo_duplicated) ... ok
+test_remove_by_zinfo_nonexist (test.test_zipfile.test_core.LzmaRemoveTests.test_remove_by_zinfo_nonexist) ... ok
+test_remove_closed (test.test_zipfile.test_core.LzmaRemoveTests.test_remove_closed) ... ok
+test_remove_mode_r (test.test_zipfile.test_core.LzmaRemoveTests.test_remove_mode_r) ... ok
+test_remove_mode_w (test.test_zipfile.test_core.LzmaRemoveTests.test_remove_mode_w) ... ok
+test_remove_mode_x (test.test_zipfile.test_core.LzmaRemoveTests.test_remove_mode_x) ... ok
+test_remove_writing (test.test_zipfile.test_core.LzmaRemoveTests.test_remove_writing) ... ok
+test_remove_zip64 (test.test_zipfile.test_core.LzmaRemoveTests.test_remove_zip64) ... ok
+test_repack_basic (test.test_zipfile.test_core.LzmaRepackTests.test_repack_basic)
+Should remove local file entries for deleted files. ... ok
+test_repack_bytes_after_removed_files (test.test_zipfile.test_core.LzmaRepackTests.test_repack_bytes_after_removed_files)
+Should keep extra bytes if there are bytes after stale local file entries. ... ok
+test_repack_bytes_before_first_file (test.test_zipfile.test_core.LzmaRepackTests.test_repack_bytes_before_first_file)
+Should preserve random bytes before the first recorded local file entry. ... ok
+test_repack_bytes_before_removed_files (test.test_zipfile.test_core.LzmaRepackTests.test_repack_bytes_before_removed_files)
+Should preserve if there are bytes before stale local file entries. ... ok
+test_repack_bytes_between_removed_files (test.test_zipfile.test_core.LzmaRepackTests.test_repack_bytes_between_removed_files)
+Should strip only local file entries before random bytes. ... ok
+test_repack_closed (test.test_zipfile.test_core.LzmaRepackTests.test_repack_closed) ... ok
+test_repack_file_entry_before_first_file (test.test_zipfile.test_core.LzmaRepackTests.test_repack_file_entry_before_first_file)
+Should preserve seemingly valid file entries not forming consecutive ... ok
+test_repack_magic_before_first_file (test.test_zipfile.test_core.LzmaRepackTests.test_repack_magic_before_first_file)
+Should preserve random signature bytes not forming a valid file entry ... ok
+test_repack_mode_r (test.test_zipfile.test_core.LzmaRepackTests.test_repack_mode_r) ... ok
+test_repack_mode_w (test.test_zipfile.test_core.LzmaRepackTests.test_repack_mode_w) ... ok
+test_repack_mode_x (test.test_zipfile.test_core.LzmaRepackTests.test_repack_mode_x) ... ok
+test_repack_overlapping_blocks (test.test_zipfile.test_core.LzmaRepackTests.test_repack_overlapping_blocks) ... ok
+test_repack_prepended_bytes (test.test_zipfile.test_core.LzmaRepackTests.test_repack_prepended_bytes) ... ok
+test_repack_propagation (test.test_zipfile.test_core.LzmaRepackTests.test_repack_propagation)
+Should call internal API with adequate parameters. ... ok
+test_repack_reading (test.test_zipfile.test_core.LzmaRepackTests.test_repack_reading) ... ok
+test_repack_removed_bad_header_offset (test.test_zipfile.test_core.LzmaRepackTests.test_repack_removed_bad_header_offset)
+Should raise when provided ZipInfo objects has differing header offset. ... ok
+test_repack_removed_bad_header_offset2 (test.test_zipfile.test_core.LzmaRepackTests.test_repack_removed_bad_header_offset2)
+Should raise when provided ZipInfo objects has differing header offset. ... ok
+test_repack_removed_bad_non_removed (test.test_zipfile.test_core.LzmaRepackTests.test_repack_removed_bad_non_removed)
+Should raise when provided ZipInfo objects are not removed. ... ok
+test_repack_removed_basic (test.test_zipfile.test_core.LzmaRepackTests.test_repack_removed_basic)
+Should remove local file entries for provided deleted files. ... ok
+test_repack_removed_bytes_between_files (test.test_zipfile.test_core.LzmaRepackTests.test_repack_removed_bytes_between_files)
+Should not remove bytes between local file entries. ... ok
+test_repack_removed_partial (test.test_zipfile.test_core.LzmaRepackTests.test_repack_removed_partial)
+Should remove local file entries only for provided deleted files. ... ok
+test_repack_removed_prepended_bytes (test.test_zipfile.test_core.LzmaRepackTests.test_repack_removed_prepended_bytes) ... ok
+test_repack_scan_unsigned_data_descriptor (test.test_zipfile.test_core.LzmaRepackTests.test_repack_scan_unsigned_data_descriptor)
+By default (strict_descriptor=True) the scan does not reclaim an ... ok
+test_repack_writing (test.test_zipfile.test_core.LzmaRepackTests.test_repack_writing) ... ok
+test_basic (test.test_zipfile.test_core.LzmaTestZip64InSmallFiles.test_basic) ... ok
+test_too_many_files (test.test_zipfile.test_core.LzmaTestZip64InSmallFiles.test_too_many_files) ... ok
+test_too_many_files_append (test.test_zipfile.test_core.LzmaTestZip64InSmallFiles.test_too_many_files_append) ... ok
+test_open (test.test_zipfile.test_core.LzmaTestsWithRandomBinaryFiles.test_open) ... ok
+test_random_open (test.test_zipfile.test_core.LzmaTestsWithRandomBinaryFiles.test_random_open) ... ok
+test_read (test.test_zipfile.test_core.LzmaTestsWithRandomBinaryFiles.test_read) ... ok
+test_basic (test.test_zipfile.test_core.LzmaTestsWithSourceFile.test_basic) ... ok
+test_compresslevel_basic (test.test_zipfile.test_core.LzmaTestsWithSourceFile.test_compresslevel_basic) ... ok
+test_iterlines (test.test_zipfile.test_core.LzmaTestsWithSourceFile.test_iterlines) ... ok
+test_low_compression (test.test_zipfile.test_core.LzmaTestsWithSourceFile.test_low_compression)
+Check for cases where compressed data is larger than original. ... ok
+test_open (test.test_zipfile.test_core.LzmaTestsWithSourceFile.test_open) ... ok
+test_open_with_pathlike (test.test_zipfile.test_core.LzmaTestsWithSourceFile.test_open_with_pathlike) ... ok
+test_per_file_compresslevel (test.test_zipfile.test_core.LzmaTestsWithSourceFile.test_per_file_compresslevel)
+Check that files within a Zip archive can have different ... ok
+test_random_open (test.test_zipfile.test_core.LzmaTestsWithSourceFile.test_random_open) ... ok
+test_read1 (test.test_zipfile.test_core.LzmaTestsWithSourceFile.test_read1) ... ok
+test_read1_10 (test.test_zipfile.test_core.LzmaTestsWithSourceFile.test_read1_10) ... ok
+test_read_return_size (test.test_zipfile.test_core.LzmaTestsWithSourceFile.test_read_return_size) ... ok
+test_readline (test.test_zipfile.test_core.LzmaTestsWithSourceFile.test_readline) ... ok
+test_readline_read (test.test_zipfile.test_core.LzmaTestsWithSourceFile.test_readline_read) ... ok
+test_readlines (test.test_zipfile.test_core.LzmaTestsWithSourceFile.test_readlines) ... ok
+test_repr (test.test_zipfile.test_core.LzmaTestsWithSourceFile.test_repr) ... ok
+test_truncated_zipfile (test.test_zipfile.test_core.LzmaTestsWithSourceFile.test_truncated_zipfile) ... ok
+test_writestr_compression (test.test_zipfile.test_core.LzmaTestsWithSourceFile.test_writestr_compression) ... ok
+test_writestr_compresslevel (test.test_zipfile.test_core.LzmaTestsWithSourceFile.test_writestr_compresslevel) ... ok
+test_writing_errors (test.test_zipfile.test_core.LzmaTestsWithSourceFile.test_writing_errors) ... ok
+test_zipextfile_attrs (test.test_zipfile.test_core.LzmaTestsWithSourceFile.test_zipextfile_attrs) ... ok
+test_close_after_close (test.test_zipfile.test_core.LzmaWriterTests.test_close_after_close) ... ok
+test_issue44439 (test.test_zipfile.test_core.LzmaWriterTests.test_issue44439) ... ok
+test_write_after_close (test.test_zipfile.test_core.LzmaWriterTests.test_write_after_close) ... ok
+test_zipwritefile_attrs (test.test_zipfile.test_core.LzmaWriterTests.test_zipwritefile_attrs) ... ok
+test_roundtrip_monkeypatched_decompressor (test.test_zipfile.test_core.MonkeypatchedDecompressorTests.test_roundtrip_monkeypatched_decompressor) ... ok
+test_full_overlap_different_names (test.test_zipfile.test_core.OtherRepackTests.test_full_overlap_different_names) ... ok
+test_overlap_with_archive_comment (test.test_zipfile.test_core.OtherRepackTests.test_overlap_with_archive_comment) ... ok
+test_overlap_with_central_dir (test.test_zipfile.test_core.OtherRepackTests.test_overlap_with_central_dir) ... ok
+test_partial_overlap_at_dd (test.test_zipfile.test_core.OtherRepackTests.test_partial_overlap_at_dd) ... ok
+test_quoted_overlap (test.test_zipfile.test_core.OtherRepackTests.test_quoted_overlap) ... ok
+test_append_preserves_ascii_utf8_flag (test.test_zipfile.test_core.OtherTests.test_append_preserves_ascii_utf8_flag) ... ok
+test_bad_compression_mode (test.test_zipfile.test_core.OtherTests.test_bad_compression_mode)
+Check that bad compression methods passed to ZipFile.open are ... ok
+test_bad_constructor_mode (test.test_zipfile.test_core.OtherTests.test_bad_constructor_mode)
+Check that bad modes passed to ZipFile constructor are caught. ... ok
+test_bad_open_mode (test.test_zipfile.test_core.OtherTests.test_bad_open_mode)
+Check that bad modes passed to ZipFile.open are caught. ... ok
+test_change_comment_in_empty_archive (test.test_zipfile.test_core.OtherTests.test_change_comment_in_empty_archive) ... ok
+test_change_comment_in_nonempty_archive (test.test_zipfile.test_core.OtherTests.test_change_comment_in_nonempty_archive) ... ok
+test_close (test.test_zipfile.test_core.OtherTests.test_close)
+Check that the zipfile is closed after the 'with' block. ... ok
+test_close_erroneous_file (test.test_zipfile.test_core.OtherTests.test_close_erroneous_file) ... ok
+test_close_on_exception (test.test_zipfile.test_core.OtherTests.test_close_on_exception)
+Check that the zipfile is closed if an exception is raised in the ... ok
+test_closed_zip_raises_ValueError (test.test_zipfile.test_core.OtherTests.test_closed_zip_raises_ValueError)
+Verify that testzip() doesn't swallow inappropriate exceptions. ... ok
+test_comments (test.test_zipfile.test_core.OtherTests.test_comments)
+Check that comments on the archive are handled properly. ... ok
+test_create_empty_zipinfo_default_attributes (test.test_zipfile.test_core.OtherTests.test_create_empty_zipinfo_default_attributes)
+Ensure all required attributes are set. ... ok
+test_create_empty_zipinfo_repr (test.test_zipfile.test_core.OtherTests.test_create_empty_zipinfo_repr)
+Before bpo-26185, repr() on empty ZipInfo object was failing. ... ok
+test_create_non_existent_file_for_append (test.test_zipfile.test_core.OtherTests.test_create_non_existent_file_for_append) ... ok
+test_create_zipinfo_before_1980 (test.test_zipfile.test_core.OtherTests.test_create_zipinfo_before_1980) ... ok
+test_damaged_zipfile (test.test_zipfile.test_core.OtherTests.test_damaged_zipfile)
+Check that zipfiles with missing bytes at the end raise BadZipFile. ... ok
+test_decompress_without_3rd_party_library (test.test_zipfile.test_core.OtherTests.test_decompress_without_3rd_party_library) ... ok
+test_empty_file_raises_BadZipFile (test.test_zipfile.test_core.OtherTests.test_empty_file_raises_BadZipFile) ... ok
+test_empty_zipfile (test.test_zipfile.test_core.OtherTests.test_empty_zipfile) ... ok
+test_exclusive_create_zip_file (test.test_zipfile.test_core.OtherTests.test_exclusive_create_zip_file)
+Test exclusive creating a new zipfile. ... ok
+test_for_archive (test.test_zipfile.test_core.OtherTests.test_for_archive) ... ok
+test_full_overlap_different_names (test.test_zipfile.test_core.OtherTests.test_full_overlap_different_names) ... ok
+test_full_overlap_different_names2 (test.test_zipfile.test_core.OtherTests.test_full_overlap_different_names2) ... ok
+test_full_overlap_same_name (test.test_zipfile.test_core.OtherTests.test_full_overlap_same_name) ... ok
+test_garbage_collection (test.test_zipfile.test_core.OtherTests.test_garbage_collection) ... ok
+test_is_zip_bad_central_directory_offset (test.test_zipfile.test_core.OtherTests.test_is_zip_bad_central_directory_offset)
+Check that is_zipfile() rejects a central directory before the file. ... ok
+test_is_zip_erroneous_file (test.test_zipfile.test_core.OtherTests.test_is_zip_erroneous_file)
+Check that is_zipfile() correctly identifies non-zip files. ... ok
+test_is_zip_valid_file (test.test_zipfile.test_core.OtherTests.test_is_zip_valid_file)
+Check that is_zipfile() correctly identifies zip files. ... ok
+test_mismatched_compression_method (test.test_zipfile.test_core.OtherTests.test_mismatched_compression_method) ... ok
+test_negative_central_directory_offset_raises_BadZipFile (test.test_zipfile.test_core.OtherTests.test_negative_central_directory_offset_raises_BadZipFile) ... ok
+test_new_entry_filename_encoding_flags (test.test_zipfile.test_core.OtherTests.test_new_entry_filename_encoding_flags) ... ok
+test_non_existent_file_raises_OSError (test.test_zipfile.test_core.OtherTests.test_non_existent_file_raises_OSError) ... ok
+test_null_byte_in_filename (test.test_zipfile.test_core.OtherTests.test_null_byte_in_filename)
+Check that a filename containing a null byte is properly ... ok
+test_open_conflicting_handles (test.test_zipfile.test_core.OtherTests.test_open_conflicting_handles) ... ok
+test_open_empty_file (test.test_zipfile.test_core.OtherTests.test_open_empty_file) ... ok
+test_open_non_existent_item (test.test_zipfile.test_core.OtherTests.test_open_non_existent_item)
+Check that attempting to call open() for an item that doesn't ... ok
+test_open_via_zip_info (test.test_zipfile.test_core.OtherTests.test_open_via_zip_info) ... ok
+test_overlap_with_archive_comment (test.test_zipfile.test_core.OtherTests.test_overlap_with_archive_comment) ... ok
+test_overlap_with_central_dir (test.test_zipfile.test_core.OtherTests.test_overlap_with_central_dir) ... ok
+test_quoted_overlap (test.test_zipfile.test_core.OtherTests.test_quoted_overlap) ... ok
+test_read0 (test.test_zipfile.test_core.OtherTests.test_read0)
+Check that calling read(0) on a ZipExtFile object returns an empty ... ok
+test_read_after_seek (test.test_zipfile.test_core.OtherTests.test_read_after_seek) ... ok
+test_read_after_write_unicode_filenames (test.test_zipfile.test_core.OtherTests.test_read_after_write_unicode_filenames) ... ok
+test_read_unicode_filenames (test.test_zipfile.test_core.OtherTests.test_read_unicode_filenames) ... ok
+test_read_zipfile_containing_unicode_path_extra_field (test.test_zipfile.test_core.OtherTests.test_read_zipfile_containing_unicode_path_extra_field) ... ok
+test_read_zipfile_error (test.test_zipfile.test_core.OtherTests.test_read_zipfile_error) ... ok
+test_read_zipfile_warning (test.test_zipfile.test_core.OtherTests.test_read_zipfile_warning) ... ok
+test_seek_tell (test.test_zipfile.test_core.OtherTests.test_seek_tell) ... ok
+test_struct_sizes (test.test_zipfile.test_core.OtherTests.test_struct_sizes)
+Check that ZIP internal structure sizes are calculated correctly. ... ok
+test_uncompressed_interleaved_seek_read (test.test_zipfile.test_core.OtherTests.test_uncompressed_interleaved_seek_read) ... ok
+test_unicode_comment (test.test_zipfile.test_core.OtherTests.test_unicode_comment) ... ok
+test_unsupported_compression (test.test_zipfile.test_core.OtherTests.test_unsupported_compression) ... ok
+test_unsupported_version (test.test_zipfile.test_core.OtherTests.test_unsupported_version) ... ok
+test_write_unicode_filenames (test.test_zipfile.test_core.OtherTests.test_write_unicode_filenames) ... ok
+test_write_with_source_date_epoch (test.test_zipfile.test_core.OtherTests.test_write_with_source_date_epoch) ... ok
+test_write_without_source_date_epoch (test.test_zipfile.test_core.OtherTests.test_write_without_source_date_epoch) ... ok
+test_writestr_extended_local_header_issue1202 (test.test_zipfile.test_core.OtherTests.test_writestr_extended_local_header_issue1202) ... ok
+test_zipfile_with_short_extra_field (test.test_zipfile.test_core.OtherTests.test_zipfile_with_short_extra_field)
+If an extra field in the header is less than 4 bytes, skip it. ... ok
+test_concurrent_extract_dir (test.test_zipfile.test_core.OverwriteTests.test_concurrent_extract_dir) ... ok
+test_concurrent_extract_implicit_dir (test.test_zipfile.test_core.OverwriteTests.test_concurrent_extract_implicit_dir) ... ok
+test_overwrite_broken_dir_symlink_as_dir (test.test_zipfile.test_core.OverwriteTests.test_overwrite_broken_dir_symlink_as_dir) ... ok
+test_overwrite_broken_dir_symlink_as_implicit_dir (test.test_zipfile.test_core.OverwriteTests.test_overwrite_broken_dir_symlink_as_implicit_dir) ... ok
+test_overwrite_broken_file_symlink_as_file (test.test_zipfile.test_core.OverwriteTests.test_overwrite_broken_file_symlink_as_file) ... ok
+test_overwrite_dir_as_dir (test.test_zipfile.test_core.OverwriteTests.test_overwrite_dir_as_dir) ... ok
+test_overwrite_dir_as_file (test.test_zipfile.test_core.OverwriteTests.test_overwrite_dir_as_file) ... ok
+test_overwrite_dir_as_implicit_dir (test.test_zipfile.test_core.OverwriteTests.test_overwrite_dir_as_implicit_dir) ... ok
+test_overwrite_dir_symlink_as_dir (test.test_zipfile.test_core.OverwriteTests.test_overwrite_dir_symlink_as_dir) ... ok
+test_overwrite_dir_symlink_as_implicit_dir (test.test_zipfile.test_core.OverwriteTests.test_overwrite_dir_symlink_as_implicit_dir) ... ok
+test_overwrite_file_as_dir (test.test_zipfile.test_core.OverwriteTests.test_overwrite_file_as_dir) ... ok
+test_overwrite_file_as_file (test.test_zipfile.test_core.OverwriteTests.test_overwrite_file_as_file) ... ok
+test_overwrite_file_as_implicit_dir (test.test_zipfile.test_core.OverwriteTests.test_overwrite_file_as_implicit_dir) ... ok
+test_overwrite_file_symlink_as_file (test.test_zipfile.test_core.OverwriteTests.test_overwrite_file_symlink_as_file) ... ok
+test_write_filtered_python_package (test.test_zipfile.test_core.PyZipFileTests.test_write_filtered_python_package) ... ERROR
+test_write_non_pyfile (test.test_zipfile.test_core.PyZipFileTests.test_write_non_pyfile) ... ERROR
+test_write_pathlike (test.test_zipfile.test_core.PyZipFileTests.test_write_pathlike) ... ERROR
+test_write_pyfile (test.test_zipfile.test_core.PyZipFileTests.test_write_pyfile) ... skipped 'requires write access to the installed location'
+test_write_pyfile_bad_syntax (test.test_zipfile.test_core.PyZipFileTests.test_write_pyfile_bad_syntax) ... ERROR
+test_write_python_directory (test.test_zipfile.test_core.PyZipFileTests.test_write_python_directory) ... ERROR
+test_write_python_directory_filtered (test.test_zipfile.test_core.PyZipFileTests.test_write_python_directory_filtered) ... ERROR
+test_write_python_package (test.test_zipfile.test_core.PyZipFileTests.test_write_python_package) ... skipped 'requires write access to the installed location'
+test_write_with_optimization (test.test_zipfile.test_core.PyZipFileTests.test_write_with_optimization) ... skipped 'requires write access to the installed location'
+test_read_with_bad_crc (test.test_zipfile.test_core.StoredBadCrcTests.test_read_with_bad_crc)
+Tests that files with bad CRCs raise a BadZipFile exception when read. ... ok
+test_testzip_with_bad_crc (test.test_zipfile.test_core.StoredBadCrcTests.test_testzip_with_bad_crc)
+Tests that files with bad CRCs return their name from testzip. ... ok
+test_read1_output_is_bounded (test.test_zipfile.test_core.StoredBoundedDecompressTests.test_read1_output_is_bounded) ... ok
+test_remove_by_name (test.test_zipfile.test_core.StoredRemoveTests.test_remove_by_name) ... 
+  test_remove_by_name (test.test_zipfile.test_core.StoredRemoveTests.test_remove_by_name) (i=0, filename='file0.txt') ... ERROR
+  test_remove_by_name (test.test_zipfile.test_core.StoredRemoveTests.test_remove_by_name) (i=1, filename='file1.txt') ... ERROR
+  test_remove_by_name (test.test_zipfile.test_core.StoredRemoveTests.test_remove_by_name) (i=2, filename='file2.txt') ... ERROR
+test_remove_by_name_duplicated (test.test_zipfile.test_core.StoredRemoveTests.test_remove_by_name_duplicated) ... ERROR
+test_remove_by_name_nonexist (test.test_zipfile.test_core.StoredRemoveTests.test_remove_by_name_nonexist) ... ERROR
+test_remove_by_zinfo (test.test_zipfile.test_core.StoredRemoveTests.test_remove_by_zinfo) ... 
+  test_remove_by_zinfo (test.test_zipfile.test_core.StoredRemoveTests.test_remove_by_zinfo) (i=0, filename='file0.txt') ... ERROR
+  test_remove_by_zinfo (test.test_zipfile.test_core.StoredRemoveTests.test_remove_by_zinfo) (i=1, filename='file1.txt') ... ERROR
+  test_remove_by_zinfo (test.test_zipfile.test_core.StoredRemoveTests.test_remove_by_zinfo) (i=2, filename='file2.txt') ... ERROR
+test_remove_by_zinfo_duplicated (test.test_zipfile.test_core.StoredRemoveTests.test_remove_by_zinfo_duplicated) ... ERROR
+test_remove_by_zinfo_nonexist (test.test_zipfile.test_core.StoredRemoveTests.test_remove_by_zinfo_nonexist) ... ERROR
+test_remove_closed (test.test_zipfile.test_core.StoredRemoveTests.test_remove_closed) ... ERROR
+test_remove_mode_r (test.test_zipfile.test_core.StoredRemoveTests.test_remove_mode_r) ... ok
+test_remove_mode_w (test.test_zipfile.test_core.StoredRemoveTests.test_remove_mode_w) ... ok
+test_remove_mode_x (test.test_zipfile.test_core.StoredRemoveTests.test_remove_mode_x) ... ok
+test_remove_writing (test.test_zipfile.test_core.StoredRemoveTests.test_remove_writing) ... ok
+test_remove_zip64 (test.test_zipfile.test_core.StoredRemoveTests.test_remove_zip64) ... ok
+test_repack_basic (test.test_zipfile.test_core.StoredRepackTests.test_repack_basic)
+Should remove local file entries for deleted files. ... ok
+test_repack_bytes_after_removed_files (test.test_zipfile.test_core.StoredRepackTests.test_repack_bytes_after_removed_files)
+Should keep extra bytes if there are bytes after stale local file entries. ... ok
+test_repack_bytes_before_first_file (test.test_zipfile.test_core.StoredRepackTests.test_repack_bytes_before_first_file)
+Should preserve random bytes before the first recorded local file entry. ... ok
+test_repack_bytes_before_removed_files (test.test_zipfile.test_core.StoredRepackTests.test_repack_bytes_before_removed_files)
+Should preserve if there are bytes before stale local file entries. ... ok
+test_repack_bytes_between_removed_files (test.test_zipfile.test_core.StoredRepackTests.test_repack_bytes_between_removed_files)
+Should strip only local file entries before random bytes. ... ok
+test_repack_closed (test.test_zipfile.test_core.StoredRepackTests.test_repack_closed) ... ok
+test_repack_file_entry_before_first_file (test.test_zipfile.test_core.StoredRepackTests.test_repack_file_entry_before_first_file)
+Should preserve seemingly valid file entries not forming consecutive ... ok
+test_repack_magic_before_first_file (test.test_zipfile.test_core.StoredRepackTests.test_repack_magic_before_first_file)
+Should preserve random signature bytes not forming a valid file entry ... ok
+test_repack_mode_r (test.test_zipfile.test_core.StoredRepackTests.test_repack_mode_r) ... ok
+test_repack_mode_w (test.test_zipfile.test_core.StoredRepackTests.test_repack_mode_w) ... ok
+test_repack_mode_x (test.test_zipfile.test_core.StoredRepackTests.test_repack_mode_x) ... ok
+test_repack_overlapping_blocks (test.test_zipfile.test_core.StoredRepackTests.test_repack_overlapping_blocks) ... ok
+test_repack_prepended_bytes (test.test_zipfile.test_core.StoredRepackTests.test_repack_prepended_bytes) ... ok
+test_repack_propagation (test.test_zipfile.test_core.StoredRepackTests.test_repack_propagation)
+Should call internal API with adequate parameters. ... ok
+test_repack_reading (test.test_zipfile.test_core.StoredRepackTests.test_repack_reading) ... ok
+test_repack_removed_bad_header_offset (test.test_zipfile.test_core.StoredRepackTests.test_repack_removed_bad_header_offset)
+Should raise when provided ZipInfo objects has differing header offset. ... ok
+test_repack_removed_bad_header_offset2 (test.test_zipfile.test_core.StoredRepackTests.test_repack_removed_bad_header_offset2)
+Should raise when provided ZipInfo objects has differing header offset. ... ok
+test_repack_removed_bad_non_removed (test.test_zipfile.test_core.StoredRepackTests.test_repack_removed_bad_non_removed)
+Should raise when provided ZipInfo objects are not removed. ... ok
+test_repack_removed_basic (test.test_zipfile.test_core.StoredRepackTests.test_repack_removed_basic)
+Should remove local file entries for provided deleted files. ... ok
+test_repack_removed_bytes_between_files (test.test_zipfile.test_core.StoredRepackTests.test_repack_removed_bytes_between_files)
+Should not remove bytes between local file entries. ... ok
+test_repack_removed_partial (test.test_zipfile.test_core.StoredRepackTests.test_repack_removed_partial)
+Should remove local file entries only for provided deleted files. ... ok
+test_repack_removed_prepended_bytes (test.test_zipfile.test_core.StoredRepackTests.test_repack_removed_prepended_bytes) ... ok
+test_repack_scan_unsigned_data_descriptor (test.test_zipfile.test_core.StoredRepackTests.test_repack_scan_unsigned_data_descriptor)
+By default (strict_descriptor=True) the scan does not reclaim an ... ok
+test_repack_writing (test.test_zipfile.test_core.StoredRepackTests.test_repack_writing) ... ok
+test_absolute_arcnames (test.test_zipfile.test_core.StoredTestZip64InSmallFiles.test_absolute_arcnames) ... ok
+test_append (test.test_zipfile.test_core.StoredTestZip64InSmallFiles.test_append) ... ok
+test_bad_zip64_end_of_central_dir (test.test_zipfile.test_core.StoredTestZip64InSmallFiles.test_bad_zip64_end_of_central_dir) ... ok
+test_bad_zip64_extra (test.test_zipfile.test_core.StoredTestZip64InSmallFiles.test_bad_zip64_extra)
+Missing zip64 extra records raises an exception. ... ok
+test_basic (test.test_zipfile.test_core.StoredTestZip64InSmallFiles.test_basic) ... ok
+test_force_zip64 (test.test_zipfile.test_core.StoredTestZip64InSmallFiles.test_force_zip64)
+Test that forcing zip64 extensions correctly notes this in the zip file ... ok
+test_generated_valid_zip64_extra (test.test_zipfile.test_core.StoredTestZip64InSmallFiles.test_generated_valid_zip64_extra) ... ok
+test_large_file_exception (test.test_zipfile.test_core.StoredTestZip64InSmallFiles.test_large_file_exception) ... ok
+test_too_many_files (test.test_zipfile.test_core.StoredTestZip64InSmallFiles.test_too_many_files) ... ok
+test_too_many_files_append (test.test_zipfile.test_core.StoredTestZip64InSmallFiles.test_too_many_files_append) ... ok
+test_unseekable_zip_known_filesize (test.test_zipfile.test_core.StoredTestZip64InSmallFiles.test_unseekable_zip_known_filesize)
+Test that creating a zip without seeking will use zip64 extensions if the file size is provided up-front ... ok
+test_unseekable_zip_unknown_filesize (test.test_zipfile.test_core.StoredTestZip64InSmallFiles.test_unseekable_zip_unknown_filesize)
+Test that creating a zip with/without seeking will raise a RuntimeError if zip64 was required but not used ... ok
+test_zip64_end_of_central_dir_record_not_found (test.test_zipfile.test_core.StoredTestZip64InSmallFiles.test_zip64_end_of_central_dir_record_not_found) ... ok
+test_zip64_extensible_data (test.test_zipfile.test_core.StoredTestZip64InSmallFiles.test_zip64_extensible_data) ... ok
+test_zip64_required_not_allowed_fail (test.test_zipfile.test_core.StoredTestZip64InSmallFiles.test_zip64_required_not_allowed_fail)
+Test that trying to add a large file to a zip that doesn't allow zip64 extensions fails on add ... ok
+test_open (test.test_zipfile.test_core.StoredTestsWithRandomBinaryFiles.test_open) ... ok
+test_random_open (test.test_zipfile.test_core.StoredTestsWithRandomBinaryFiles.test_random_open) ... ok
+test_read (test.test_zipfile.test_core.StoredTestsWithRandomBinaryFiles.test_read) ... ok
+test_absolute_arcnames (test.test_zipfile.test_core.StoredTestsWithSourceFile.test_absolute_arcnames) ... ok
+test_add_file_after_2107 (test.test_zipfile.test_core.StoredTestsWithSourceFile.test_add_file_after_2107) ... ok
+test_add_file_before_1980 (test.test_zipfile.test_core.StoredTestsWithSourceFile.test_add_file_before_1980) ... ok
+test_append_to_concatenated_zip_file (test.test_zipfile.test_core.StoredTestsWithSourceFile.test_append_to_concatenated_zip_file) ... ok
+test_append_to_non_zip_file (test.test_zipfile.test_core.StoredTestsWithSourceFile.test_append_to_non_zip_file)
+Test appending to an existing file that is not a zipfile. ... ok
+test_append_to_zip_file (test.test_zipfile.test_core.StoredTestsWithSourceFile.test_append_to_zip_file)
+Test appending to an existing zipfile. ... ok
+test_basic (test.test_zipfile.test_core.StoredTestsWithSourceFile.test_basic) ... ok
+test_compresslevel_basic (test.test_zipfile.test_core.StoredTestsWithSourceFile.test_compresslevel_basic) ... ok
+test_ignores_newline_at_end (test.test_zipfile.test_core.StoredTestsWithSourceFile.test_ignores_newline_at_end) ... ok
+test_ignores_stuff_appended_past_comments (test.test_zipfile.test_core.StoredTestsWithSourceFile.test_ignores_stuff_appended_past_comments) ... ok
+test_io_on_closed_zipextfile (test.test_zipfile.test_core.StoredTestsWithSourceFile.test_io_on_closed_zipextfile) ... ok
+test_iterlines (test.test_zipfile.test_core.StoredTestsWithSourceFile.test_iterlines) ... ok
+test_open (test.test_zipfile.test_core.StoredTestsWithSourceFile.test_open) ... ok
+test_open_with_pathlike (test.test_zipfile.test_core.StoredTestsWithSourceFile.test_open_with_pathlike) ... ok
+test_per_file_compresslevel (test.test_zipfile.test_core.StoredTestsWithSourceFile.test_per_file_compresslevel)
+Check that files within a Zip archive can have different ... ok
+test_random_open (test.test_zipfile.test_core.StoredTestsWithSourceFile.test_random_open) ... ok
+test_read1 (test.test_zipfile.test_core.StoredTestsWithSourceFile.test_read1) ... ok
+test_read1_10 (test.test_zipfile.test_core.StoredTestsWithSourceFile.test_read1_10) ... ok
+test_read_concatenated_zip_file (test.test_zipfile.test_core.StoredTestsWithSourceFile.test_read_concatenated_zip_file) ... ok
+test_read_return_size (test.test_zipfile.test_core.StoredTestsWithSourceFile.test_read_return_size) ... ok
+test_readline (test.test_zipfile.test_core.StoredTestsWithSourceFile.test_readline) ... ok
+test_readline_read (test.test_zipfile.test_core.StoredTestsWithSourceFile.test_readline_read) ... ok
+test_readlines (test.test_zipfile.test_core.StoredTestsWithSourceFile.test_readlines) ... ok
+test_repr (test.test_zipfile.test_core.StoredTestsWithSourceFile.test_repr) ... ok
+test_truncated_zipfile (test.test_zipfile.test_core.StoredTestsWithSourceFile.test_truncated_zipfile) ... ok
+test_write_default_name (test.test_zipfile.test_core.StoredTestsWithSourceFile.test_write_default_name)
+Check that calling ZipFile.write without arcname specified ... ok
+test_write_to_readonly (test.test_zipfile.test_core.StoredTestsWithSourceFile.test_write_to_readonly)
+Check that trying to call write() on a readonly ZipFile object ... ok
+test_writestr_compression (test.test_zipfile.test_core.StoredTestsWithSourceFile.test_writestr_compression) ... ok
+test_writestr_compresslevel (test.test_zipfile.test_core.StoredTestsWithSourceFile.test_writestr_compresslevel) ... ok
+test_writestr_permissions (test.test_zipfile.test_core.StoredTestsWithSourceFile.test_writestr_permissions) ... ok
+test_writing_errors (test.test_zipfile.test_core.StoredTestsWithSourceFile.test_writing_errors) ... ok
+test_zipextfile_attrs (test.test_zipfile.test_core.StoredTestsWithSourceFile.test_zipextfile_attrs) ... ok
+test_close_after_close (test.test_zipfile.test_core.StoredWriterTests.test_close_after_close) ... ok
+test_issue44439 (test.test_zipfile.test_core.StoredWriterTests.test_issue44439) ... ok
+test_write_after_close (test.test_zipfile.test_core.StoredWriterTests.test_write_after_close) ... ok
+test_zipwritefile_attrs (test.test_zipfile.test_core.StoredWriterTests.test_zipwritefile_attrs) ... ok
+test_stored_seek_and_read (test.test_zipfile.test_core.StoredZipExtFileRandomReadTest.test_stored_seek_and_read) ... ok
+test_multiples (test.test_zipfile.test_core.StripExtraTests.test_multiples) ... ok
+test_no_data (test.test_zipfile.test_core.StripExtraTests.test_no_data) ... ok
+test_too_short (test.test_zipfile.test_core.StripExtraTests.test_too_short) ... ok
+test_with_data (test.test_zipfile.test_core.StripExtraTests.test_with_data) ... ok
+test_execute_zip2 (test.test_zipfile.test_core.TestExecutablePrependedZip.test_execute_zip2) ... ok
+test_execute_zip64 (test.test_zipfile.test_core.TestExecutablePrependedZip.test_execute_zip64) ... ok
+test_read_zip64_with_exe_prepended (test.test_zipfile.test_core.TestExecutablePrependedZip.test_read_zip64_with_exe_prepended) ... ok
+test_read_zip_with_exe_prepended (test.test_zipfile.test_core.TestExecutablePrependedZip.test_read_zip_with_exe_prepended) ... ok
+test_bug_6050 (test.test_zipfile.test_core.TestWithDirectory.test_bug_6050) ... ok
+test_create_directory_with_write (test.test_zipfile.test_core.TestWithDirectory.test_create_directory_with_write) ... ok
+test_extract_dir (test.test_zipfile.test_core.TestWithDirectory.test_extract_dir) ... ok
+test_extract_dir_backslash (test.test_zipfile.test_core.TestWithDirectory.test_extract_dir_backslash) ... ok
+test_mkdir (test.test_zipfile.test_core.TestWithDirectory.test_mkdir) ... ok
+test_root_folder_in_zipfile (test.test_zipfile.test_core.TestWithDirectory.test_root_folder_in_zipfile)
+gh-112795: Some tools or self constructed codes will add '/' folder to ... ok
+test_write_dir (test.test_zipfile.test_core.TestWithDirectory.test_write_dir) ... ok
+test_writestr_dir (test.test_zipfile.test_core.TestWithDirectory.test_writestr_dir) ... ok
+test_different_file (test.test_zipfile.test_core.TestsWithMultipleOpens.test_different_file) ... ok
+test_interleaved (test.test_zipfile.test_core.TestsWithMultipleOpens.test_interleaved) ... ok
+test_many_opens (test.test_zipfile.test_core.TestsWithMultipleOpens.test_many_opens) ... ok
+test_read_after_close (test.test_zipfile.test_core.TestsWithMultipleOpens.test_read_after_close) ... ok
+test_read_after_write (test.test_zipfile.test_core.TestsWithMultipleOpens.test_read_after_write) ... ok
+test_same_file (test.test_zipfile.test_core.TestsWithMultipleOpens.test_same_file) ... ok
+test_write_after_read (test.test_zipfile.test_core.TestsWithMultipleOpens.test_write_after_read) ... ok
+test_write_while_reading (test.test_zipfile.test_core.TestsWithMultipleOpens.test_write_while_reading) ... ok
+test_open_write (test.test_zipfile.test_core.UnseekableTests.test_open_write) ... ok
+test_write (test.test_zipfile.test_core.UnseekableTests.test_write) ... ok
+test_writestr (test.test_zipfile.test_core.UnseekableTests.test_writestr) ... ok
+test_compresslevel_property (test.test_zipfile.test_core.ZipInfoTests.test_compresslevel_property) ... ok
+test_from_dir (test.test_zipfile.test_core.ZipInfoTests.test_from_dir) ... ok
+test_from_file (test.test_zipfile.test_core.ZipInfoTests.test_from_file) ... ok
+test_from_file_bytes (test.test_zipfile.test_core.ZipInfoTests.test_from_file_bytes) ... ok
+test_from_file_fileno (test.test_zipfile.test_core.ZipInfoTests.test_from_file_fileno) ... ok
+test_from_file_pathlike (test.test_zipfile.test_core.ZipInfoTests.test_from_file_pathlike) ... ok
+test_calc_local_file_entry_size (test.test_zipfile.test_core.ZipRepackerTests.test_calc_local_file_entry_size) ... ok
+test_calc_local_file_entry_size_zip64 (test.test_zipfile.test_core.ZipRepackerTests.test_calc_local_file_entry_size_zip64) ... ok
+test_copy_bytes (test.test_zipfile.test_core.ZipRepackerTests.test_copy_bytes) ... ok
+test_copy_bytes_short_read (test.test_zipfile.test_core.ZipRepackerTests.test_copy_bytes_short_read)
+Raise rather than loop forever if EOF is hit before size bytes. ... ok
+test_iter_scan_signature (test.test_zipfile.test_core.ZipRepackerTests.test_iter_scan_signature) ... ok
+test_scan_data_descriptor (test.test_zipfile.test_core.ZipRepackerTests.test_scan_data_descriptor) ... ok
+test_scan_data_descriptor_no_sig (test.test_zipfile.test_core.ZipRepackerTests.test_scan_data_descriptor_no_sig) ... ok
+test_scan_data_descriptor_no_sig_by_decompression_bz2 (test.test_zipfile.test_core.ZipRepackerTests.test_scan_data_descriptor_no_sig_by_decompression_bz2) ... ok
+test_scan_data_descriptor_no_sig_by_decompression_lzma (test.test_zipfile.test_core.ZipRepackerTests.test_scan_data_descriptor_no_sig_by_decompression_lzma) ... ok
+test_scan_data_descriptor_no_sig_by_decompression_stored (test.test_zipfile.test_core.ZipRepackerTests.test_scan_data_descriptor_no_sig_by_decompression_stored) ... ok
+test_scan_data_descriptor_no_sig_by_decompression_unknown (test.test_zipfile.test_core.ZipRepackerTests.test_scan_data_descriptor_no_sig_by_decompression_unknown) ... ok
+test_scan_data_descriptor_no_sig_by_decompression_zlib (test.test_zipfile.test_core.ZipRepackerTests.test_scan_data_descriptor_no_sig_by_decompression_zlib) ... ok
+test_scan_data_descriptor_no_sig_by_decompression_zstd (test.test_zipfile.test_core.ZipRepackerTests.test_scan_data_descriptor_no_sig_by_decompression_zstd) ... ok
+test_trace_compressed_block_end_bz2 (test.test_zipfile.test_core.ZipRepackerTests.test_trace_compressed_block_end_bz2) ... ok
+test_trace_compressed_block_end_lzma (test.test_zipfile.test_core.ZipRepackerTests.test_trace_compressed_block_end_lzma) ... ok
+test_trace_compressed_block_end_zlib (test.test_zipfile.test_core.ZipRepackerTests.test_trace_compressed_block_end_zlib) ... ok
+test_trace_compressed_block_end_zstd (test.test_zipfile.test_core.ZipRepackerTests.test_trace_compressed_block_end_zstd) ... ok
+test_validate_local_file_entry_bz2 (test.test_zipfile.test_core.ZipRepackerTests.test_validate_local_file_entry_bz2) ... ok
+test_validate_local_file_entry_encrypted (test.test_zipfile.test_core.ZipRepackerTests.test_validate_local_file_entry_encrypted) ... ok
+test_validate_local_file_entry_lzma (test.test_zipfile.test_core.ZipRepackerTests.test_validate_local_file_entry_lzma) ... ok
+test_validate_local_file_entry_overshoot (test.test_zipfile.test_core.ZipRepackerTests.test_validate_local_file_entry_overshoot)
+A header whose compress_size points past end_offset is rejected. ... ok
+test_validate_local_file_entry_stored (test.test_zipfile.test_core.ZipRepackerTests.test_validate_local_file_entry_stored) ... ok
+test_validate_local_file_entry_zip64_bz2 (test.test_zipfile.test_core.ZipRepackerTests.test_validate_local_file_entry_zip64_bz2) ... ok
+test_validate_local_file_entry_zip64_lzma (test.test_zipfile.test_core.ZipRepackerTests.test_validate_local_file_entry_zip64_lzma) ... ok
+test_validate_local_file_entry_zip64_stored (test.test_zipfile.test_core.ZipRepackerTests.test_validate_local_file_entry_zip64_stored) ... ok
+test_validate_local_file_entry_zip64_zlib (test.test_zipfile.test_core.ZipRepackerTests.test_validate_local_file_entry_zip64_zlib) ... ok
+test_validate_local_file_entry_zip64_zstd (test.test_zipfile.test_core.ZipRepackerTests.test_validate_local_file_entry_zip64_zstd) ... ok
+test_validate_local_file_entry_zlib (test.test_zipfile.test_core.ZipRepackerTests.test_validate_local_file_entry_zlib) ... ok
+test_validate_local_file_entry_zstd (test.test_zipfile.test_core.ZipRepackerTests.test_validate_local_file_entry_zstd) ... ok
+test_read_with_bad_crc (test.test_zipfile.test_core.ZstdBadCrcTests.test_read_with_bad_crc)
+Tests that files with bad CRCs raise a BadZipFile exception when read. ... ok
+test_testzip_with_bad_crc (test.test_zipfile.test_core.ZstdBadCrcTests.test_testzip_with_bad_crc)
+Tests that files with bad CRCs return their name from testzip. ... ok
+test_read1_output_is_bounded (test.test_zipfile.test_core.ZstdBoundedDecompressTests.test_read1_output_is_bounded) ... ok
+test_remove_by_name (test.test_zipfile.test_core.ZstdRemoveTests.test_remove_by_name) ... ok
+test_remove_by_name_duplicated (test.test_zipfile.test_core.ZstdRemoveTests.test_remove_by_name_duplicated) ... ok
+test_remove_by_name_nonexist (test.test_zipfile.test_core.ZstdRemoveTests.test_remove_by_name_nonexist) ... ok
+test_remove_by_zinfo (test.test_zipfile.test_core.ZstdRemoveTests.test_remove_by_zinfo) ... ok
+test_remove_by_zinfo_duplicated (test.test_zipfile.test_core.ZstdRemoveTests.test_remove_by_zinfo_duplicated) ... ok
+test_remove_by_zinfo_nonexist (test.test_zipfile.test_core.ZstdRemoveTests.test_remove_by_zinfo_nonexist) ... ok
+test_remove_closed (test.test_zipfile.test_core.ZstdRemoveTests.test_remove_closed) ... ok
+test_remove_mode_r (test.test_zipfile.test_core.ZstdRemoveTests.test_remove_mode_r) ... ok
+test_remove_mode_w (test.test_zipfile.test_core.ZstdRemoveTests.test_remove_mode_w) ... ok
+test_remove_mode_x (test.test_zipfile.test_core.ZstdRemoveTests.test_remove_mode_x) ... ok
+test_remove_writing (test.test_zipfile.test_core.ZstdRemoveTests.test_remove_writing) ... ok
+test_remove_zip64 (test.test_zipfile.test_core.ZstdRemoveTests.test_remove_zip64) ... ok
+test_repack_basic (test.test_zipfile.test_core.ZstdRepackTests.test_repack_basic)
+Should remove local file entries for deleted files. ... ok
+test_repack_bytes_after_removed_files (test.test_zipfile.test_core.ZstdRepackTests.test_repack_bytes_after_removed_files)
+Should keep extra bytes if there are bytes after stale local file entries. ... ok
+test_repack_bytes_before_first_file (test.test_zipfile.test_core.ZstdRepackTests.test_repack_bytes_before_first_file)
+Should preserve random bytes before the first recorded local file entry. ... ok
+test_repack_bytes_before_removed_files (test.test_zipfile.test_core.ZstdRepackTests.test_repack_bytes_before_removed_files)
+Should preserve if there are bytes before stale local file entries. ... ok
+test_repack_bytes_between_removed_files (test.test_zipfile.test_core.ZstdRepackTests.test_repack_bytes_between_removed_files)
+Should strip only local file entries before random bytes. ... ok
+test_repack_closed (test.test_zipfile.test_core.ZstdRepackTests.test_repack_closed) ... ok
+test_repack_file_entry_before_first_file (test.test_zipfile.test_core.ZstdRepackTests.test_repack_file_entry_before_first_file)
+Should preserve seemingly valid file entries not forming consecutive ... ok
+test_repack_magic_before_first_file (test.test_zipfile.test_core.ZstdRepackTests.test_repack_magic_before_first_file)
+Should preserve random signature bytes not forming a valid file entry ... ok
+test_repack_mode_r (test.test_zipfile.test_core.ZstdRepackTests.test_repack_mode_r) ... ok
+test_repack_mode_w (test.test_zipfile.test_core.ZstdRepackTests.test_repack_mode_w) ... ok
+test_repack_mode_x (test.test_zipfile.test_core.ZstdRepackTests.test_repack_mode_x) ... ok
+test_repack_overlapping_blocks (test.test_zipfile.test_core.ZstdRepackTests.test_repack_overlapping_blocks) ... ok
+test_repack_prepended_bytes (test.test_zipfile.test_core.ZstdRepackTests.test_repack_prepended_bytes) ... ok
+test_repack_propagation (test.test_zipfile.test_core.ZstdRepackTests.test_repack_propagation)
+Should call internal API with adequate parameters. ... ok
+test_repack_reading (test.test_zipfile.test_core.ZstdRepackTests.test_repack_reading) ... ok
+test_repack_removed_bad_header_offset (test.test_zipfile.test_core.ZstdRepackTests.test_repack_removed_bad_header_offset)
+Should raise when provided ZipInfo objects has differing header offset. ... ok
+test_repack_removed_bad_header_offset2 (test.test_zipfile.test_core.ZstdRepackTests.test_repack_removed_bad_header_offset2)
+Should raise when provided ZipInfo objects has differing header offset. ... ok
+test_repack_removed_bad_non_removed (test.test_zipfile.test_core.ZstdRepackTests.test_repack_removed_bad_non_removed)
+Should raise when provided ZipInfo objects are not removed. ... ok
+test_repack_removed_basic (test.test_zipfile.test_core.ZstdRepackTests.test_repack_removed_basic)
+Should remove local file entries for provided deleted files. ... ok
+test_repack_removed_bytes_between_files (test.test_zipfile.test_core.ZstdRepackTests.test_repack_removed_bytes_between_files)
+Should not remove bytes between local file entries. ... ok
+test_repack_removed_partial (test.test_zipfile.test_core.ZstdRepackTests.test_repack_removed_partial)
+Should remove local file entries only for provided deleted files. ... ok
+test_repack_removed_prepended_bytes (test.test_zipfile.test_core.ZstdRepackTests.test_repack_removed_prepended_bytes) ... ok
+test_repack_scan_unsigned_data_descriptor (test.test_zipfile.test_core.ZstdRepackTests.test_repack_scan_unsigned_data_descriptor)
+By default (strict_descriptor=True) the scan does not reclaim an ... ok
+test_repack_writing (test.test_zipfile.test_core.ZstdRepackTests.test_repack_writing) ... ok
+test_basic (test.test_zipfile.test_core.ZstdTestZip64InSmallFiles.test_basic) ... ok
+test_too_many_files (test.test_zipfile.test_core.ZstdTestZip64InSmallFiles.test_too_many_files) ... ok
+test_too_many_files_append (test.test_zipfile.test_core.ZstdTestZip64InSmallFiles.test_too_many_files_append) ... ok
+test_open (test.test_zipfile.test_core.ZstdTestsWithRandomBinaryFiles.test_open) ... ok
+test_random_open (test.test_zipfile.test_core.ZstdTestsWithRandomBinaryFiles.test_random_open) ... ok
+test_read (test.test_zipfile.test_core.ZstdTestsWithRandomBinaryFiles.test_read) ... ok
+test_basic (test.test_zipfile.test_core.ZstdTestsWithSourceFile.test_basic) ... ok
+test_compresslevel_basic (test.test_zipfile.test_core.ZstdTestsWithSourceFile.test_compresslevel_basic) ... ok
+test_iterlines (test.test_zipfile.test_core.ZstdTestsWithSourceFile.test_iterlines) ... ok
+test_low_compression (test.test_zipfile.test_core.ZstdTestsWithSourceFile.test_low_compression)
+Check for cases where compressed data is larger than original. ... ok
+test_open (test.test_zipfile.test_core.ZstdTestsWithSourceFile.test_open) ... ok
+test_open_with_pathlike (test.test_zipfile.test_core.ZstdTestsWithSourceFile.test_open_with_pathlike) ... ok
+test_per_file_compresslevel (test.test_zipfile.test_core.ZstdTestsWithSourceFile.test_per_file_compresslevel)
+Check that files within a Zip archive can have different ... ok
+test_random_open (test.test_zipfile.test_core.ZstdTestsWithSourceFile.test_random_open) ... ok
+test_read1 (test.test_zipfile.test_core.ZstdTestsWithSourceFile.test_read1) ... ok
+test_read1_10 (test.test_zipfile.test_core.ZstdTestsWithSourceFile.test_read1_10) ... ok
+test_read_return_size (test.test_zipfile.test_core.ZstdTestsWithSourceFile.test_read_return_size) ... ok
+test_readline (test.test_zipfile.test_core.ZstdTestsWithSourceFile.test_readline) ... ok
+test_readline_read (test.test_zipfile.test_core.ZstdTestsWithSourceFile.test_readline_read) ... ok
+test_readlines (test.test_zipfile.test_core.ZstdTestsWithSourceFile.test_readlines) ... ok
+test_repr (test.test_zipfile.test_core.ZstdTestsWithSourceFile.test_repr) ... ok
+test_truncated_zipfile (test.test_zipfile.test_core.ZstdTestsWithSourceFile.test_truncated_zipfile) ... ok
+test_writestr_compression (test.test_zipfile.test_core.ZstdTestsWithSourceFile.test_writestr_compression) ... ok
+test_writestr_compresslevel (test.test_zipfile.test_core.ZstdTestsWithSourceFile.test_writestr_compresslevel) ... ok
+test_writing_errors (test.test_zipfile.test_core.ZstdTestsWithSourceFile.test_writing_errors) ... ok
+test_zipextfile_attrs (test.test_zipfile.test_core.ZstdTestsWithSourceFile.test_zipextfile_attrs) ... ok
+test_close_after_close (test.test_zipfile.test_core.ZstdWriterTests.test_close_after_close) ... ok
+test_issue44439 (test.test_zipfile.test_core.ZstdWriterTests.test_issue44439) ... ok
+test_write_after_close (test.test_zipfile.test_core.ZstdWriterTests.test_write_after_close) ... ok
+test_zipwritefile_attrs (test.test_zipfile.test_core.ZstdWriterTests.test_zipwritefile_attrs) ... ok
+
+======================================================================
+ERROR: test_write_filtered_python_package (test.test_zipfile.test_core.PyZipFileTests.test_write_filtered_python_package)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/test/test_zipfile/test_core.py", line 3665, in test_write_filtered_python_package
+    zipfp.writepy(packagedir)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/zipfile/__init__.py", line 2869, in writepy
+    self.writestr(arcname, bytecode)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/zipfile/__init__.py", line 2622, in writestr
+    dest.write(data)
+    ~~~~~~~~~~^^^^^^
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/zipfile/__init__.py", line 1392, in write
+    self._fileobj.write(data)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^
+OSError: [Errno 28] No space left on device
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/test/test_zipfile/test_core.py", line 3660, in test_write_filtered_python_package
+    with TemporaryFile() as t, zipfile.PyZipFile(t, "w") as zipfp:
+                               ~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/zipfile/__init__.py", line 2033, in __exit__
+    self.close()
+    ~~~~~~~~~~^^
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/zipfile/__init__.py", line 2697, in close
+    self._write_end_record()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/zipfile/__init__.py", line 2797, in _write_end_record
+    self.fp.flush()
+    ~~~~~~~~~~~~~^^
+OSError: [Errno 28] No space left on device
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/test/test_zipfile/test_core.py", line 3660, in test_write_filtered_python_package
+    with TemporaryFile() as t, zipfile.PyZipFile(t, "w") as zipfp:
+         ~~~~~~~~~~~~~^^
+OSError: [Errno 28] No space left on device
+
+======================================================================
+ERROR: test_write_non_pyfile (test.test_zipfile.test_core.PyZipFileTests.test_write_non_pyfile)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/test/test_zipfile/test_core.py", line 3744, in test_write_non_pyfile
+    with TemporaryFile() as t, zipfile.PyZipFile(t, "w") as zipfp:
+         ~~~~~~~~~~~~~^^
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/tempfile.py", line 770, in TemporaryFile
+    file = _io.open(dir, mode, buffering=buffering,
+                    newline=newline, encoding=encoding, errors=errors,
+                    opener=opener)
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/tempfile.py", line 763, in opener
+    fd, name = _mkstemp_inner(dir, prefix, suffix, flags, output_type)
+               ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/tempfile.py", line 261, in _mkstemp_inner
+    fd = _os.open(file, flags, 0o600)
+OSError: [Errno 28] No space left on device: '/var/folders/pb/3cmd4w0107j70zq8k484ys7m0000gn/T/test_python_3ix0a5lj/tmpml1giu20'
+
+======================================================================
+ERROR: test_write_pathlike (test.test_zipfile.test_core.PyZipFileTests.test_write_pathlike)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/test/test_zipfile/test_core.py", line 3773, in test_write_pathlike
+    os.mkdir(TESTFN2)
+    ~~~~~~~~^^^^^^^^^
+OSError: [Errno 28] No space left on device: '@test_68808_tmpæ2'
+
+======================================================================
+ERROR: test_write_pyfile_bad_syntax (test.test_zipfile.test_core.PyZipFileTests.test_write_pyfile_bad_syntax)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/test/test_zipfile/test_core.py", line 3751, in test_write_pyfile_bad_syntax
+    os.mkdir(TESTFN2)
+    ~~~~~~~~^^^^^^^^^
+OSError: [Errno 28] No space left on device: '@test_68808_tmpæ2'
+
+======================================================================
+ERROR: test_write_python_directory (test.test_zipfile.test_core.PyZipFileTests.test_write_python_directory)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/test/test_zipfile/test_core.py", line 3701, in test_write_python_directory
+    os.mkdir(TESTFN2)
+    ~~~~~~~~^^^^^^^^^
+OSError: [Errno 28] No space left on device: '@test_68808_tmpæ2'
+
+======================================================================
+ERROR: test_write_python_directory_filtered (test.test_zipfile.test_core.PyZipFileTests.test_write_python_directory_filtered)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/test/test_zipfile/test_core.py", line 3724, in test_write_python_directory_filtered
+    os.mkdir(TESTFN2)
+    ~~~~~~~~^^^^^^^^^
+OSError: [Errno 28] No space left on device: '@test_68808_tmpæ2'
+
+======================================================================
+ERROR: test_remove_by_name (test.test_zipfile.test_core.StoredRemoveTests.test_remove_by_name) (i=0, filename='file0.txt')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/test/test_zipfile/test_core.py", line 1516, in test_remove_by_name
+    zinfos = self._prepare_zip_from_test_files(TESTFN, self.test_files)
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/test/test_zipfile/test_core.py", line 1499, in _prepare_zip_from_test_files
+    with zipfile.ZipFile(zfname, 'w', cls.compression) as zh:
+         ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/zipfile/__init__.py", line 1972, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+OSError: [Errno 28] No space left on device: '@test_68808_tmpæ'
+
+======================================================================
+ERROR: test_remove_by_name (test.test_zipfile.test_core.StoredRemoveTests.test_remove_by_name) (i=1, filename='file1.txt')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/test/test_zipfile/test_core.py", line 1516, in test_remove_by_name
+    zinfos = self._prepare_zip_from_test_files(TESTFN, self.test_files)
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/test/test_zipfile/test_core.py", line 1499, in _prepare_zip_from_test_files
+    with zipfile.ZipFile(zfname, 'w', cls.compression) as zh:
+         ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/zipfile/__init__.py", line 1972, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+OSError: [Errno 28] No space left on device: '@test_68808_tmpæ'
+
+======================================================================
+ERROR: test_remove_by_name (test.test_zipfile.test_core.StoredRemoveTests.test_remove_by_name) (i=2, filename='file2.txt')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/test/test_zipfile/test_core.py", line 1516, in test_remove_by_name
+    zinfos = self._prepare_zip_from_test_files(TESTFN, self.test_files)
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/test/test_zipfile/test_core.py", line 1499, in _prepare_zip_from_test_files
+    with zipfile.ZipFile(zfname, 'w', cls.compression) as zh:
+         ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/zipfile/__init__.py", line 1972, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+OSError: [Errno 28] No space left on device: '@test_68808_tmpæ'
+
+======================================================================
+ERROR: test_remove_by_name_duplicated (test.test_zipfile.test_core.StoredRemoveTests.test_remove_by_name_duplicated)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/test/test_zipfile/test_core.py", line 1577, in test_remove_by_name_duplicated
+    zinfos = self._prepare_zip_from_test_files(TESTFN, test_files)
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/test/test_zipfile/test_core.py", line 1499, in _prepare_zip_from_test_files
+    with zipfile.ZipFile(zfname, 'w', cls.compression) as zh:
+         ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/zipfile/__init__.py", line 1972, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+OSError: [Errno 28] No space left on device: '@test_68808_tmpæ'
+
+======================================================================
+ERROR: test_remove_by_name_nonexist (test.test_zipfile.test_core.StoredRemoveTests.test_remove_by_name_nonexist)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/test/test_zipfile/test_core.py", line 1556, in test_remove_by_name_nonexist
+    self._prepare_zip_from_test_files(TESTFN, self.test_files)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/test/test_zipfile/test_core.py", line 1499, in _prepare_zip_from_test_files
+    with zipfile.ZipFile(zfname, 'w', cls.compression) as zh:
+         ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/zipfile/__init__.py", line 1972, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+OSError: [Errno 28] No space left on device: '@test_68808_tmpæ'
+
+======================================================================
+ERROR: test_remove_by_zinfo (test.test_zipfile.test_core.StoredRemoveTests.test_remove_by_zinfo) (i=0, filename='file0.txt')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/test/test_zipfile/test_core.py", line 1537, in test_remove_by_zinfo
+    zinfos = self._prepare_zip_from_test_files(TESTFN, self.test_files)
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/test/test_zipfile/test_core.py", line 1499, in _prepare_zip_from_test_files
+    with zipfile.ZipFile(zfname, 'w', cls.compression) as zh:
+         ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/zipfile/__init__.py", line 1972, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+OSError: [Errno 28] No space left on device: '@test_68808_tmpæ'
+
+======================================================================
+ERROR: test_remove_by_zinfo (test.test_zipfile.test_core.StoredRemoveTests.test_remove_by_zinfo) (i=1, filename='file1.txt')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/test/test_zipfile/test_core.py", line 1537, in test_remove_by_zinfo
+    zinfos = self._prepare_zip_from_test_files(TESTFN, self.test_files)
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/test/test_zipfile/test_core.py", line 1499, in _prepare_zip_from_test_files
+    with zipfile.ZipFile(zfname, 'w', cls.compression) as zh:
+         ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/zipfile/__init__.py", line 1972, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+OSError: [Errno 28] No space left on device: '@test_68808_tmpæ'
+
+======================================================================
+ERROR: test_remove_by_zinfo (test.test_zipfile.test_core.StoredRemoveTests.test_remove_by_zinfo) (i=2, filename='file2.txt')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/test/test_zipfile/test_core.py", line 1537, in test_remove_by_zinfo
+    zinfos = self._prepare_zip_from_test_files(TESTFN, self.test_files)
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/test/test_zipfile/test_core.py", line 1499, in _prepare_zip_from_test_files
+    with zipfile.ZipFile(zfname, 'w', cls.compression) as zh:
+         ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/zipfile/__init__.py", line 1972, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+OSError: [Errno 28] No space left on device: '@test_68808_tmpæ'
+
+======================================================================
+ERROR: test_remove_by_zinfo_duplicated (test.test_zipfile.test_core.StoredRemoveTests.test_remove_by_zinfo_duplicated)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/test/test_zipfile/test_core.py", line 1631, in test_remove_by_zinfo_duplicated
+    zinfos = self._prepare_zip_from_test_files(TESTFN, test_files)
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/test/test_zipfile/test_core.py", line 1499, in _prepare_zip_from_test_files
+    with zipfile.ZipFile(zfname, 'w', cls.compression) as zh:
+         ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/zipfile/__init__.py", line 1972, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+OSError: [Errno 28] No space left on device: '@test_68808_tmpæ'
+
+======================================================================
+ERROR: test_remove_by_zinfo_nonexist (test.test_zipfile.test_core.StoredRemoveTests.test_remove_by_zinfo_nonexist)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/test/test_zipfile/test_core.py", line 1562, in test_remove_by_zinfo_nonexist
+    self._prepare_zip_from_test_files(TESTFN, self.test_files)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/test/test_zipfile/test_core.py", line 1499, in _prepare_zip_from_test_files
+    with zipfile.ZipFile(zfname, 'w', cls.compression) as zh:
+         ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/zipfile/__init__.py", line 1972, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+OSError: [Errno 28] No space left on device: '@test_68808_tmpæ'
+
+======================================================================
+ERROR: test_remove_closed (test.test_zipfile.test_core.StoredRemoveTests.test_remove_closed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/test/test_zipfile/test_core.py", line 1722, in test_remove_closed
+    self._prepare_zip_from_test_files(TESTFN, self.test_files)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/test/test_zipfile/test_core.py", line 1499, in _prepare_zip_from_test_files
+    with zipfile.ZipFile(zfname, 'w', cls.compression) as zh:
+         ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/zipfile/__init__.py", line 1972, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+OSError: [Errno 28] No space left on device: '@test_68808_tmpæ'
+
+----------------------------------------------------------------------
+Ran 608 tests in 5.646s
+
+FAILED (errors=17, skipped=6)
+test test_zipfile failed
+0:00:09 load avg: 2.98 mem:   33.0 MiB [3/3/2] test_warnings passed
+test_issue_8766 (test.test_warnings.BootstrapTest.test_issue_8766) ... ok
+test_async_context (test.test_warnings.CAsyncTests.test_async_context) ... ok
+test_async_task_inherit (test.test_warnings.CAsyncTests.test_async_task_inherit)
+Check that a new asyncio task inherits warnings context from the ... ok
+test_catch_warnings_defaults (test.test_warnings.CCatchWarningTests.test_catch_warnings_defaults) ... ok
+test_catch_warnings_recording (test.test_warnings.CCatchWarningTests.test_catch_warnings_recording) ... ok
+test_catch_warnings_reentry_guard (test.test_warnings.CCatchWarningTests.test_catch_warnings_reentry_guard) ... ok
+test_catch_warnings_restore (test.test_warnings.CCatchWarningTests.test_catch_warnings_restore) ... ok
+test_check_warnings (test.test_warnings.CCatchWarningTests.test_check_warnings) ... ok
+test_record_override_showwarning_before (test.test_warnings.CCatchWarningTests.test_record_override_showwarning_before) ... ok
+test_record_override_showwarning_inside (test.test_warnings.CCatchWarningTests.test_record_override_showwarning_inside) ... ok
+test_conflicting_envvar_and_command_line (test.test_warnings.CEnvironmentVariableTests.test_conflicting_envvar_and_command_line) ... ok
+test_default_filter_configuration (test.test_warnings.CEnvironmentVariableTests.test_default_filter_configuration) ... ok
+test_always_and_all (test.test_warnings.CFilterTests.test_always_and_all) ... ok
+test_always_and_all_after_default (test.test_warnings.CFilterTests.test_always_and_all_after_default) ... ok
+test_append_duplicate (test.test_warnings.CFilterTests.test_append_duplicate) ... ok
+test_argument_validation (test.test_warnings.CFilterTests.test_argument_validation) ... ok
+test_catchwarnings_logging (test.test_warnings.CFilterTests.test_catchwarnings_logging) ... ok
+test_catchwarnings_with_showwarning (test.test_warnings.CFilterTests.test_catchwarnings_with_showwarning) ... ok
+test_catchwarnings_with_simplefilter_error (test.test_warnings.CFilterTests.test_catchwarnings_with_simplefilter_error) ... ok
+test_catchwarnings_with_simplefilter_ignore (test.test_warnings.CFilterTests.test_catchwarnings_with_simplefilter_ignore) ... ok
+test_default (test.test_warnings.CFilterTests.test_default) ... ok
+test_error (test.test_warnings.CFilterTests.test_error) ... ok
+test_error_after_default (test.test_warnings.CFilterTests.test_error_after_default) ... ok
+test_filter_module (test.test_warnings.CFilterTests.test_filter_module) ... ok
+test_filterwarnings (test.test_warnings.CFilterTests.test_filterwarnings) ... ok
+test_filterwarnings_duplicate_filters (test.test_warnings.CFilterTests.test_filterwarnings_duplicate_filters) ... ok
+test_ignore (test.test_warnings.CFilterTests.test_ignore) ... ok
+test_ignore_after_default (test.test_warnings.CFilterTests.test_ignore_after_default) ... ok
+test_inheritance (test.test_warnings.CFilterTests.test_inheritance) ... ok
+test_message_matching (test.test_warnings.CFilterTests.test_message_matching) ... ok
+test_module (test.test_warnings.CFilterTests.test_module) ... ok
+test_module_globals (test.test_warnings.CFilterTests.test_module_globals) ... ok
+test_mutate_filter_list (test.test_warnings.CFilterTests.test_mutate_filter_list) ... ok
+test_once (test.test_warnings.CFilterTests.test_once) ... ok
+test_ordering (test.test_warnings.CFilterTests.test_ordering) ... ok
+test_simplefilter_duplicate_filters (test.test_warnings.CFilterTests.test_simplefilter_duplicate_filters) ... ok
+test_module_all_attribute (test.test_warnings.CPublicAPITests.test_module_all_attribute) ... ok
+test_lock_not_held_while_showing (test.test_warnings.CThreadTests.test_lock_not_held_while_showing) ... ok
+test_threaded_context (test.test_warnings.CThreadTests.test_threaded_context) ... ok
+test_import_from_module (test.test_warnings.CWCmdLineTests.test_import_from_module) ... ok
+test_improper_input (test.test_warnings.CWCmdLineTests.test_improper_input) ... ok
+test_message (test.test_warnings.CWCmdLineTests.test_message) ... ok
+test_module (test.test_warnings.CWCmdLineTests.test_module) ... ok
+test_command (test.test_warnings.CWarnExplicitMainTests.test_command) ... ok
+test_module (test.test_warnings.CWarnExplicitMainTests.test_module) ... ok
+test_script (test.test_warnings.CWarnExplicitMainTests.test_script) ... ok
+test_source_line (test.test_warnings.CWarnExplicitSourceTests.test_source_line) ... ok
+test_source_line_out_of_range (test.test_warnings.CWarnExplicitSourceTests.test_source_line_out_of_range) ... ok
+test_accelerated (test.test_warnings.CWarnTests.test_accelerated) ... ok
+test_bad_str (test.test_warnings.CWarnTests.test_bad_str) ... ok
+test_exec_filename_module (test.test_warnings.CWarnTests.test_exec_filename_module) ... ok
+test_filename_module (test.test_warnings.CWarnTests.test_filename_module) ... ok
+test_gh86298_loader_and_spec_loader_disagree (test.test_warnings.CWarnTests.test_gh86298_loader_and_spec_loader_disagree) ... ok
+test_gh86298_loader_is_none_and_no_spec (test.test_warnings.CWarnTests.test_gh86298_loader_is_none_and_no_spec) ... ok
+test_gh86298_loader_is_none_and_spec_is_none (test.test_warnings.CWarnTests.test_gh86298_loader_is_none_and_spec_is_none) ... ok
+test_gh86298_loader_is_none_and_spec_loader_is_none (test.test_warnings.CWarnTests.test_gh86298_loader_is_none_and_spec_loader_is_none) ... ok
+test_gh86298_no_loader_and_no_spec (test.test_warnings.CWarnTests.test_gh86298_no_loader_and_no_spec) ... ok
+test_gh86298_no_loader_and_no_spec_loader (test.test_warnings.CWarnTests.test_gh86298_no_loader_and_no_spec_loader) ... ok
+test_gh86298_no_loader_and_spec_is_none (test.test_warnings.CWarnTests.test_gh86298_no_loader_and_spec_is_none) ... ok
+test_gh86298_no_loader_with_spec_loader_okay (test.test_warnings.CWarnTests.test_gh86298_no_loader_with_spec_loader_okay) ... ok
+test_gh86298_no_spec (test.test_warnings.CWarnTests.test_gh86298_no_spec) ... ok
+test_gh86298_no_spec_loader (test.test_warnings.CWarnTests.test_gh86298_no_spec_loader) ... ok
+test_gh86298_spec_is_none (test.test_warnings.CWarnTests.test_gh86298_spec_is_none) ... ok
+test_message (test.test_warnings.CWarnTests.test_message) ... ok
+test_skip_file_prefixes (test.test_warnings.CWarnTests.test_skip_file_prefixes) ... ok
+test_skip_file_prefixes_empty_tuple_subclass (test.test_warnings.CWarnTests.test_skip_file_prefixes_empty_tuple_subclass) ... ok
+test_skip_file_prefixes_file_path (test.test_warnings.CWarnTests.test_skip_file_prefixes_file_path) ... ok
+test_skip_file_prefixes_type_errors (test.test_warnings.CWarnTests.test_skip_file_prefixes_type_errors) ... ok
+test_stacklevel (test.test_warnings.CWarnTests.test_stacklevel) ... ok
+test_stacklevel_import (test.test_warnings.CWarnTests.test_stacklevel_import) ... ok
+test_warn_explicit_non_ascii_filename (test.test_warnings.CWarnTests.test_warn_explicit_non_ascii_filename) ... ok
+test_warn_explicit_type_errors (test.test_warnings.CWarnTests.test_warn_explicit_type_errors) ... ok
+test_warn_nonstandard_types (test.test_warnings.CWarnTests.test_warn_nonstandard_types) ... ok
+test_warning_classes (test.test_warnings.CWarnTests.test_warning_classes) ... ok
+test_formatwarning (test.test_warnings.CWarningsDisplayTests.test_formatwarning) ... ok
+test_formatwarning_override (test.test_warnings.CWarningsDisplayTests.test_formatwarning_override) ... ok
+test_showwarning (test.test_warnings.CWarningsDisplayTests.test_showwarning) ... ok
+test_category (test.test_warnings.DeprecatedTests.test_category) ... ok
+test_class (test.test_warnings.DeprecatedTests.test_class) ... ok
+test_class_with_inherited_new (test.test_warnings.DeprecatedTests.test_class_with_inherited_new) ... ok
+test_class_with_init (test.test_warnings.DeprecatedTests.test_class_with_init) ... ok
+test_class_with_new (test.test_warnings.DeprecatedTests.test_class_with_new) ... ok
+test_class_with_new_but_no_init (test.test_warnings.DeprecatedTests.test_class_with_new_but_no_init) ... ok
+test_do_not_shadow_user_arguments (test.test_warnings.DeprecatedTests.test_do_not_shadow_user_arguments) ... ok
+test_dunder_deprecated (test.test_warnings.DeprecatedTests.test_dunder_deprecated) ... ok
+test_existing_init_subclass (test.test_warnings.DeprecatedTests.test_existing_init_subclass) ... ok
+test_existing_init_subclass_in_base (test.test_warnings.DeprecatedTests.test_existing_init_subclass_in_base) ... ok
+test_existing_init_subclass_in_sibling_base (test.test_warnings.DeprecatedTests.test_existing_init_subclass_in_sibling_base) ... ok
+test_function (test.test_warnings.DeprecatedTests.test_function) ... ok
+test_init_subclass_has_correct_cls (test.test_warnings.DeprecatedTests.test_init_subclass_has_correct_cls) ... ok
+test_init_subclass_with_explicit_classmethod (test.test_warnings.DeprecatedTests.test_init_subclass_with_explicit_classmethod) ... ok
+test_inspect (test.test_warnings.DeprecatedTests.test_inspect) ... ok
+test_inspect_class_signature (test.test_warnings.DeprecatedTests.test_inspect_class_signature) ... ok
+test_method (test.test_warnings.DeprecatedTests.test_method) ... ok
+test_mixin_class (test.test_warnings.DeprecatedTests.test_mixin_class) ... ok
+test_module_all_attribute (test.test_warnings.DeprecatedTests.test_module_all_attribute) ... ok
+test_no_retained_references_to_wrapper_instance (test.test_warnings.DeprecatedTests.test_no_retained_references_to_wrapper_instance) ... ok
+test_only_strings_allowed (test.test_warnings.DeprecatedTests.test_only_strings_allowed) ... ok
+test_property (test.test_warnings.DeprecatedTests.test_property) ... ok
+test_turn_off_warnings (test.test_warnings.DeprecatedTests.test_turn_off_warnings) ... ok
+test_finalization (test.test_warnings.FinalizationTest.test_finalization) ... ok
+test_late_resource_warning (test.test_warnings.FinalizationTest.test_late_resource_warning) ... ok
+test_fork_current_thread_holds_lock (test.test_warnings.LocksTest.test_fork_current_thread_holds_lock) ... ok
+test_fork_other_thread_holds_lock (test.test_warnings.LocksTest.test_fork_other_thread_holds_lock) ... ok
+test_release_lock_no_lock (test.test_warnings.LocksTest.test_release_lock_no_lock) ... ok
+test_async_context (test.test_warnings.PyAsyncTests.test_async_context) ... ok
+test_async_task_inherit (test.test_warnings.PyAsyncTests.test_async_task_inherit)
+Check that a new asyncio task inherits warnings context from the ... ok
+test_catch_warnings_defaults (test.test_warnings.PyCatchWarningTests.test_catch_warnings_defaults) ... ok
+test_catch_warnings_recording (test.test_warnings.PyCatchWarningTests.test_catch_warnings_recording) ... ok
+test_catch_warnings_reentry_guard (test.test_warnings.PyCatchWarningTests.test_catch_warnings_reentry_guard) ... ok
+test_catch_warnings_restore (test.test_warnings.PyCatchWarningTests.test_catch_warnings_restore) ... ok
+test_check_warnings (test.test_warnings.PyCatchWarningTests.test_check_warnings) ... ok
+test_record_override_showwarning_before (test.test_warnings.PyCatchWarningTests.test_record_override_showwarning_before) ... ok
+test_record_override_showwarning_inside (test.test_warnings.PyCatchWarningTests.test_record_override_showwarning_inside) ... ok
+test_conflicting_envvar_and_command_line (test.test_warnings.PyEnvironmentVariableTests.test_conflicting_envvar_and_command_line) ... ok
+test_default_filter_configuration (test.test_warnings.PyEnvironmentVariableTests.test_default_filter_configuration) ... ok
+test_always_and_all (test.test_warnings.PyFilterTests.test_always_and_all) ... ok
+test_always_and_all_after_default (test.test_warnings.PyFilterTests.test_always_and_all_after_default) ... ok
+test_append_duplicate (test.test_warnings.PyFilterTests.test_append_duplicate) ... ok
+test_argument_validation (test.test_warnings.PyFilterTests.test_argument_validation) ... ok
+test_catchwarnings_logging (test.test_warnings.PyFilterTests.test_catchwarnings_logging) ... ok
+test_catchwarnings_with_showwarning (test.test_warnings.PyFilterTests.test_catchwarnings_with_showwarning) ... ok
+test_catchwarnings_with_simplefilter_error (test.test_warnings.PyFilterTests.test_catchwarnings_with_simplefilter_error) ... ok
+test_catchwarnings_with_simplefilter_ignore (test.test_warnings.PyFilterTests.test_catchwarnings_with_simplefilter_ignore) ... ok
+test_default (test.test_warnings.PyFilterTests.test_default) ... ok
+test_error (test.test_warnings.PyFilterTests.test_error) ... ok
+test_error_after_default (test.test_warnings.PyFilterTests.test_error_after_default) ... ok
+test_filter_module (test.test_warnings.PyFilterTests.test_filter_module) ... ok
+test_filterwarnings (test.test_warnings.PyFilterTests.test_filterwarnings) ... ok
+test_filterwarnings_duplicate_filters (test.test_warnings.PyFilterTests.test_filterwarnings_duplicate_filters) ... ok
+test_ignore (test.test_warnings.PyFilterTests.test_ignore) ... ok
+test_ignore_after_default (test.test_warnings.PyFilterTests.test_ignore_after_default) ... ok
+test_inheritance (test.test_warnings.PyFilterTests.test_inheritance) ... ok
+test_message_matching (test.test_warnings.PyFilterTests.test_message_matching) ... ok
+test_module (test.test_warnings.PyFilterTests.test_module) ... ok
+test_module_globals (test.test_warnings.PyFilterTests.test_module_globals) ... ok
+test_mutate_filter_list (test.test_warnings.PyFilterTests.test_mutate_filter_list) ... ok
+test_once (test.test_warnings.PyFilterTests.test_once) ... ok
+test_ordering (test.test_warnings.PyFilterTests.test_ordering) ... ok
+test_simplefilter_duplicate_filters (test.test_warnings.PyFilterTests.test_simplefilter_duplicate_filters) ... ok
+test_module_all_attribute (test.test_warnings.PyPublicAPITests.test_module_all_attribute) ... ok
+test_lock_not_held_while_showing (test.test_warnings.PyThreadTests.test_lock_not_held_while_showing) ... ok
+test_threaded_context (test.test_warnings.PyThreadTests.test_threaded_context) ... ok
+test_import_from_module (test.test_warnings.PyWCmdLineTests.test_import_from_module) ... ok
+test_improper_input (test.test_warnings.PyWCmdLineTests.test_improper_input) ... ok
+test_improper_option (test.test_warnings.PyWCmdLineTests.test_improper_option) ... ok
+test_message (test.test_warnings.PyWCmdLineTests.test_message) ... ok
+test_module (test.test_warnings.PyWCmdLineTests.test_module) ... ok
+test_warnings_bootstrap (test.test_warnings.PyWCmdLineTests.test_warnings_bootstrap) ... ok
+test_command (test.test_warnings.PyWarnExplicitMainTests.test_command) ... ok
+test_module (test.test_warnings.PyWarnExplicitMainTests.test_module) ... ok
+test_script (test.test_warnings.PyWarnExplicitMainTests.test_script) ... ok
+test_source_line (test.test_warnings.PyWarnExplicitSourceTests.test_source_line) ... ok
+test_source_line_out_of_range (test.test_warnings.PyWarnExplicitSourceTests.test_source_line_out_of_range) ... ok
+test_bad_str (test.test_warnings.PyWarnTests.test_bad_str) ... ok
+test_exec_filename_module (test.test_warnings.PyWarnTests.test_exec_filename_module) ... ok
+test_filename_module (test.test_warnings.PyWarnTests.test_filename_module) ... ok
+test_gh86298_loader_and_spec_loader_disagree (test.test_warnings.PyWarnTests.test_gh86298_loader_and_spec_loader_disagree) ... ok
+test_gh86298_loader_is_none_and_no_spec (test.test_warnings.PyWarnTests.test_gh86298_loader_is_none_and_no_spec) ... ok
+test_gh86298_loader_is_none_and_spec_is_none (test.test_warnings.PyWarnTests.test_gh86298_loader_is_none_and_spec_is_none) ... ok
+test_gh86298_loader_is_none_and_spec_loader_is_none (test.test_warnings.PyWarnTests.test_gh86298_loader_is_none_and_spec_loader_is_none) ... ok
+test_gh86298_no_loader_and_no_spec (test.test_warnings.PyWarnTests.test_gh86298_no_loader_and_no_spec) ... ok
+test_gh86298_no_loader_and_no_spec_loader (test.test_warnings.PyWarnTests.test_gh86298_no_loader_and_no_spec_loader) ... ok
+test_gh86298_no_loader_and_spec_is_none (test.test_warnings.PyWarnTests.test_gh86298_no_loader_and_spec_is_none) ... ok
+test_gh86298_no_loader_with_spec_loader_okay (test.test_warnings.PyWarnTests.test_gh86298_no_loader_with_spec_loader_okay) ... ok
+test_gh86298_no_spec (test.test_warnings.PyWarnTests.test_gh86298_no_spec) ... ok
+test_gh86298_no_spec_loader (test.test_warnings.PyWarnTests.test_gh86298_no_spec_loader) ... ok
+test_gh86298_spec_is_none (test.test_warnings.PyWarnTests.test_gh86298_spec_is_none) ... ok
+test_message (test.test_warnings.PyWarnTests.test_message) ... ok
+test_pure_python (test.test_warnings.PyWarnTests.test_pure_python) ... ok
+test_skip_file_prefixes (test.test_warnings.PyWarnTests.test_skip_file_prefixes) ... ok
+test_skip_file_prefixes_empty_tuple_subclass (test.test_warnings.PyWarnTests.test_skip_file_prefixes_empty_tuple_subclass) ... ok
+test_skip_file_prefixes_file_path (test.test_warnings.PyWarnTests.test_skip_file_prefixes_file_path) ... ok
+test_skip_file_prefixes_type_errors (test.test_warnings.PyWarnTests.test_skip_file_prefixes_type_errors) ... ok
+test_stacklevel (test.test_warnings.PyWarnTests.test_stacklevel) ... ok
+test_stacklevel_import (test.test_warnings.PyWarnTests.test_stacklevel_import) ... ok
+test_warn_explicit_non_ascii_filename (test.test_warnings.PyWarnTests.test_warn_explicit_non_ascii_filename) ... ok
+test_warn_explicit_type_errors (test.test_warnings.PyWarnTests.test_warn_explicit_type_errors) ... ok
+test_warn_nonstandard_types (test.test_warnings.PyWarnTests.test_warn_nonstandard_types) ... ok
+test_warning_classes (test.test_warnings.PyWarnTests.test_warning_classes) ... ok
+test_formatwarning (test.test_warnings.PyWarningsDisplayTests.test_formatwarning) ... ok
+test_formatwarning_override (test.test_warnings.PyWarningsDisplayTests.test_formatwarning_override) ... ok
+test_showwarning (test.test_warnings.PyWarningsDisplayTests.test_showwarning) ... ok
+test_tracemalloc (test.test_warnings.PyWarningsDisplayTests.test_tracemalloc) ... ok
+test_comma_separated_warnings (test.test_warnings.WarnOptionsTests.test_comma_separated_warnings) ... ok
+test_envvar_and_command_line (test.test_warnings.WarnOptionsTests.test_envvar_and_command_line) ... ok
+test_nonascii (test.test_warnings.WarnOptionsTests.test_nonascii) ... ok
+test_single_warning (test.test_warnings.WarnOptionsTests.test_single_warning) ... ok
+test_RuntimeError (test.test_warnings._DeprecatedTest.test_RuntimeError) ... ok
+test_warning (test.test_warnings._DeprecatedTest.test_warning) ... ok
+test_default_action (test.test_warnings._WarningsTests.test_default_action) ... ok
+test_filename_none (test.test_warnings._WarningsTests.test_filename_none) ... ok
+test_filter (test.test_warnings._WarningsTests.test_filter) ... ok
+test_issue31285 (test.test_warnings._WarningsTests.test_issue31285) ... ok
+test_issue31411 (test.test_warnings._WarningsTests.test_issue31411) ... ok
+test_issue31416 (test.test_warnings._WarningsTests.test_issue31416) ... ok
+test_issue31566 (test.test_warnings._WarningsTests.test_issue31566) ... ok
+test_onceregistry (test.test_warnings._WarningsTests.test_onceregistry) ... ok
+test_show_warning_output (test.test_warnings._WarningsTests.test_show_warning_output) ... ok
+test_showwarning_missing (test.test_warnings._WarningsTests.test_showwarning_missing) ... ok
+test_showwarning_not_callable (test.test_warnings._WarningsTests.test_showwarning_not_callable) ... ok
+test_showwarnmsg_missing (test.test_warnings._WarningsTests.test_showwarnmsg_missing) ... ok
+test_stderr_none (test.test_warnings._WarningsTests.test_stderr_none) ... ok
+
+----------------------------------------------------------------------
+Ran 203 tests in 0.976s
+
+OK
+
+== Tests result: FAILURE ==
+
+2 tests failed:
+    test_urllib2_localnet test_zipfile
+
+1 test OK.
+
+Total duration: 9.5 sec
+Total tests: run=832 skipped=6
+Total test files: run=3/3 failed=2
+Result: FAILURE

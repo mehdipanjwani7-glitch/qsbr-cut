@@ -1,0 +1,8 @@
+{
+  "original_exit_code": 120,
+  "original_completed_or_skipped_files": 416,
+  "remaining_files": 148,
+  "total_selected": 564,
+  "reason": "Full run stopped at test_regrtest worker/stdout creation as host disk space exhausted; not a complete pass.",
+  "retry": "Remaining names selected from original default list minus passed/skipped names; one worker to reduce temporary resource demand."
+}

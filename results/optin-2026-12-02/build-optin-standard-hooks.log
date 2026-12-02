@@ -1,0 +1,38 @@
+Run Ruff (lint) on Platforms/Apple/..................(no files to check)Skipped
+Run Ruff (lint) on Doc/..............................(no files to check)Skipped
+Run Ruff (lint) on Lib/..............................(no files to check)Skipped
+Run Ruff (lint) on Lib/test/.............................................Passed
+Run Ruff (lint) on Platforms/WASI/...................(no files to check)Skipped
+Run Ruff (lint) on Tools/............................(no files to check)Skipped
+Run Ruff (lint) on Tools/build/......................(no files to check)Skipped
+Run Ruff (lint) on Tools/i18n/.......................(no files to check)Skipped
+Run Ruff (lint) on Argument Clinic...................(no files to check)Skipped
+Run Ruff (lint) on Tools/peg_generator/..............(no files to check)Skipped
+Run Ruff (lint) on Tools/wasm/.......................(no files to check)Skipped
+Run Ruff (format) on Platforms/Apple/................(no files to check)Skipped
+Run Ruff (format) on Doc/............................(no files to check)Skipped
+Run Ruff (format) on Platforms/WASI/.................(no files to check)Skipped
+Run Ruff (format) on Tools/build/check_warnings.py...(no files to check)Skipped
+Run Ruff (format) on Tools/wasm/.....................(no files to check)Skipped
+Run Black on Tools/jit/..............................(no files to check)Skipped
+Tabs remover.............................................................Passed
+check for case conflicts.................................................Passed
+check for merge conflicts................................................Passed
+check toml...........................................(no files to check)Skipped
+check yaml...........................................(no files to check)Skipped
+fix end of files.........................................................Passed
+fix end of files.....................................(no files to check)Skipped
+mixed line ending........................................................Passed
+trim trailing whitespace.................................................Passed
+trim trailing whitespace.............................(no files to check)Skipped
+Validate Dependabot Config (v2)......................(no files to check)Skipped
+Validate GitHub Workflows............................(no files to check)Skipped
+Validate ReadTheDocs Config..........................(no files to check)Skipped
+Lint GitHub Actions workflow files...................(no files to check)Skipped
+zizmor...............................................(no files to check)Skipped
+Sphinx Lint..............................................................Passed
+Check C API news entries.............................(no files to check)Skipped
+Check Core and Builtins news entries.................(no files to check)Skipped
+Check C API macros start with Py.....................(no files to check)Skipped
+Check hooks apply....................................(no files to check)Skipped
+Check useless excludes...............................(no files to check)Skipped

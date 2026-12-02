@@ -1,0 +1,40 @@
+test_acyclic_graph_needs_no_poll (test_cut.KernelTests.test_acyclic_graph_needs_no_poll) ... ok
+test_invalid_graphs_rejected (test_cut.KernelTests.test_invalid_graphs_rejected) ... ok
+test_no_poll_and_forged_poll (test_cut.KernelTests.test_no_poll_and_forged_poll) ... ok
+test_nullable_acquisition_loop (test_cut.KernelTests.test_nullable_acquisition_loop) ... ok
+test_solver_matches_exhaustive_cycle_cut (test_cut.KernelTests.test_solver_matches_exhaustive_cycle_cut) ... ok
+test_unreachable_cycle_does_not_create_a_poll_requirement (test_cut.KernelTests.test_unreachable_cycle_does_not_create_a_poll_requirement) ... ok
+test_acquisition_arguments_require_live_references (test_cut.SourceTests.test_acquisition_arguments_require_live_references) ... ok
+test_continue_keeps_progress_and_ownership (test_cut.SourceTests.test_continue_keeps_progress_and_ownership) ... ok
+test_counter_write_uses_separate_budget (test_cut.SourceTests.test_counter_write_uses_separate_budget) ... ok
+test_nested_loops_cannot_reset_the_reporting_budget (test_cut.SourceTests.test_nested_loops_cannot_reset_the_reporting_budget) ... ok
+test_nonlocal_counter_is_not_assumed_immune_to_callbacks (test_cut.SourceTests.test_nonlocal_counter_is_not_assumed_immune_to_callbacks) ... ok
+test_ownership_effects_cannot_hide_in_unmodeled_expressions (test_cut.SourceTests.test_ownership_effects_cannot_hide_in_unmodeled_expressions) ... ok
+test_safe_loop_and_counter_reuse (test_cut.SourceTests.test_safe_loop_and_counter_reuse) ... ok
+test_scalar_pointer_parameters_are_not_scalar_indices (test_cut.SourceTests.test_scalar_pointer_parameters_are_not_scalar_indices) ... ok
+test_single_inner_point_cannot_reuse_a_restarted_index (test_cut.SourceTests.test_single_inner_point_cannot_reuse_a_restarted_index) ... ok
+test_tuple_receiver_contract_does_not_cover_other_object_parameters (test_cut.SourceTests.test_tuple_receiver_contract_does_not_cover_other_object_parameters) ... ok
+test_unknown_object_arguments_are_not_treated_as_live_parameters (test_cut.SourceTests.test_unknown_object_arguments_are_not_treated_as_live_parameters) ... ok
+test_unsafe_variants_rejected (test_cut.SourceTests.test_unsafe_variants_rejected) ... ok
+test_a_better_frontier_cannot_be_forged_in_a_report (test_frontier.FrontierTests.test_a_better_frontier_cannot_be_forged_in_a_report) ... ok
+test_budgets_fail_closed (test_frontier.FrontierTests.test_budgets_fail_closed) ... ok
+test_contains_reports_only_on_the_continuing_path (test_frontier.FrontierTests.test_contains_reports_only_on_the_continuing_path) ... ok
+test_identity_continue_still_has_progress (test_frontier.FrontierTests.test_identity_continue_still_has_progress) ... ok
+test_single_line_if_has_no_unguarded_insertion (test_frontier.FrontierTests.test_single_line_if_has_no_unguarded_insertion) ... ok
+test_callback_can_reset_a_nonlocal_index (test_frontier_native.NativeEmissionTests.test_callback_can_reset_a_nonlocal_index) ... ok
+test_real_early_returns_and_interval_boundaries (test_frontier_native.NativeEmissionTests.test_real_early_returns_and_interval_boundaries) ... ok
+test_real_restarted_inner_index (test_frontier_native.NativeEmissionTests.test_real_restarted_inner_index) ... ok
+test_complete_controlled_matrix_passes (test_matrix.MatrixQualificationTests.test_complete_controlled_matrix_passes) ... ok
+test_excessive_slowdown_fails (test_matrix.MatrixQualificationTests.test_excessive_slowdown_fails) ... ok
+test_invalid_evidence_is_rejected (test_matrix.MatrixQualificationTests.test_invalid_evidence_is_rejected) ... ok
+test_membership_only_scope_is_explicit_and_complete (test_matrix.MatrixQualificationTests.test_membership_only_scope_is_explicit_and_complete) ... ok
+test_missing_build_settings_cannot_hide_a_configuration_mismatch (test_matrix.MatrixQualificationTests.test_missing_build_settings_cannot_hide_a_configuration_mismatch) ... ok
+test_no_memory_improvement_fails (test_matrix.MatrixQualificationTests.test_no_memory_improvement_fails) ... ok
+test_operation_scope_cannot_silently_drop_arbitrary_paths (test_matrix.MatrixQualificationTests.test_operation_scope_cannot_silently_drop_arbitrary_paths) ... ok
+test_runner_does_not_succeed_with_incomplete_overlap (test_matrix.MatrixQualificationTests.test_runner_does_not_succeed_with_incomplete_overlap) ... ok
+test_runner_preserves_timeout_and_malformed_output (test_matrix.MatrixQualificationTests.test_runner_preserves_timeout_and_malformed_output) ... ok
+
+----------------------------------------------------------------------
+Ran 35 tests in 1.057s
+
+OK

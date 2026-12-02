@@ -1,0 +1,2395 @@
+{
+  "qualification": {
+    "status": "passed"
+  },
+  "protocol": {
+    "trials": 5,
+    "operations": [
+      "contains"
+    ],
+    "memory": "Fixed 64 MiB total array payload, two workers, 8M-element scan; both workers must complete within scan",
+    "performance": "Five measured scans after three warmups per fresh process, 256 and 1M elements",
+    "order": "Baseline first on even trials; patched first on odd trials",
+    "predeclared_maximum_large_scan_slowdown_percent": 10,
+    "predeclared_minimum_incremental_memory_reduction_percent": 50,
+    "gate_scope": "Local experiment criteria, not upstream acceptance criteria",
+    "interpretation": "Local build and machine only; no enterprise or wall-time/RSS bound"
+  },
+  "machine": "macOS-27.0.1-arm64-arm-64bit",
+  "samples": [
+    {
+      "trial": 0,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "list",
+        "operation": "contains",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no'",
+        "CC": "gcc",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "before_peak_mib": 83.625,
+        "peak_mib": 180.515625,
+        "incremental_peak_mib": 96.890625,
+        "scan_seconds": 0.07091825,
+        "scan_began_ns": 65687978354875,
+        "scan_finished_ns": 65688049273125,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 65687978374708,
+            "finished_ns": 65687994668458,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 65687978395333,
+            "finished_ns": 65687995874708,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 0,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "list",
+        "operation": "contains",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/experiment/qsbr-bytecode-optin-dirty:ce50df4, Dec  2 2026, 07:25:13) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no'",
+        "CC": "gcc",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "before_peak_mib": 83.125,
+        "peak_mib": 89.234375,
+        "incremental_peak_mib": 6.109375,
+        "scan_seconds": 0.072461709,
+        "scan_began_ns": 65688122078291,
+        "scan_finished_ns": 65688194540000,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 65688122089625,
+            "finished_ns": 65688129913666,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 65688122134666,
+            "finished_ns": 65688130061916,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 0,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "contains",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no'",
+        "CC": "gcc",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          2.75e-06,
+          2.625e-06,
+          2.417e-06,
+          2.292e-06,
+          2.291e-06
+        ],
+        "median_seconds": 2.417e-06
+      }
+    },
+    {
+      "trial": 0,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "contains",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/experiment/qsbr-bytecode-optin-dirty:ce50df4, Dec  2 2026, 07:25:13) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no'",
+        "CC": "gcc",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          2.708e-06,
+          2.667e-06,
+          2.417e-06,
+          2.333e-06,
+          2.375e-06
+        ],
+        "median_seconds": 2.417e-06
+      }
+    },
+    {
+      "trial": 0,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "contains",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no'",
+        "CC": "gcc",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          0.008680708,
+          0.008680625,
+          0.008752791,
+          0.008727667,
+          0.008765
+        ],
+        "median_seconds": 0.008727667
+      }
+    },
+    {
+      "trial": 0,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "contains",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/experiment/qsbr-bytecode-optin-dirty:ce50df4, Dec  2 2026, 07:25:13) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no'",
+        "CC": "gcc",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          0.009296291,
+          0.009080875,
+          0.009004375,
+          0.00902575,
+          0.00902475
+        ],
+        "median_seconds": 0.00902575
+      }
+    },
+    {
+      "trial": 0,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no'",
+        "CC": "gcc",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "before_peak_mib": 81.625,
+        "peak_mib": 178.515625,
+        "incremental_peak_mib": 96.890625,
+        "scan_seconds": 0.057107542,
+        "scan_began_ns": 65688528457416,
+        "scan_finished_ns": 65688585564958,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 65688528475416,
+            "finished_ns": 65688542022833,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 65688528502125,
+            "finished_ns": 65688544008458,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 0,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/experiment/qsbr-bytecode-optin-dirty:ce50df4, Dec  2 2026, 07:25:13) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no'",
+        "CC": "gcc",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "before_peak_mib": 81.65625,
+        "peak_mib": 87.75,
+        "incremental_peak_mib": 6.09375,
+        "scan_seconds": 0.059475792,
+        "scan_began_ns": 65688637244291,
+        "scan_finished_ns": 65688696720083,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 65688637260500,
+            "finished_ns": 65688645377208,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 65688637287458,
+            "finished_ns": 65688645382875,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 0,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no'",
+        "CC": "gcc",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          2.292e-06,
+          2.333e-06,
+          1.958e-06,
+          2e-06,
+          1.916e-06
+        ],
+        "median_seconds": 2e-06
+      }
+    },
+    {
+      "trial": 0,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/experiment/qsbr-bytecode-optin-dirty:ce50df4, Dec  2 2026, 07:25:13) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no'",
+        "CC": "gcc",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          2.375e-06,
+          2.459e-06,
+          2.209e-06,
+          2e-06,
+          2e-06
+        ],
+        "median_seconds": 2.209e-06
+      }
+    },
+    {
+      "trial": 0,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no'",
+        "CC": "gcc",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          0.007098708,
+          0.007114709,
+          0.007103083,
+          0.007087167,
+          0.007048208
+        ],
+        "median_seconds": 0.007098708
+      }
+    },
+    {
+      "trial": 0,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/experiment/qsbr-bytecode-optin-dirty:ce50df4, Dec  2 2026, 07:25:13) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no'",
+        "CC": "gcc",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          0.0076885,
+          0.007717375,
+          0.007745041,
+          0.007542666,
+          0.0073415
+        ],
+        "median_seconds": 0.0076885
+      }
+    },
+    {
+      "trial": 1,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "list",
+        "operation": "contains",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/experiment/qsbr-bytecode-optin-dirty:ce50df4, Dec  2 2026, 07:25:13) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no'",
+        "CC": "gcc",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "before_peak_mib": 81.71875,
+        "peak_mib": 87.828125,
+        "incremental_peak_mib": 6.109375,
+        "scan_seconds": 0.074651792,
+        "scan_began_ns": 65689014532291,
+        "scan_finished_ns": 65689089184083,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 65689014587916,
+            "finished_ns": 65689022378583,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 65689014558916,
+            "finished_ns": 65689022401416,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 1,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "list",
+        "operation": "contains",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no'",
+        "CC": "gcc",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "before_peak_mib": 81.703125,
+        "peak_mib": 178.59375,
+        "incremental_peak_mib": 96.890625,
+        "scan_seconds": 0.070472333,
+        "scan_began_ns": 65689146178250,
+        "scan_finished_ns": 65689216650583,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 65689146237083,
+            "finished_ns": 65689160605916,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 65689146223375,
+            "finished_ns": 65689161929666,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 1,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "contains",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/experiment/qsbr-bytecode-optin-dirty:ce50df4, Dec  2 2026, 07:25:13) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no'",
+        "CC": "gcc",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          2.75e-06,
+          2.833e-06,
+          2.584e-06,
+          2.541e-06,
+          2.541e-06
+        ],
+        "median_seconds": 2.584e-06
+      }
+    },
+    {
+      "trial": 1,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "contains",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no'",
+        "CC": "gcc",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          2.75e-06,
+          2.667e-06,
+          2.417e-06,
+          2.333e-06,
+          2.375e-06
+        ],
+        "median_seconds": 2.417e-06
+      }
+    },
+    {
+      "trial": 1,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "contains",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/experiment/qsbr-bytecode-optin-dirty:ce50df4, Dec  2 2026, 07:25:13) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no'",
+        "CC": "gcc",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          0.008971875,
+          0.008956125,
+          0.009042834,
+          0.009010375,
+          0.009003375
+        ],
+        "median_seconds": 0.009003375
+      }
+    },
+    {
+      "trial": 1,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "contains",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no'",
+        "CC": "gcc",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          0.008677916,
+          0.008678291,
+          0.008703917,
+          0.008688333,
+          0.008684167
+        ],
+        "median_seconds": 0.008684167
+      }
+    },
+    {
+      "trial": 1,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/experiment/qsbr-bytecode-optin-dirty:ce50df4, Dec  2 2026, 07:25:13) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no'",
+        "CC": "gcc",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "before_peak_mib": 81.78125,
+        "peak_mib": 87.875,
+        "incremental_peak_mib": 6.09375,
+        "scan_seconds": 0.059124916,
+        "scan_began_ns": 65689551579250,
+        "scan_finished_ns": 65689610704166,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 65689551597166,
+            "finished_ns": 65689559663666,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 65689551622208,
+            "finished_ns": 65689559737500,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 1,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no'",
+        "CC": "gcc",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "before_peak_mib": 81.59375,
+        "peak_mib": 178.46875,
+        "incremental_peak_mib": 96.875,
+        "scan_seconds": 0.05719325,
+        "scan_began_ns": 65689660956208,
+        "scan_finished_ns": 65689718149458,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 65689661004125,
+            "finished_ns": 65689674108333,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 65689661014291,
+            "finished_ns": 65689676482708,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 1,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/experiment/qsbr-bytecode-optin-dirty:ce50df4, Dec  2 2026, 07:25:13) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no'",
+        "CC": "gcc",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          2.291e-06,
+          2.292e-06,
+          2.125e-06,
+          2e-06,
+          2e-06
+        ],
+        "median_seconds": 2.125e-06
+      }
+    },
+    {
+      "trial": 1,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no'",
+        "CC": "gcc",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          2.25e-06,
+          2.25e-06,
+          2e-06,
+          1.916e-06,
+          1.917e-06
+        ],
+        "median_seconds": 2e-06
+      }
+    },
+    {
+      "trial": 1,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/experiment/qsbr-bytecode-optin-dirty:ce50df4, Dec  2 2026, 07:25:13) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no'",
+        "CC": "gcc",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          0.007327542,
+          0.007330916,
+          0.007327375,
+          0.007372375,
+          0.007332
+        ],
+        "median_seconds": 0.007330916
+      }
+    },
+    {
+      "trial": 1,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no'",
+        "CC": "gcc",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          0.007045666,
+          0.007049625,
+          0.007046542,
+          0.007044208,
+          0.007102125
+        ],
+        "median_seconds": 0.007046542
+      }
+    },
+    {
+      "trial": 2,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "list",
+        "operation": "contains",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no'",
+        "CC": "gcc",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "before_peak_mib": 81.765625,
+        "peak_mib": 178.640625,
+        "incremental_peak_mib": 96.875,
+        "scan_seconds": 0.069977417,
+        "scan_began_ns": 65690034571291,
+        "scan_finished_ns": 65690104548708,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 65690034593291,
+            "finished_ns": 65690049114500,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 65690034618041,
+            "finished_ns": 65690050321375,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 2,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "list",
+        "operation": "contains",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/experiment/qsbr-bytecode-optin-dirty:ce50df4, Dec  2 2026, 07:25:13) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no'",
+        "CC": "gcc",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "before_peak_mib": 81.609375,
+        "peak_mib": 87.703125,
+        "incremental_peak_mib": 6.09375,
+        "scan_seconds": 0.072501833,
+        "scan_began_ns": 65690163430750,
+        "scan_finished_ns": 65690235932583,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 65690163474916,
+            "finished_ns": 65690171225416,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 65690163448333,
+            "finished_ns": 65690171536750,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 2,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "contains",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no'",
+        "CC": "gcc",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          2.625e-06,
+          2.667e-06,
+          2.375e-06,
+          2.334e-06,
+          2.333e-06
+        ],
+        "median_seconds": 2.375e-06
+      }
+    },
+    {
+      "trial": 2,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "contains",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/experiment/qsbr-bytecode-optin-dirty:ce50df4, Dec  2 2026, 07:25:13) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no'",
+        "CC": "gcc",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          2.666e-06,
+          2.708e-06,
+          2.459e-06,
+          2.416e-06,
+          2.375e-06
+        ],
+        "median_seconds": 2.459e-06
+      }
+    },
+    {
+      "trial": 2,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "contains",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no'",
+        "CC": "gcc",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          0.008678208,
+          0.008718834,
+          0.008698375,
+          0.008687583,
+          0.008686
+        ],
+        "median_seconds": 0.008687583
+      }
+    },
+    {
+      "trial": 2,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "contains",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/experiment/qsbr-bytecode-optin-dirty:ce50df4, Dec  2 2026, 07:25:13) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no'",
+        "CC": "gcc",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          0.009002959,
+          0.009026792,
+          0.008881916,
+          0.008875583,
+          0.0088435
+        ],
+        "median_seconds": 0.008881916
+      }
+    },
+    {
+      "trial": 2,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no'",
+        "CC": "gcc",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "before_peak_mib": 81.703125,
+        "peak_mib": 178.59375,
+        "incremental_peak_mib": 96.890625,
+        "scan_seconds": 0.05723475,
+        "scan_began_ns": 65690570226875,
+        "scan_finished_ns": 65690627461625,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 65690570279250,
+            "finished_ns": 65690584756458,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 65690570244958,
+            "finished_ns": 65690585832625,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 2,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/experiment/qsbr-bytecode-optin-dirty:ce50df4, Dec  2 2026, 07:25:13) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no'",
+        "CC": "gcc",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "before_peak_mib": 81.625,
+        "peak_mib": 87.71875,
+        "incremental_peak_mib": 6.09375,
+        "scan_seconds": 0.059220167,
+        "scan_began_ns": 65690680076583,
+        "scan_finished_ns": 65690739296750,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 65690680126208,
+            "finished_ns": 65690688448500,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 65690680123166,
+            "finished_ns": 65690688486083,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 2,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no'",
+        "CC": "gcc",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          2.25e-06,
+          2.25e-06,
+          1.958e-06,
+          1.917e-06,
+          1.958e-06
+        ],
+        "median_seconds": 1.958e-06
+      }
+    },
+    {
+      "trial": 2,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/experiment/qsbr-bytecode-optin-dirty:ce50df4, Dec  2 2026, 07:25:13) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no'",
+        "CC": "gcc",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          2.25e-06,
+          2.292e-06,
+          2e-06,
+          2e-06,
+          1.959e-06
+        ],
+        "median_seconds": 2e-06
+      }
+    },
+    {
+      "trial": 2,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no'",
+        "CC": "gcc",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          0.007045833,
+          0.007094709,
+          0.007052833,
+          0.007083959,
+          0.007051375
+        ],
+        "median_seconds": 0.007052833
+      }
+    },
+    {
+      "trial": 2,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/experiment/qsbr-bytecode-optin-dirty:ce50df4, Dec  2 2026, 07:25:13) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no'",
+        "CC": "gcc",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          0.007328459,
+          0.007333625,
+          0.007350042,
+          0.007333708,
+          0.007337375
+        ],
+        "median_seconds": 0.007333708
+      }
+    },
+    {
+      "trial": 3,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "list",
+        "operation": "contains",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/experiment/qsbr-bytecode-optin-dirty:ce50df4, Dec  2 2026, 07:25:13) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no'",
+        "CC": "gcc",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "before_peak_mib": 81.625,
+        "peak_mib": 87.734375,
+        "incremental_peak_mib": 6.109375,
+        "scan_seconds": 0.072537833,
+        "scan_began_ns": 65691053998708,
+        "scan_finished_ns": 65691126536541,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 65691054017416,
+            "finished_ns": 65691061916583,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 65691054039000,
+            "finished_ns": 65691062019166,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 3,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "list",
+        "operation": "contains",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no'",
+        "CC": "gcc",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "before_peak_mib": 81.609375,
+        "peak_mib": 178.5,
+        "incremental_peak_mib": 96.890625,
+        "scan_seconds": 0.07032325,
+        "scan_began_ns": 65691183917958,
+        "scan_finished_ns": 65691254241208,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 65691183978291,
+            "finished_ns": 65691197835166,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 65691183956625,
+            "finished_ns": 65691199631708,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 3,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "contains",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/experiment/qsbr-bytecode-optin-dirty:ce50df4, Dec  2 2026, 07:25:13) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no'",
+        "CC": "gcc",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          2.708e-06,
+          2.666e-06,
+          2.459e-06,
+          2.375e-06,
+          2.375e-06
+        ],
+        "median_seconds": 2.459e-06
+      }
+    },
+    {
+      "trial": 3,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "contains",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no'",
+        "CC": "gcc",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          2.791e-06,
+          2.666e-06,
+          2.375e-06,
+          2.334e-06,
+          2.333e-06
+        ],
+        "median_seconds": 2.375e-06
+      }
+    },
+    {
+      "trial": 3,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "contains",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/experiment/qsbr-bytecode-optin-dirty:ce50df4, Dec  2 2026, 07:25:13) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no'",
+        "CC": "gcc",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          0.008974625,
+          0.009016042,
+          0.009020042,
+          0.009010417,
+          0.009057958
+        ],
+        "median_seconds": 0.009016042
+      }
+    },
+    {
+      "trial": 3,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "contains",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no'",
+        "CC": "gcc",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          0.008696042,
+          0.008677875,
+          0.008694167,
+          0.008717,
+          0.008691708
+        ],
+        "median_seconds": 0.008694167
+      }
+    },
+    {
+      "trial": 3,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/experiment/qsbr-bytecode-optin-dirty:ce50df4, Dec  2 2026, 07:25:13) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no'",
+        "CC": "gcc",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "before_peak_mib": 81.609375,
+        "peak_mib": 87.71875,
+        "incremental_peak_mib": 6.109375,
+        "scan_seconds": 0.059178959,
+        "scan_began_ns": 65691590324041,
+        "scan_finished_ns": 65691649503000,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 65691590383333,
+            "finished_ns": 65691598294583,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 65691590374875,
+            "finished_ns": 65691598357458,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 3,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no'",
+        "CC": "gcc",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "before_peak_mib": 81.625,
+        "peak_mib": 178.5,
+        "incremental_peak_mib": 96.875,
+        "scan_seconds": 0.057345625,
+        "scan_began_ns": 65691699939000,
+        "scan_finished_ns": 65691757284625,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 65691699986833,
+            "finished_ns": 65691714958625,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 65691699983958,
+            "finished_ns": 65691715571416,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 3,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/experiment/qsbr-bytecode-optin-dirty:ce50df4, Dec  2 2026, 07:25:13) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no'",
+        "CC": "gcc",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          2.375e-06,
+          2.375e-06,
+          2.042e-06,
+          2e-06,
+          2e-06
+        ],
+        "median_seconds": 2.042e-06
+      }
+    },
+    {
+      "trial": 3,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no'",
+        "CC": "gcc",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          2.25e-06,
+          2.25e-06,
+          1.917e-06,
+          1.917e-06,
+          1.917e-06
+        ],
+        "median_seconds": 1.917e-06
+      }
+    },
+    {
+      "trial": 3,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/experiment/qsbr-bytecode-optin-dirty:ce50df4, Dec  2 2026, 07:25:13) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no'",
+        "CC": "gcc",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          0.007345208,
+          0.00734475,
+          0.007356584,
+          0.007338667,
+          0.00733025
+        ],
+        "median_seconds": 0.00734475
+      }
+    },
+    {
+      "trial": 3,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no'",
+        "CC": "gcc",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          0.007036583,
+          0.007037917,
+          0.007033083,
+          0.007034875,
+          0.007047125
+        ],
+        "median_seconds": 0.007036583
+      }
+    },
+    {
+      "trial": 4,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "list",
+        "operation": "contains",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no'",
+        "CC": "gcc",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "before_peak_mib": 81.6875,
+        "peak_mib": 178.5625,
+        "incremental_peak_mib": 96.875,
+        "scan_seconds": 0.070315167,
+        "scan_began_ns": 65692075076291,
+        "scan_finished_ns": 65692145391458,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 65692075126208,
+            "finished_ns": 65692089158833,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 65692075116750,
+            "finished_ns": 65692090726375,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 4,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "list",
+        "operation": "contains",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/experiment/qsbr-bytecode-optin-dirty:ce50df4, Dec  2 2026, 07:25:13) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no'",
+        "CC": "gcc",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "before_peak_mib": 81.6875,
+        "peak_mib": 87.703125,
+        "incremental_peak_mib": 6.015625,
+        "scan_seconds": 0.074126375,
+        "scan_began_ns": 65692204963708,
+        "scan_finished_ns": 65692279090083,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 65692204985125,
+            "finished_ns": 65692212873708,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 65692205004625,
+            "finished_ns": 65692212944708,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 4,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "contains",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no'",
+        "CC": "gcc",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          2.583e-06,
+          2.625e-06,
+          2.417e-06,
+          2.333e-06,
+          2.375e-06
+        ],
+        "median_seconds": 2.417e-06
+      }
+    },
+    {
+      "trial": 4,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "contains",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/experiment/qsbr-bytecode-optin-dirty:ce50df4, Dec  2 2026, 07:25:13) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no'",
+        "CC": "gcc",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          2.75e-06,
+          2.708e-06,
+          2.458e-06,
+          2.375e-06,
+          2.417e-06
+        ],
+        "median_seconds": 2.458e-06
+      }
+    },
+    {
+      "trial": 4,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "contains",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no'",
+        "CC": "gcc",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          0.008701625,
+          0.008715916,
+          0.008771458,
+          0.008687792,
+          0.008835625
+        ],
+        "median_seconds": 0.008715916
+      }
+    },
+    {
+      "trial": 4,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "list",
+        "operation": "contains",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/experiment/qsbr-bytecode-optin-dirty:ce50df4, Dec  2 2026, 07:25:13) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no'",
+        "CC": "gcc",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          0.008957458,
+          0.0090075,
+          0.009006958,
+          0.009007916,
+          0.009001208
+        ],
+        "median_seconds": 0.009006958
+      }
+    },
+    {
+      "trial": 4,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no'",
+        "CC": "gcc",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "before_peak_mib": 81.640625,
+        "peak_mib": 178.515625,
+        "incremental_peak_mib": 96.875,
+        "scan_seconds": 0.056966625,
+        "scan_began_ns": 65692615960666,
+        "scan_finished_ns": 65692672927291,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 65692616024708,
+            "finished_ns": 65692631249333,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 65692616018291,
+            "finished_ns": 65692631810875,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 4,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "memory",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 8000000,
+        "batch": 4096,
+        "rounds": 1024
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/experiment/qsbr-bytecode-optin-dirty:ce50df4, Dec  2 2026, 07:25:13) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no'",
+        "CC": "gcc",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "before_peak_mib": 81.625,
+        "peak_mib": 87.734375,
+        "incremental_peak_mib": 6.109375,
+        "scan_seconds": 0.059140833,
+        "scan_began_ns": 65692725545083,
+        "scan_finished_ns": 65692784685916,
+        "retired_array_payload_mib": 64.0,
+        "both_workers_finished_during_scan": true,
+        "workers": [
+          {
+            "began_ns": 65692725570916,
+            "finished_ns": 65692733620916,
+            "rounds": 1024,
+            "elements": 4194304
+          },
+          {
+            "began_ns": 65692725585333,
+            "finished_ns": 65692733684333,
+            "rounds": 1024,
+            "elements": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "trial": 4,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no'",
+        "CC": "gcc",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          2.25e-06,
+          2.209e-06,
+          1.958e-06,
+          1.916e-06,
+          1.916e-06
+        ],
+        "median_seconds": 1.958e-06
+      }
+    },
+    {
+      "trial": 4,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 256,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/experiment/qsbr-bytecode-optin-dirty:ce50df4, Dec  2 2026, 07:25:13) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no'",
+        "CC": "gcc",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          2.292e-06,
+          2.333e-06,
+          2.042e-06,
+          2e-06,
+          1.959e-06
+        ],
+        "median_seconds": 2.042e-06
+      }
+    },
+    {
+      "trial": 4,
+      "arm": "baseline",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/fix/qsbr-sequence-scan-progress-dirty:ce50df4, Dec  1 2026, 17:05:17) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no'",
+        "CC": "gcc",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          0.007049583,
+          0.007053083,
+          0.007066959,
+          0.007044208,
+          0.007048542
+        ],
+        "median_seconds": 0.007049583
+      }
+    },
+    {
+      "trial": 4,
+      "arm": "patched",
+      "returncode": 0,
+      "stderr": "",
+      "config": {
+        "mode": "performance",
+        "kind": "tuple",
+        "operation": "contains",
+        "items": 1000000,
+        "batch": 4096,
+        "rounds": 5
+      },
+      "python": "3.16.0a2+dev free-threading build (heads/experiment/qsbr-bytecode-optin-dirty:ce50df4, Dec  2 2026, 07:25:13) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "gil_enabled": false,
+      "build": {
+        "Py_GIL_DISABLED": 1,
+        "Py_DEBUG": 0,
+        "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no'",
+        "CC": "gcc",
+        "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+        "LDFLAGS": ""
+      },
+      "result": {
+        "seconds": [
+          0.007383291,
+          0.0073505,
+          0.0073385,
+          0.007338375,
+          0.007330958
+        ],
+        "median_seconds": 0.0073385
+      }
+    }
+  ],
+  "executables": {
+    "baseline": {
+      "path": "python.baseline.exe",
+      "sha256": "49891042d386fa73af3e8a004ec40c023ad8b29010472459026bb84452c33bf7"
+    },
+    "patched": {
+      "path": "python.exe",
+      "sha256": "ed575392c2d07af408d2ae9a8bd688e212f70f31f86679ff8a221cf3e4ccdac8"
+    }
+  },
+  "summary": [
+    {
+      "kind": "list",
+      "operation": "contains",
+      "baseline": {
+        "memory_peak_mib": 178.59375,
+        "memory_increment_mib": 96.890625,
+        "all_workers_completed_during_scan": true,
+        "median_seconds_256": 2.417e-06,
+        "median_seconds_1000000": 0.008694167
+      },
+      "patched": {
+        "memory_peak_mib": 87.734375,
+        "memory_increment_mib": 6.109375,
+        "all_workers_completed_during_scan": true,
+        "median_seconds_256": 2.459e-06,
+        "median_seconds_1000000": 0.009006958
+      },
+      "large_scan_slowdown_percent": 3.5977109710453092,
+      "performance_gate_passed": true,
+      "memory_gate_passed": true
+    },
+    {
+      "kind": "tuple",
+      "operation": "contains",
+      "baseline": {
+        "memory_peak_mib": 178.515625,
+        "memory_increment_mib": 96.875,
+        "all_workers_completed_during_scan": true,
+        "median_seconds_256": 1.958e-06,
+        "median_seconds_1000000": 0.007049583
+      },
+      "patched": {
+        "memory_peak_mib": 87.734375,
+        "memory_increment_mib": 6.09375,
+        "all_workers_completed_during_scan": true,
+        "median_seconds_256": 2.042e-06,
+        "median_seconds_1000000": 0.0073385
+      },
+      "large_scan_slowdown_percent": 4.098355888568173,
+      "performance_gate_passed": true,
+      "memory_gate_passed": true
+    }
+  ]
+}

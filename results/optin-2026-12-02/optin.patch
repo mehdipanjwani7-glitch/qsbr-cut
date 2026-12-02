@@ -1,0 +1,495 @@
+diff --git a/Include/internal/pycore_abstract.h b/Include/internal/pycore_abstract.h
+index 67c6fa7..8510645 100644
+--- a/Include/internal/pycore_abstract.h
++++ b/Include/internal/pycore_abstract.h
+@@ -42,6 +42,16 @@ PyAPI_FUNC(int) _PyObject_HasLen(PyObject *o);
+ extern Py_ssize_t _PySequence_IterSearch(PyObject *seq,
+                                          PyObject *obj, int operation);
+ 
++#ifdef Py_GIL_DISABLED
++// Opt-in entry for tier-one interpreter membership. The caller must keep seq
++// and obj alive and hold no unprotected pointer into QSBR-reclaimable storage,
++// including in outer native frames. Exact list/tuple scans may report
++// quiescence; other types retain normal slot dispatch. This does not grant
++// that permission to arbitrary C API callers.
++// Exported for internal tests.
++PyAPI_FUNC(int) _PySequence_ContainsWithQSBR(PyObject *seq, PyObject *obj);
++#endif
++
+ /* === Mapping protocol ================================================= */
+ 
+ extern int _PyObject_RealIsInstance(PyObject *inst, PyObject *cls);
+diff --git a/Include/internal/pycore_list.h b/Include/internal/pycore_list.h
+index df0d00f..1e7de15 100644
+--- a/Include/internal/pycore_list.h
++++ b/Include/internal/pycore_list.h
+@@ -27,6 +27,11 @@ PyAPI_FUNC(PyObject *) _PyList_GetItemRef(PyListObject *, Py_ssize_t i);
+ PyAPI_FUNC(int) _PyList_GetItemRefNoLock(PyListObject *, Py_ssize_t, _PyStackRef *);
+ #endif
+ 
++#ifdef Py_GIL_DISABLED
++// Only for callers satisfying the quiescence contract in pycore_abstract.h.
++extern int _PyList_ContainsWithQSBR(PyObject *, PyObject *);
++#endif
++
+ #define _PyList_ITEMS(op) _Py_RVALUE(_PyList_CAST(op)->ob_item)
+ 
+ PyAPI_FUNC(int)
+diff --git a/Include/internal/pycore_tuple.h b/Include/internal/pycore_tuple.h
+index e294b16..33e30c8 100644
+--- a/Include/internal/pycore_tuple.h
++++ b/Include/internal/pycore_tuple.h
+@@ -23,6 +23,11 @@ extern PyStatus _PyTuple_InitGlobalObjects(PyInterpreterState *);
+ 
+ PyAPI_FUNC(void) _PyStolenTuple_Free(PyObject *self);
+ 
++#ifdef Py_GIL_DISABLED
++// Only for callers satisfying the quiescence contract in pycore_abstract.h.
++extern int _PyTuple_ContainsWithQSBR(PyObject *, PyObject *);
++#endif
++
+ #define _PyTuple_ITEMS(op) _Py_RVALUE(_PyTuple_CAST(op)->ob_item)
+ 
+ PyAPI_FUNC(PyObject *)_PyTuple_FromStackRefStealOnSuccess(const union _PyStackRef *, Py_ssize_t);
+diff --git a/InternalDocs/qsbr.md b/InternalDocs/qsbr.md
+index 58532a6..fa6bf2c 100644
+--- a/InternalDocs/qsbr.md
++++ b/InternalDocs/qsbr.md
+@@ -138,6 +138,33 @@ ### Deferred Advance Optimization
+ above bound that extra memory.
+ 
+ 
++## Cooperative progress in interpreter membership scans
++
++In free-threaded builds, the tier-one interpreter uses
++`_PySequence_ContainsWithQSBR()` for membership operations. For exact lists
++and tuples, the scan reports quiescence every 1,024 continuing iterations.
++List scans release their temporary element reference before reporting and
++do not retain a backing-array pointer between iterations. Tuple storage is
++protected by the live immutable receiver. Each report reloads the current
++thread state after any comparison callback.
++
++This is an explicit internal opt-in, not a property of the public
++`PySequence_Contains()` API or the types' `sq_contains` slots. Subclasses and
++other types retain normal slot dispatch. Index and count methods are not
++opted in. The interpreter keeps the operand stack references live and
++publishes its frame stack pointer before the escaping call, just as for
++normal membership dispatch. Its entry already permits quiescence through
++the existing periodic checks.
++
++Tier-two execution and optimizer constant evaluation retain the public
++membership path. Opting either in requires a separate caller review.
++
++Any additional native caller must establish that it holds no unprotected
++pointer into QSBR-reclaimable storage, including in outer native frames.
++Keeping the sequence and searched object alive alone does not establish
++this condition. The opt-in reports sequence progress; it does not drain
++delayed-free queues or introduce pending-call processing.
++
+ ## Limitations
+ 
+ Determining the `rd_seq` requires scanning over all thread states. This operation
+diff --git a/Lib/test/test_contains.py b/Lib/test/test_contains.py
+index 259c954..b8aa11a 100644
+--- a/Lib/test/test_contains.py
++++ b/Lib/test/test_contains.py
+@@ -16,6 +16,23 @@ def __getitem__(self, n):
+         return [self.el][n]
+ 
+ class TestContains(unittest.TestCase):
++    def test_sequence_subclass_contains_override(self):
++        marker = object()
++        for base in (list, tuple):
++            calls = []
++
++            class Override(base):
++                def __contains__(self, value):
++                    calls.append(value)
++                    return value is marker
++
++            data = Override([1] * 2049)
++            with self.subTest(base=base):
++                self.assertTrue(marker in data)
++                self.assertFalse(1 in data)
++                self.assertTrue(1 not in data)
++                self.assertEqual(calls, [marker, 1, 1])
++
+     def test_common_tests(self):
+         a = base_set(1)
+         b = myset(1)
+diff --git a/Lib/test/test_free_threading/test_qsbr.py b/Lib/test/test_free_threading/test_qsbr.py
+index ec2a745..7953574 100644
+--- a/Lib/test/test_free_threading/test_qsbr.py
++++ b/Lib/test/test_free_threading/test_qsbr.py
+@@ -1,7 +1,41 @@
+ import threading
+ import unittest
+ 
+-from test.support import threading_helper
++from test.support import import_helper, threading_helper
++
++
++class TestContainsQuiescenceOptIn(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        cls.capi = import_helper.import_module('_testinternalcapi')
++
++    def test_reports_only_after_a_continuing_interval(self):
++        for kind in (list, tuple):
++            for size in (0, 1, 1023, 1024, 1025, 2048, 4097):
++                for match in (False, True):
++                    values = [1] * size
++                    if match:
++                        values.append(False)
++                    with self.subTest(kind=kind, size=size, match=match):
++                        progressed, result = self.capi.qsbr_contains_probe(
++                            kind(values), 'optin')
++                        self.assertEqual(result, match)
++                        self.assertEqual(progressed, size >= 1024)
++
++    def test_public_api_and_type_slot_do_not_opt_in(self):
++        for kind in (list, tuple):
++            for entry in ('public', 'slot'):
++                with self.subTest(kind=kind, entry=entry):
++                    progressed, result = self.capi.qsbr_contains_probe(
++                        kind([1] * 4096 + [False]), entry)
++                    self.assertTrue(result)
++                    self.assertFalse(progressed)
++
++    def test_argument_validation(self):
++        with self.assertRaises(TypeError):
++            self.capi.qsbr_contains_probe({}, 'optin')
++        with self.assertRaises(ValueError):
++            self.capi.qsbr_contains_probe([], 'unknown')
+ 
+ 
+ class Holder:
+diff --git a/Misc/NEWS.d/next/Core_and_Builtins/2026-12-02-07-00-00.gh-issue-162705.optin-qsbr.rst b/Misc/NEWS.d/next/Core_and_Builtins/2026-12-02-07-00-00.gh-issue-162705.optin-qsbr.rst
+new file mode 100644
+index 0000000..6cec734
+--- /dev/null
++++ b/Misc/NEWS.d/next/Core_and_Builtins/2026-12-02-07-00-00.gh-issue-162705.optin-qsbr.rst
+@@ -0,0 +1,4 @@
++Free-threaded builds periodically report QSBR progress during tier-one
++interpreter membership scans of exact lists and tuples, allowing eligible
++retired memory to be reclaimed sooner. Native C API membership retains its
++existing path.
+diff --git a/Modules/_testinternalcapi.c b/Modules/_testinternalcapi.c
+index 586b687..f90f3fd 100644
+--- a/Modules/_testinternalcapi.c
++++ b/Modules/_testinternalcapi.c
+@@ -10,6 +10,7 @@
+ #undef NDEBUG
+ 
+ #include "Python.h"
++#include "pycore_abstract.h"      // _PySequence_ContainsWithQSBR()
+ #include <string.h>
+ #include "pycore_backoff.h"       // JUMP_BACKWARD_INITIAL_VALUE
+ #include "pycore_bitutils.h"      // _Py_bswap32()
+@@ -37,6 +38,8 @@
+ #include "pycore_pyerrors.h"      // _PyErr_ChainExceptions1()
+ #include "pycore_pylifecycle.h"   // _PyInterpreterConfig_InitFromDict()
+ #include "pycore_pystate.h"       // _PyThreadState_GET()
++#include "pycore_qsbr.h"          // QSBR_INCR, QSBR_LEQ()
++#include "pycore_tstate.h"        // _PyThreadStateImpl
+ #include "pycore_runtime_structs.h" // _PY_NSMALLPOSINTS
+ #include "pycore_time.h"          // _PyTime_FromSecondsObject()
+ #include "pycore_unicodeobject.h" // _PyUnicode_TransformDecimalAndSpaceToASCII()
+@@ -3482,7 +3485,55 @@ static PyTypeObject SelfInterruptingContextManager_Type = {
+ };
+ 
+ 
++#ifdef Py_GIL_DISABLED
++static PyObject *
++qsbr_contains_probe(PyObject *Py_UNUSED(module), PyObject *args)
++{
++    PyObject *sequence;
++    const char *entry;
++    if (!PyArg_ParseTuple(args, "Os:qsbr_contains_probe", &sequence, &entry)) {
++        return NULL;
++    }
++    if (!PyList_CheckExact(sequence) && !PyTuple_CheckExact(sequence)) {
++        PyErr_SetString(PyExc_TypeError, "expected an exact list or tuple");
++        return NULL;
++    }
++    int opted_in = strcmp(entry, "optin") == 0;
++    int slot = strcmp(entry, "slot") == 0;
++    if (!opted_in && !slot && strcmp(entry, "public") != 0) {
++        PyErr_SetString(PyExc_ValueError, "unknown membership entry");
++        return NULL;
++    }
++    _PyThreadStateImpl *tstate = (_PyThreadStateImpl *)_PyThreadState_GET();
++    // Setup precedes simulated retirement. Observe progress entirely in C,
++    // before returning through an interpreter eval-breaker checkpoint.
++    uint64_t goal = _Py_atomic_add_uint64(&tstate->qsbr->shared->wr_seq,
++                                         QSBR_INCR) + QSBR_INCR;
++    int result;
++    if (opted_in) {
++        result = _PySequence_ContainsWithQSBR(sequence, Py_False);
++    }
++    else if (slot) {
++        result = Py_TYPE(sequence)->tp_as_sequence->sq_contains(sequence,
++                                                             Py_False);
++    }
++    else {
++        result = PySequence_Contains(sequence, Py_False);
++    }
++    tstate = (_PyThreadStateImpl *)_PyThreadState_GET();
++    uint64_t observed = _Py_atomic_load_uint64_acquire(&tstate->qsbr->seq);
++    if (result < 0) {
++        return NULL;
++    }
++    return Py_BuildValue("(OO)", QSBR_LEQ(goal, observed) ? Py_True : Py_False,
++                         result ? Py_True : Py_False);
++}
++#endif
++
+ static PyMethodDef module_functions[] = {
++#ifdef Py_GIL_DISABLED
++    {"qsbr_contains_probe", qsbr_contains_probe, METH_VARARGS, NULL},
++#endif
+     {"get_configs", get_configs, METH_NOARGS},
+     {"get_eval_frame_stats", get_eval_frame_stats, METH_NOARGS, NULL},
+     {"get_recursion_depth", get_recursion_depth, METH_NOARGS},
+diff --git a/Modules/_testinternalcapi/test_cases.c.h b/Modules/_testinternalcapi/test_cases.c.h
+index 8bb3f85..d84e9e2 100644
+--- a/Modules/_testinternalcapi/test_cases.c.h
++++ b/Modules/_testinternalcapi/test_cases.c.h
+@@ -5601,10 +5601,17 @@
+                 left = stack_pointer[-2];
+                 PyObject *left_o = PyStackRef_AsPyObjectBorrow(left);
+                 PyObject *right_o = PyStackRef_AsPyObjectBorrow(right);
++                #if defined(Py_GIL_DISABLED) && defined(TIER_ONE)
++                _PyFrame_SetStackPointer(frame, stack_pointer);
++                _PyFrame_StackPointerValidate(frame);
++                int res = _PySequence_ContainsWithQSBR(right_o, left_o);
++                _PyFrame_StackPointerInvalidate(frame);
++                #else
+                 _PyFrame_SetStackPointer(frame, stack_pointer);
+                 _PyFrame_StackPointerValidate(frame);
+                 int res = PySequence_Contains(right_o, left_o);
+                 _PyFrame_StackPointerInvalidate(frame);
++                #endif
+                 if (res < 0) {
+                     JUMP_TO_LABEL(error);
+                 }
+diff --git a/Objects/abstract.c b/Objects/abstract.c
+index 635e1e9..e83e552 100644
+--- a/Objects/abstract.c
++++ b/Objects/abstract.c
+@@ -2260,6 +2260,20 @@ PySequence_Contains(PyObject *seq, PyObject *ob)
+     return Py_SAFE_DOWNCAST(result, Py_ssize_t, int);
+ }
+ 
++#ifdef Py_GIL_DISABLED
++int
++_PySequence_ContainsWithQSBR(PyObject *seq, PyObject *ob)
++{
++    if (PyList_CheckExact(seq)) {
++        return _PyList_ContainsWithQSBR(seq, ob);
++    }
++    if (PyTuple_CheckExact(seq)) {
++        return _PyTuple_ContainsWithQSBR(seq, ob);
++    }
++    return PySequence_Contains(seq, ob);
++}
++#endif
++
+ /* Backwards compatibility */
+ #undef PySequence_In
+ int
+diff --git a/Objects/listobject.c b/Objects/listobject.c
+index c5fe704..68c332d 100644
+--- a/Objects/listobject.c
++++ b/Objects/listobject.c
+@@ -13,6 +13,9 @@
+ #include "pycore_object.h"        // _PyObject_GC_TRACK(), _PyDebugAllocatorStats()
+ #include "pycore_pyatomic_ft_wrappers.h"
+ #include "pycore_setobject.h"     // _PySet_NextEntry()
++#include "pycore_pystate.h"      // _PyThreadState_GetCurrent()
++#include "pycore_qsbr.h"         // _Py_qsbr_quiescent_state()
++#include "pycore_tstate.h"       // _PyThreadStateImpl
+ #include "pycore_stackref.h"      // _Py_TryIncrefCompareStackRef()
+ #include "pycore_tuple.h"         // _PyTuple_FromArraySteal()
+ #include "pycore_typeobject.h"    // _Py_TYPE_VERSION_LIST
+@@ -707,7 +710,7 @@ list_length(PyObject *a)
+ }
+ 
+ static int
+-list_contains(PyObject *aa, PyObject *el)
++list_contains_impl(PyObject *aa, PyObject *el, int report_qsbr)
+ {
+ 
+     for (Py_ssize_t i = 0; ; i++) {
+@@ -721,10 +724,32 @@ list_contains(PyObject *aa, PyObject *el)
+         if (cmp != 0) {
+             return cmp;
+         }
++#ifdef Py_GIL_DISABLED
++        if (report_qsbr && ((size_t)i & 1023u) == 1023u) {
++            _PyThreadStateImpl *tstate =
++                (_PyThreadStateImpl *)_PyThreadState_GetCurrent();
++            _Py_qsbr_quiescent_state(tstate->qsbr);
++        }
++#endif
+     }
+     return 0;
+ }
+ 
++static int
++list_contains(PyObject *aa, PyObject *el)
++{
++    return list_contains_impl(aa, el, 0);
++}
++
++#ifdef Py_GIL_DISABLED
++int
++_PyList_ContainsWithQSBR(PyObject *self, PyObject *value)
++{
++    assert(PyList_CheckExact(self));
++    return list_contains_impl(self, value, 1);
++}
++#endif
++
+ static PyObject *
+ list_item(PyObject *aa, Py_ssize_t i)
+ {
+diff --git a/Objects/tupleobject.c b/Objects/tupleobject.c
+index 4b096d2..7b1347b 100644
+--- a/Objects/tupleobject.c
++++ b/Objects/tupleobject.c
+@@ -9,6 +9,9 @@
+ #include "pycore_modsupport.h"    // _PyArg_NoKwnames()
+ #include "pycore_object.h"        // _PyObject_GC_TRACK()
+ #include "pycore_pyerrors.h"      // _PyException_AddNote()
++#include "pycore_pystate.h"      // _PyThreadState_GetCurrent()
++#include "pycore_qsbr.h"         // _Py_qsbr_quiescent_state()
++#include "pycore_tstate.h"       // _PyThreadStateImpl
+ #include "pycore_stackref.h"      // PyStackRef_AsPyObjectSteal()
+ #include "pycore_tuple.h"         // _PyTupleIterObject
+ 
+@@ -434,16 +437,38 @@ tuple_length(PyObject *self)
+ }
+ 
+ static int
+-tuple_contains(PyObject *self, PyObject *el)
++tuple_contains_impl(PyObject *self, PyObject *el, int report_qsbr)
+ {
+     PyTupleObject *a = _PyTuple_CAST(self);
+     int cmp = 0;
+     for (Py_ssize_t i = 0; cmp == 0 && i < Py_SIZE(a); ++i) {
+         cmp = PyObject_RichCompareBool(PyTuple_GET_ITEM(a, i), el, Py_EQ);
++#ifdef Py_GIL_DISABLED
++        if (cmp == 0 && report_qsbr && ((size_t)i & 1023u) == 1023u) {
++            _PyThreadStateImpl *tstate =
++                (_PyThreadStateImpl *)_PyThreadState_GetCurrent();
++            _Py_qsbr_quiescent_state(tstate->qsbr);
++        }
++#endif
+     }
+     return cmp;
+ }
+ 
++static int
++tuple_contains(PyObject *self, PyObject *el)
++{
++    return tuple_contains_impl(self, el, 0);
++}
++
++#ifdef Py_GIL_DISABLED
++int
++_PyTuple_ContainsWithQSBR(PyObject *self, PyObject *value)
++{
++    assert(PyTuple_CheckExact(self));
++    return tuple_contains_impl(self, value, 1);
++}
++#endif
++
+ static PyObject *
+ tuple_item(PyObject *op, Py_ssize_t i)
+ {
+diff --git a/Python/bytecodes.c b/Python/bytecodes.c
+index c6f1f61..9fb7d96 100644
+--- a/Python/bytecodes.c
++++ b/Python/bytecodes.c
+@@ -3311,7 +3311,13 @@ dummy_func(
+             PyObject *left_o = PyStackRef_AsPyObjectBorrow(left);
+             PyObject *right_o = PyStackRef_AsPyObjectBorrow(right);
+ 
++            // Tier-one entry permits quiescence, as at eval-breaker checks.
++            // Operand stack references remain live across the scan.
++#if defined(Py_GIL_DISABLED) && defined(TIER_ONE)
++            int res = _PySequence_ContainsWithQSBR(right_o, left_o);
++#else
+             int res = PySequence_Contains(right_o, left_o);
++#endif
+             if (res < 0) {
+                 ERROR_NO_POP();
+             }
+diff --git a/Python/executor_cases.c.h b/Python/executor_cases.c.h
+index 5df8120..02c8663 100644
+--- a/Python/executor_cases.c.h
++++ b/Python/executor_cases.c.h
+@@ -13712,6 +13712,16 @@
+             left = _stack_item_0;
+             PyObject *left_o = PyStackRef_AsPyObjectBorrow(left);
+             PyObject *right_o = PyStackRef_AsPyObjectBorrow(right);
++            #if defined(Py_GIL_DISABLED) && defined(TIER_ONE)
++            stack_pointer[0] = left;
++            stack_pointer[1] = right;
++            stack_pointer += 2;
++            ASSERT_WITHIN_STACK_BOUNDS(__FILE__, __LINE__);
++            _PyFrame_SetStackPointer(frame, stack_pointer);
++            _PyFrame_StackPointerValidate(frame);
++            int res = _PySequence_ContainsWithQSBR(right_o, left_o);
++            _PyFrame_StackPointerInvalidate(frame);
++            #else
+             stack_pointer[0] = left;
+             stack_pointer[1] = right;
+             stack_pointer += 2;
+@@ -13720,6 +13730,7 @@
+             _PyFrame_StackPointerValidate(frame);
+             int res = PySequence_Contains(right_o, left_o);
+             _PyFrame_StackPointerInvalidate(frame);
++            #endif
+             if (res < 0) {
+                 SET_CURRENT_CACHED_VALUES(0);
+                 JUMP_TO_ERROR();
+diff --git a/Python/generated_cases.c.h b/Python/generated_cases.c.h
+index 3af7863..0761ee0 100644
+--- a/Python/generated_cases.c.h
++++ b/Python/generated_cases.c.h
+@@ -5601,10 +5601,17 @@
+                 left = stack_pointer[-2];
+                 PyObject *left_o = PyStackRef_AsPyObjectBorrow(left);
+                 PyObject *right_o = PyStackRef_AsPyObjectBorrow(right);
++                #if defined(Py_GIL_DISABLED) && defined(TIER_ONE)
++                _PyFrame_SetStackPointer(frame, stack_pointer);
++                _PyFrame_StackPointerValidate(frame);
++                int res = _PySequence_ContainsWithQSBR(right_o, left_o);
++                _PyFrame_StackPointerInvalidate(frame);
++                #else
+                 _PyFrame_SetStackPointer(frame, stack_pointer);
+                 _PyFrame_StackPointerValidate(frame);
+                 int res = PySequence_Contains(right_o, left_o);
+                 _PyFrame_StackPointerInvalidate(frame);
++                #endif
+                 if (res < 0) {
+                     JUMP_TO_LABEL(error);
+                 }
+diff --git a/Python/optimizer_cases.c.h b/Python/optimizer_cases.c.h
+index c86121f..b07cf52 100644
+--- a/Python/optimizer_cases.c.h
++++ b/Python/optimizer_cases.c.h
+@@ -3240,7 +3240,11 @@
+                 /* Start of uop copied from bytecodes for constant evaluation */
+                 PyObject *left_o = PyStackRef_AsPyObjectBorrow(left);
+                 PyObject *right_o = PyStackRef_AsPyObjectBorrow(right);
++                #if defined(Py_GIL_DISABLED) && defined(TIER_ONE)
++                int res = _PySequence_ContainsWithQSBR(right_o, left_o);
++                #else
+                 int res = PySequence_Contains(right_o, left_o);
++                #endif
+                 if (res < 0) {
+                     JUMP_TO_LABEL(error);
+                 }

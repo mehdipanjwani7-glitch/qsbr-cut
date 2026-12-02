@@ -1,0 +1,94 @@
+Using random seed: 724062822
+0:00:00 load avg: 2.38 mem:   30.5 MiB Run 148 tests in parallel using 1 worker process (timeout: 3 min, worker timeout: 4 min 30 sec)
+0:00:17 load avg: 2.56 mem:   23.7 MiB [  1/148] test_regrtest passed
+0:00:39 load avg: 3.45 mem:   20.5 MiB [  2/148] test_remote_pdb passed
+test
+0:00:40 load avg: 3.50 mem:   21.3 MiB [  3/148] test_repl passed
+0:00:40 load avg: 3.50 mem:   21.4 MiB [  4/148] test_reprlib passed
+0:00:41 load avg: 3.50 mem:   21.4 MiB [  5/148] test_resource passed
+0:00:41 load avg: 3.50 mem:   21.4 MiB [  6/148] test_richcmp passed
+0:00:41 load avg: 3.50 mem:   21.4 MiB [  7/148] test_rlcompleter passed
+
+0:00:41 load avg: 3.50 mem:   21.4 MiB [  8/148] test_robotparser passed
+0:00:42 load avg: 3.50 mem:   21.4 MiB [  9/148] test_runpy passed
+0:00:42 load avg: 3.50 mem:   21.4 MiB [ 10/148] test_samply_profiler passed
+0:00:42 load avg: 3.50 mem:   21.4 MiB [ 11/148] test_sax passed
+0:00:43 load avg: 3.50 mem:   21.4 MiB [ 12/148] test_sched passed
+0:00:43 load avg: 3.50 mem:   21.4 MiB [ 13/148] test_scope passed
+0:00:43 load avg: 3.50 mem:   21.5 MiB [ 14/148] test_script_helper passed
+0:00:43 load avg: 3.50 mem:   21.5 MiB [ 15/148] test_secrets passed
+0:00:45 load avg: 3.50 mem:   21.5 MiB [ 16/148] test_select passed
+0:01:00 load avg: 3.86 mem:   19.5 MiB [ 17/148] test_selectors passed
+0:01:02 load avg: 3.87 mem:   19.5 MiB [ 18/148] test_set passed
+0:01:02 load avg: 3.87 mem:   19.5 MiB [ 19/148] test_setcomps passed
+0:01:03 load avg: 3.87 mem:   19.5 MiB [ 20/148] test_shelve passed
+0:01:03 load avg: 3.87 mem:   19.5 MiB [ 21/148] test_shlex passed
+0:01:03 load avg: 3.87 mem:   19.5 MiB [ 22/148] test_shutil passed
+0:01:16 load avg: 4.34 mem:   19.5 MiB [ 23/148] test_signal passed
+0:01:17 load avg: 4.34 mem:   19.5 MiB [ 24/148] test_site passed
+In /Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/build-optin/build/test_python_65924æ/@test_65924_tmpæ.pth: /Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/build-optin/build/test_python_65924æ/__bad does not exist; skipping sys.path append
+In /Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/build-optin/build/test_python_65924æ/@test_65924_tmpæ.pth: /Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/build-optin/build/test_python_65924æ/__bad does not exist; skipping sys.path append
+In /Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/build-optin/build/test_python_65924æ/@test_65924_tmpæ.pth: /Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/build-optin/build/test_python_65924æ/__bad does not exist; skipping sys.path append
+0:01:17 load avg: 4.34 mem:   19.5 MiB [ 25/148] test_slice passed
+0:01:18 load avg: 4.34 mem:   19.5 MiB [ 26/148] test_smtplib passed
+0:01:18 load avg: 4.34 mem:   19.5 MiB [ 27/148] test_smtpnet skipped (resource denied)
+test_smtpnet skipped -- Use of the 'network' resource not enabled
+0:01:45 load avg: 4.07 mem:   19.5 MiB [ 28/148] test_socket passed
+/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/test/test_socket.py:3524: RuntimeWarning: received malformed or improperly-truncated ancillary data
+  result = sock.recvmsg_into([buf], *args)
+/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/test/test_socket.py:3524: RuntimeWarning: received malformed or improperly-truncated ancillary data
+  result = sock.recvmsg_into([buf], *args)
+/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/test/test_socket.py:3524: RuntimeWarning: received malformed or improperly-truncated ancillary data
+  result = sock.recvmsg_into([buf], *args)
+/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/test/test_socket.py:3524: RuntimeWarning: received malformed or improperly-truncated ancillary data
+  result = sock.recvmsg_into([buf], *args)
+/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/test/test_socket.py:3524: RuntimeWarning: received malformed or improperly-truncated ancillary data
+  result = sock.recvmsg_into([buf], *args)
+/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/test/test_socket.py:3524: RuntimeWarning: received malformed or improperly-truncated ancillary data
+  result = sock.recvmsg_into([buf], *args)
+/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/test/test_socket.py:3433: RuntimeWarning: received malformed or improperly-truncated ancillary data
+  result = sock.recvmsg(bufsize, *args)
+/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/test/test_socket.py:3433: RuntimeWarning: received malformed or improperly-truncated ancillary data
+  result = sock.recvmsg(bufsize, *args)
+/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/test/test_socket.py:3433: RuntimeWarning: received malformed or improperly-truncated ancillary data
+  result = sock.recvmsg(bufsize, *args)
+/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/test/test_socket.py:3433: RuntimeWarning: received malformed or improperly-truncated ancillary data
+  result = sock.recvmsg(bufsize, *args)
+/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/test/test_socket.py:3433: RuntimeWarning: received malformed or improperly-truncated ancillary data
+  result = sock.recvmsg(bufsize, *args)
+/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/test/test_socket.py:3433: RuntimeWarning: received malformed or improperly-truncated ancillary data
+  result = sock.recvmsg(bufsize, *args)
+0:01:45 load avg: 4.07 mem:   19.6 MiB [ 29/148] test_socketserver skipped (resource denied)
+test_socketserver skipped -- Use of the 'network' resource not enabled
+0:01:45 load avg: 4.07 mem:   19.6 MiB [ 30/148] test_sort passed
+0:01:46 load avg: 4.15 mem:   19.6 MiB [ 31/148] test_source_encoding passed
+0:01:47 load avg: 4.15 mem:   19.6 MiB [ 32/148] test_sqlite3 passed
+0:02:06 load avg: 3.98 mem:   19.3 MiB [ 33/148] test_ssl passed
+0:02:06 load avg: 3.98 mem:   19.3 MiB [ 34/148] test_stable_abi_ctypes passed
+0:02:06 load avg: 3.98 mem:   19.3 MiB [ 35/148] test_startfile skipped
+test_startfile skipped -- object <module 'os' (frozen)> has no attribute 'startfile'
+0:02:06 load avg: 3.98 mem:   19.3 MiB [ 36/148] test_stat passed
+0:02:07 load avg: 3.98 mem:   19.3 MiB [ 37/148] test_statistics passed
+0:02:08 load avg: 3.98 mem:   19.3 MiB [ 38/148] test_str passed
+0:02:09 load avg: 3.98 mem:   19.3 MiB [ 39/148] test_strftime passed
+0:02:09 load avg: 3.98 mem:   19.3 MiB [ 40/148] test_string passed
+0:02:09 load avg: 3.98 mem:   19.3 MiB [ 41/148] test_string_literals passed
+0:02:09 load avg: 3.98 mem:   19.3 MiB [ 42/148] test_stringprep passed
+0:02:09 load avg: 3.98 mem:   19.3 MiB [ 43/148] test_strptime passed
+0:02:10 load avg: 3.98 mem:   19.3 MiB [ 44/148] test_strtod passed
+0:02:10 load avg: 3.98 mem:   19.3 MiB [ 45/148] test_struct passed
+0:02:10 load avg: 3.98 mem:   19.3 MiB [ 46/148] test_structseq passed
+0:02:10 load avg: 3.98 mem:   19.3 MiB [ 47/148] test_subclassinit passed
+0:02:31 load avg: 4.40 mem:   17.8 MiB [ 48/148/1] test_subprocess worker non-zero exit code (Exit code 1)
+Warning -- regrtest worker thread failed: Traceback (most recent call last):
+Warning --   File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/test/libregrtest/run_workers.py", line 424, in run
+Warning --     mp_result = self._runtest(
+Warning --         test_name,
+Warning --         module_name if single_process_per_case else None)
+Warning --   File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/test/libregrtest/run_workers.py", line 371, in _runtest
+Warning --     stdout_file = self.create_stdout(stack)
+Warning --   File "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Lib/test/libregrtest/run_workers.py", line 247, in create_stdout
+Warning --     stdout_file = tempfile.TemporaryFile('w+',
+Warning --                                          encoding=encoding,
+Warning --                                          errors='backslashreplace')
+object repr     : 

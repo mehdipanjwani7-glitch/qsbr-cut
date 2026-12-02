@@ -1,0 +1,16 @@
+Using random seed: 2776903057
+0:00:00 load avg: 5.09 mem:   38.6 MiB Run 5 tests in parallel using 2 worker processes (timeout: 3 min, worker timeout: 4 min 30 sec)
+0:00:00 load avg: 5.09 mem:   72.5 MiB [1/5] test_contains passed
+0:00:00 load avg: 5.09 mem:  102.7 MiB [2/5] test_tuple passed
+0:00:00 load avg: 5.09 mem:  104.5 MiB [3/5] test_operator passed
+0:00:00 load avg: 5.09 mem:   64.7 MiB [4/5] test_list passed
+0:00:00 load avg: 4.92 mem:   40.1 MiB [5/5] test_free_threading.test_qsbr passed
+
+== Tests result: SUCCESS ==
+
+All 5 tests OK.
+
+Total duration: 872 ms
+Total tests: run=239
+Total test files: run=5/5
+Result: SUCCESS

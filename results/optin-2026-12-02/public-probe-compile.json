@@ -1,0 +1,31 @@
+{
+  "argv": [
+    "gcc",
+    "-fno-omit-frame-pointer",
+    "-mno-omit-leaf-frame-pointer",
+    "-fno-strict-overflow",
+    "-Wsign-compare",
+    "-Wunreachable-code",
+    "-DNDEBUG",
+    "-g",
+    "-O3",
+    "-Wall",
+    "-std=c11",
+    "-fPIC",
+    "-shared",
+    "-undefined",
+    "dynamic_lookup",
+    "-I/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Include",
+    "-I/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/Include/internal",
+    "-I/Users/muhammadmehdi/Documents/Codex/2026-12-01/invention-lab.nosync/cpython-upstream-pr.nosync/build-opt",
+    "/Users/muhammadmehdi/Documents/Codex/2026-12-01/invention-lab.nosync/qsbr-cut/progress_probe.c",
+    "-o",
+    "/Users/muhammadmehdi/Documents/Codex/2026-12-02/cpython-optin.nosync/.local/public-probe/_qsbr_probe.cpython-316t-darwin.so"
+  ],
+  "config": {
+    "CC": "gcc",
+    "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+    "EXT_SUFFIX": ".cpython-316t-darwin.so",
+    "Py_GIL_DISABLED": 1
+  }
+}

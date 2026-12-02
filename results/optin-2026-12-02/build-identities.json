@@ -1,0 +1,41 @@
+{
+  "build-optin": {
+    "version": "3.16.0a2+dev free-threading build (heads/experiment/qsbr-bytecode-optin-dirty:ce50df4, Dec  2 2026, 07:25:13) [Clang 21.0.0 (clang-2100.3.34.2)]",
+    "gil_enabled": false,
+    "config": {
+      "CONFIG_ARGS": "'--disable-gil' '--without-static-libpython' '--with-ensurepip=no'",
+      "CC": "gcc",
+      "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+      "LDFLAGS": "",
+      "Py_DEBUG": 0,
+      "Py_GIL_DISABLED": 1
+    },
+    "executable_sha256": "ed575392c2d07af408d2ae9a8bd688e212f70f31f86679ff8a221cf3e4ccdac8"
+  },
+  "build-debug": {
+    "version": "3.16.0a2+dev free-threading build (heads/experiment/qsbr-bytecode-optin-dirty:ce50df4, Dec  2 2026, 07:31:12) [Clang 21.0.0 (clang-2100.3.34.2)]",
+    "gil_enabled": false,
+    "config": {
+      "CONFIG_ARGS": "'--disable-gil' '--with-pydebug' '--without-static-libpython' '--with-ensurepip=no'",
+      "CC": "gcc",
+      "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -g -Og -Wall",
+      "LDFLAGS": "",
+      "Py_DEBUG": 1,
+      "Py_GIL_DISABLED": 1
+    },
+    "executable_sha256": "46fdf386738372f3a2f1d92145d768477b694fe2ee46c003aec6425c552f2317"
+  },
+  "build-gil-check": {
+    "version": "3.16.0a2+dev (heads/experiment/qsbr-bytecode-optin-dirty:ce50df4, Dec  2 2026, 07:34:10) [Clang 21.0.0 (clang-2100.3.34.2)]",
+    "gil_enabled": true,
+    "config": {
+      "CONFIG_ARGS": "'--with-pydebug' '--without-static-libpython' '--with-ensurepip=no'",
+      "CC": "gcc",
+      "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -g -Og -Wall",
+      "LDFLAGS": "",
+      "Py_DEBUG": 1,
+      "Py_GIL_DISABLED": 0
+    },
+    "executable_sha256": "4429786d3325eda796e5c1bd2ea3f9e09683bb596dda05014692560bba2db159"
+  }
+}

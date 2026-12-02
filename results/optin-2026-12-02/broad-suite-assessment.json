@@ -1,0 +1,2288 @@
+{
+  "default_selection_files": 564,
+  "observed_files": 564,
+  "final_status_counts": {
+    "passed": 522,
+    "skipped": 41,
+    "failed": 1,
+    "worker": 0
+  },
+  "states": {
+    "test.test_asyncio.test_buffered_proto": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_asyncio.test_context": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_asyncio.test_base_events": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_asyncio.test_eager_task_factory": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_asyncio.test_free_threading": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_asyncio.test_futures": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_asyncio.test_futures2": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_asyncio.test_graph": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_asyncio.test_locks": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_asyncio.test_pep492": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_asyncio.test_proactor_events": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_asyncio.test_protocols": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_asyncio.test_queues": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_asyncio.test_runners": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_asyncio.test_selector_events": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_asyncio.test_sendfile": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_asyncio.test_server": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_asyncio.test_server_context": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_asyncio.test_events": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_asyncio.test_sock_lowlevel": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_asyncio.test_sslproto": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_asyncio.test_ssl": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_asyncio.test_staggered": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_asyncio.test_subprocess": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_asyncio.test_streams": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_asyncio.test_taskgroups": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_asyncio.test_threads": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_asyncio.test_timeouts": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_asyncio.test_tools": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_asyncio.test_transports": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_asyncio.test_unix_events": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_asyncio.test_waitfor": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_asyncio.test_windows_events": {
+      "status": "skipped",
+      "log": "full-tests.log"
+    },
+    "test.test_asyncio.test_windows_utils": {
+      "status": "skipped",
+      "log": "full-tests.log"
+    },
+    "test.test_asyncio.test_tasks": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_concurrent_futures.test_as_completed": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_concurrent_futures.test_future": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_concurrent_futures.test_init": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_concurrent_futures.test_deadlock": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_concurrent_futures.test_interpreter_pool": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_concurrent_futures.test_process_pool": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_concurrent_futures.test_thread_pool": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_concurrent_futures.test_wait": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_free_threading.test_abc": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_free_threading.test_async_generators": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_free_threading.test_bisect": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_free_threading.test_bytes_object": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_free_threading.test_bz2": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_free_threading.test_capi": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_free_threading.test_code": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_free_threading.test_collections": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_free_threading.test_context": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_free_threading.test_cprofile": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_free_threading.test_csv": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_free_threading.test_datetime": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_free_threading.test_dbm_gnu": {
+      "status": "skipped",
+      "log": "full-tests.log"
+    },
+    "test.test_free_threading.test_dict": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_free_threading.test_dict_watcher": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_free_threading.test_enumerate": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_free_threading.test_exceptions": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_concurrent_futures.test_shutdown": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_free_threading.test_frame": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_free_threading.test_func_annotations": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_free_threading.test_functools": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_free_threading.test_functions": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_free_threading.test_gc_get_stats_race": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_free_threading.test_gc": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_free_threading.test_grp": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_free_threading.test_heapq": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_free_threading.test_interpreters": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_free_threading.test_iteration": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_free_threading.test_itertools": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_free_threading.test_itertools_combinatoric": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_free_threading.test_json": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_free_threading.test_list": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_free_threading.test_lzma": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_free_threading.test_memoryview": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_free_threading.test_methodcaller": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_free_threading.test_mmap": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_free_threading.test_generators": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_free_threading.test_monitoring": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_free_threading.test_os": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_free_threading.test_pickle": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_free_threading.test_qsbr": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_free_threading.test_pwd": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_free_threading.test_re": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_free_threading.test_races": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_free_threading.test_readline": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_free_threading.test_resource": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_free_threading.test_reversed": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_free_threading.test_set": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_free_threading.test_slots": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_free_threading.test_str": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_free_threading.test_sqlite3": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_free_threading.test_string_template_race": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_free_threading.test_suggestions": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_free_threading.test_sys": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_free_threading.test_syslog": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_free_threading.test_tokenize": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_free_threading.test_type": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_free_threading.test_types": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_free_threading.test_uuid": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_free_threading.test_weakref": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_free_threading.test_zip": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_free_threading.test_zlib": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_future_stmt.test_future": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_future_stmt.test_future_flags": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_future_stmt.test_future_multiple_features": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_future_stmt.test_future_multiple_imports": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_future_stmt.test_future_single_import": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_gdb.test_backtrace": {
+      "status": "skipped",
+      "log": "full-tests.log"
+    },
+    "test.test_gdb.test_cfunction": {
+      "status": "skipped",
+      "log": "full-tests.log"
+    },
+    "test.test_gdb.test_cfunction_full": {
+      "status": "skipped",
+      "log": "full-tests.log"
+    },
+    "test.test_gdb.test_jit": {
+      "status": "skipped",
+      "log": "full-tests.log"
+    },
+    "test.test_free_threading.test_threading": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_gdb.test_misc": {
+      "status": "skipped",
+      "log": "full-tests.log"
+    },
+    "test.test_gdb.test_pretty_print": {
+      "status": "skipped",
+      "log": "full-tests.log"
+    },
+    "test.test_inspect.test_inspect": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_io.test_file": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_io.test_bufferedio": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_io.test_fileio": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_io.test_free_threading": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_io.test_file_eintr": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_io.test_largefile": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_io.test_memoryio": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_io.test_general": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_io.test_textio": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_io.test_univnewlines": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_io.test_winconsoleio": {
+      "status": "skipped",
+      "log": "full-tests.log"
+    },
+    "test.test_multiprocessing_fork.test_manager": {
+      "status": "skipped",
+      "log": "full-tests.log"
+    },
+    "test.test_multiprocessing_fork.test_misc": {
+      "status": "skipped",
+      "log": "full-tests.log"
+    },
+    "test.test_multiprocessing_fork.test_processes": {
+      "status": "skipped",
+      "log": "full-tests.log"
+    },
+    "test.test_multiprocessing_fork.test_threads": {
+      "status": "skipped",
+      "log": "full-tests.log"
+    },
+    "test.test_io.test_signals": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_multiprocessing_forkserver.test_manager": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_multiprocessing_forkserver.test_preload": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_multiprocessing_forkserver.test_misc": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_multiprocessing_forkserver.test_threads": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_multiprocessing_forkserver.test_processes": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_multiprocessing_spawn.test_manager": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_multiprocessing_spawn.test_misc": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_multiprocessing_spawn.test_threads": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_os.test_os": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_os.test_posix": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_os.test_windows": {
+      "status": "skipped",
+      "log": "full-tests.log"
+    },
+    "test.test_pydoc.test_pydoc": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test.test_multiprocessing_spawn.test_processes": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test__colorize": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test___all__": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test__interpchannels": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test__locale": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test__interpreters": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test__opcode": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_abc": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_abstract_numbers": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test__osx_support": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_android": {
+      "status": "skipped",
+      "log": "full-tests.log"
+    },
+    "test_apple": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_annotationlib": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_array": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_asdl_parser": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_ast": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_argparse": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_asyncgen": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_atexit": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_augassign": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_audit": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_base64": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_baseexception": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_bigaddrspace": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_bdb": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_bigmem": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_binascii": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_binop": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_bool": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_bisect": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_build_details": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_builtin": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_buffer": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_bz2": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_c_locale_coercion": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_c_stack_unwind": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_bytes": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_call": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_calendar": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_cext": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_charmapcodec": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_class": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_clinic": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_cmath": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_cmd": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_cmd_line": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_cmd_line_script": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_code": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_code_module": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_capi": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_codeccallbacks": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_codecencodings_cn": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_codecencodings_hk": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_codecencodings_iso2022": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_codecencodings_jp": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_codecencodings_kr": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_codecencodings_tw": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_codecmaps_cn": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_codecmaps_hk": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_codecmaps_jp": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_codecmaps_kr": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_codecmaps_tw": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_codeop": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_collections": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_codecs": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_colorsys": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_compare": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_compile": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_compiler_assemble": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_compiler_codegen": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_complex": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_configparser": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_contains": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_context": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_contextlib": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_contextlib_async": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_copy": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_copyreg": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_coroutines": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_crossinterp": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_csv": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_ctypes": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_curses": {
+      "status": "skipped",
+      "log": "full-tests.log"
+    },
+    "test_dataclasses": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_compileall": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_dbm": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_dbm_dumb": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_dbm_gnu": {
+      "status": "skipped",
+      "log": "full-tests.log"
+    },
+    "test_dbm_ndbm": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_dbm_sqlite3": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_datetime": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_decorators": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_defaultdict": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_deque": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_decimal": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_descr": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_descrtut": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_devpoll": {
+      "status": "skipped",
+      "log": "full-tests.log"
+    },
+    "test_dictcomps": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_dictviews": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_dict": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_difflib": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_dis": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_doctest": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_dtrace": {
+      "status": "skipped",
+      "log": "full-tests.log"
+    },
+    "test_dynamic": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_dynamicclassattribute": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_eintr": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_email": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_docxmlrpc": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_ensurepip": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_enum": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_enumerate": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_eof": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_epoll": {
+      "status": "skipped",
+      "log": "full-tests.log"
+    },
+    "test_errno": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_except_star": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_exception_group": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_exception_hierarchy": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_exception_variations": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_embed": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_extcall": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_external_inspection": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_exceptions": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_fcntl": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_filecmp": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_fileinput": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_fileutils": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_finalization": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_float": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_flufl": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_fnmatch": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_fork1": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_format": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_fractions": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_frame": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_frozen": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_fstring": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_ftplib": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_funcattrs": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_functools": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_gc": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_gc_stats": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_generated_cases": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_generator_stop": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_generators": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_genericalias": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_faulthandler": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_genericclass": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_genericpath": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_genexps": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_getopt": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_getpass": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_getpath": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_gettext": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_global": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_grammar": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_glob": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_graphlib": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_grp": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_hash": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_gzip": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_hashlib": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_hmac": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_heapq": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_html": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_htmlparser": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_http_cookies": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_http_cookiejar": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_httplib": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_idle": {
+      "status": "skipped",
+      "log": "full-tests.log"
+    },
+    "test_httpservers": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_import": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_importlib": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_index": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_int": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_int_literal": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_interpreters": {
+      "status": "skipped",
+      "log": "full-tests.log"
+    },
+    "test_ioctl": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_ipaddress": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_imaplib": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_iter": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_iterlen": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_itertools": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_json": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_keyword": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_keywordonlyarg": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_kqueue": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_isinstance": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_linecache": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_list": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_listcomps": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_lltrace": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_locale": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_lazy_import": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_long": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_longexp": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_lzma": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_mailbox": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_marshal": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_math": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_math_integer": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_math_property": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_memoryview": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_metaclass": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_mimetypes": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_minidom": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_mmap": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_module": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_modulefinder": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_monitoring": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_msvcrt": {
+      "status": "skipped",
+      "log": "full-tests.log"
+    },
+    "test_multibytecodec": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_multiprocessing_main_handling": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_named_expressions": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_netrc": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_ntpath": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_nturl2path": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_numeric_tower": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_logging": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_opcache": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_opcodes": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_openpty": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_operator": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_optimizer": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_optparse": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_ordered_dict": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_osx_env": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_patma": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_pathlib": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_peepholer": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_peg_generator": {
+      "status": "skipped",
+      "log": "full-tests.log"
+    },
+    "test_pep646_syntax": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_perf_profiler": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_perfmaps": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_pickle": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_picklebuffer": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_pickletools": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_pkg": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_pkgutil": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_pdb": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_platform": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_plistlib": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_popen": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_poll": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_positional_only_arg": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_posixpath": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_pow": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_pprint": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_print": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_profile": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_poplib": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_property": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_pstats": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_pty": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_pulldom": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_pwd": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_py_compile": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_pyclbr": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_pyexpat": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_profiling": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_pystats": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_pyrepl": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_quopri": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_raise": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_random": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_range": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_re": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_readline": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_queue": {
+      "status": "passed",
+      "log": "full-tests.log"
+    },
+    "test_regrtest": {
+      "status": "passed",
+      "log": "remaining-tests.log"
+    },
+    "test_remote_pdb": {
+      "status": "passed",
+      "log": "remaining-tests.log"
+    },
+    "test_repl": {
+      "status": "passed",
+      "log": "remaining-tests.log"
+    },
+    "test_reprlib": {
+      "status": "passed",
+      "log": "remaining-tests.log"
+    },
+    "test_resource": {
+      "status": "passed",
+      "log": "remaining-tests.log"
+    },
+    "test_richcmp": {
+      "status": "passed",
+      "log": "remaining-tests.log"
+    },
+    "test_rlcompleter": {
+      "status": "passed",
+      "log": "remaining-tests.log"
+    },
+    "test_robotparser": {
+      "status": "passed",
+      "log": "remaining-tests.log"
+    },
+    "test_runpy": {
+      "status": "passed",
+      "log": "remaining-tests.log"
+    },
+    "test_samply_profiler": {
+      "status": "passed",
+      "log": "remaining-tests.log"
+    },
+    "test_sax": {
+      "status": "passed",
+      "log": "remaining-tests.log"
+    },
+    "test_sched": {
+      "status": "passed",
+      "log": "remaining-tests.log"
+    },
+    "test_scope": {
+      "status": "passed",
+      "log": "remaining-tests.log"
+    },
+    "test_script_helper": {
+      "status": "passed",
+      "log": "remaining-tests.log"
+    },
+    "test_secrets": {
+      "status": "passed",
+      "log": "remaining-tests.log"
+    },
+    "test_select": {
+      "status": "passed",
+      "log": "remaining-tests.log"
+    },
+    "test_selectors": {
+      "status": "passed",
+      "log": "remaining-tests.log"
+    },
+    "test_set": {
+      "status": "passed",
+      "log": "remaining-tests.log"
+    },
+    "test_setcomps": {
+      "status": "passed",
+      "log": "remaining-tests.log"
+    },
+    "test_shelve": {
+      "status": "passed",
+      "log": "remaining-tests.log"
+    },
+    "test_shlex": {
+      "status": "passed",
+      "log": "remaining-tests.log"
+    },
+    "test_shutil": {
+      "status": "passed",
+      "log": "remaining-tests.log"
+    },
+    "test_signal": {
+      "status": "passed",
+      "log": "remaining-tests.log"
+    },
+    "test_site": {
+      "status": "passed",
+      "log": "remaining-tests.log"
+    },
+    "test_slice": {
+      "status": "passed",
+      "log": "remaining-tests.log"
+    },
+    "test_smtplib": {
+      "status": "passed",
+      "log": "remaining-tests.log"
+    },
+    "test_smtpnet": {
+      "status": "skipped",
+      "log": "remaining-tests.log"
+    },
+    "test_socket": {
+      "status": "passed",
+      "log": "remaining-tests.log"
+    },
+    "test_socketserver": {
+      "status": "skipped",
+      "log": "remaining-tests.log"
+    },
+    "test_sort": {
+      "status": "passed",
+      "log": "remaining-tests.log"
+    },
+    "test_source_encoding": {
+      "status": "passed",
+      "log": "remaining-tests.log"
+    },
+    "test_sqlite3": {
+      "status": "passed",
+      "log": "remaining-tests.log"
+    },
+    "test_ssl": {
+      "status": "passed",
+      "log": "remaining-tests.log"
+    },
+    "test_stable_abi_ctypes": {
+      "status": "passed",
+      "log": "remaining-tests.log"
+    },
+    "test_startfile": {
+      "status": "skipped",
+      "log": "remaining-tests.log"
+    },
+    "test_stat": {
+      "status": "passed",
+      "log": "remaining-tests.log"
+    },
+    "test_statistics": {
+      "status": "passed",
+      "log": "remaining-tests.log"
+    },
+    "test_str": {
+      "status": "passed",
+      "log": "remaining-tests.log"
+    },
+    "test_strftime": {
+      "status": "passed",
+      "log": "remaining-tests.log"
+    },
+    "test_string": {
+      "status": "passed",
+      "log": "remaining-tests.log"
+    },
+    "test_string_literals": {
+      "status": "passed",
+      "log": "remaining-tests.log"
+    },
+    "test_stringprep": {
+      "status": "passed",
+      "log": "remaining-tests.log"
+    },
+    "test_strptime": {
+      "status": "passed",
+      "log": "remaining-tests.log"
+    },
+    "test_strtod": {
+      "status": "passed",
+      "log": "remaining-tests.log"
+    },
+    "test_struct": {
+      "status": "passed",
+      "log": "remaining-tests.log"
+    },
+    "test_structseq": {
+      "status": "passed",
+      "log": "remaining-tests.log"
+    },
+    "test_subclassinit": {
+      "status": "passed",
+      "log": "remaining-tests.log"
+    },
+    "test_subprocess": {
+      "status": "passed",
+      "log": "subprocess-isolated.log"
+    },
+    "test_super": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_support": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_symtable": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_syntax": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_sys": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_sys_setprofile": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_sys_settrace": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_sysconfig": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_syslog": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_tabnanny": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_tarfile": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_tcl": {
+      "status": "skipped",
+      "log": "remaining-final-tests.log"
+    },
+    "test_tempfile": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_termios": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_textwrap": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_thread": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_thread_local_bytecode": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_threadedtempfile": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_threading": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_threading_local": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_threadsignals": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_time": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_timeit": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_timeout": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_tkinter": {
+      "status": "skipped",
+      "log": "remaining-final-tests.log"
+    },
+    "test_tokenize": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_tomllib": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_tools": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_trace": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_traceback": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_tracemalloc": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_tstring": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_ttk": {
+      "status": "skipped",
+      "log": "remaining-final-tests.log"
+    },
+    "test_ttk_textonly": {
+      "status": "skipped",
+      "log": "remaining-final-tests.log"
+    },
+    "test_tty": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_tuple": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_turtle": {
+      "status": "skipped",
+      "log": "remaining-final-tests.log"
+    },
+    "test_type_aliases": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_type_annotations": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_type_cache": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_type_comments": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_type_params": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_typechecks": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_types": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_typing": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_ucn": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_unary": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_unicode_file": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_unicode_file_functions": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_unicode_identifiers": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_unicodedata": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_unittest": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_unpack": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_unpack_ex": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_unparse": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_urllib": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_urllib2": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_urllib2_localnet": {
+      "status": "failed",
+      "log": "failures-candidate.log"
+    },
+    "test_urllib2net": {
+      "status": "skipped",
+      "log": "remaining-final-tests.log"
+    },
+    "test_urllib_response": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_urllibnet": {
+      "status": "skipped",
+      "log": "remaining-final-tests.log"
+    },
+    "test_urlparse": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_userdict": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_userlist": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_userstring": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_utf8_mode": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_utf8source": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_uuid": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_venv": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_wait3": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_wait4": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_warnings": {
+      "status": "passed",
+      "log": "failures-candidate.log"
+    },
+    "test_wave": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_weakref": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_weakset": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_webbrowser": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_winapi": {
+      "status": "skipped",
+      "log": "remaining-final-tests.log"
+    },
+    "test_winreg": {
+      "status": "skipped",
+      "log": "remaining-final-tests.log"
+    },
+    "test_winsound": {
+      "status": "skipped",
+      "log": "remaining-final-tests.log"
+    },
+    "test_with": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_wmi": {
+      "status": "skipped",
+      "log": "remaining-final-tests.log"
+    },
+    "test_wsgiref": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_xml": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_xml_dom_minicompat": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_xml_dom_xmlbuilder": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_xml_etree": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_xml_etree_c": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_xmlrpc": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_xpickle": {
+      "status": "skipped",
+      "log": "remaining-final-tests.log"
+    },
+    "test_xxlimited": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_xxtestfuzz": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_yield_from": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_zipapp": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_zipfile": {
+      "status": "passed",
+      "log": "zipfile-after-cache-cleanup.log"
+    },
+    "test_zipfile64": {
+      "status": "skipped",
+      "log": "remaining-final-tests.log"
+    },
+    "test_zipimport": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_zipimport_support": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_zlib": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_zoneinfo": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    },
+    "test_zstd": {
+      "status": "passed",
+      "log": "remaining-final-tests.log"
+    }
+  },
+  "clean_single_invocation_pass": false,
+  "initial_runs_exit_codes": [
+    120,
+    120,
+    2
+  ],
+  "known_resolved_after_retries": [
+    "test_regrtest",
+    "test_subprocess",
+    "test_zipfile"
+  ],
+  "original_fixture_still_failing": "test_urllib2_localnet: three proxy-auth cases; same errors on unchanged baseline. Environment-only proxy bypass diagnostic passes all four fixture cases on both binaries; original test unmodified.",
+  "warnings": "test_warnings changed filters in broad continuation; passed later isolated --fail-env-changed runs on baseline and candidate. Earlier diagnostic retained.",
+  "cleanup": {
+    "generated_object_files_removed": 1239,
+    "apparent_object_bytes_removed": 219057216,
+    "recreatable_validation_tool_caches_removed_mib": 162.6,
+    "new_worktree_bytecode_cache_directories_removed": 163,
+    "user_source_or_authentication_data_deleted": false
+  }
+}

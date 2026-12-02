@@ -1,0 +1,12 @@
+{
+  "scope": "Restricting generated entry to tier one leaves all six preprocessed translation units identical for the three tested configurations. It excludes untested tier-two opt-in, not a claim to have run tier two.",
+  "preprocessed_sha256": {
+    "build-optin/Python/ceval.c": "8c7e3dd440198bd33775a34f1a39199a00077b7c3a5bdced1494ddca2010e864",
+    "build-optin/Modules/_testinternalcapi.c": "fcefb1deb12a4d4c5762f2de73005ce958e0c27a30d61e30da2bb8fd40871e19",
+    "build-debug/Python/ceval.c": "9109c176579f61b2a20fd6568768f7b13325a16367f92340c738ade9a33f3416",
+    "build-debug/Modules/_testinternalcapi.c": "007e096fa4a286a7ae684d7be91ac72740c44a57649f917e6b62044fd92a3e9e",
+    "build-gil-check/Python/ceval.c": "c6e053b3ca52d91688e46d062400bfcd0d8e5f8fb3f8b6e6a800fc103c3be203",
+    "build-gil-check/Modules/_testinternalcapi.c": "504565d132ae4ae91973b6b6fd58e9d89a59a8cf6817f72c2cb47b1a83deb54f"
+  },
+  "identical_before_after": true
+}

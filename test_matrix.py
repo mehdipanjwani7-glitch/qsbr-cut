@@ -171,6 +171,26 @@ class MatrixQualificationTests(unittest.TestCase):
             self.assertEqual(len(saved["samples"]), 108)
             self.assertEqual(saved["qualification"]["status"], "failed")
 
+    def test_membership_only_scope_is_explicit_and_complete(self):
+        report = self.report()
+        report["samples"] = [s for s in report["samples"] if s["config"]["operation"] == "contains"]
+        with self.assertRaisesRegex(ValueError, "Incomplete"):
+            run_matrix.qualify(report)
+        report["protocol"]["operations"] = ["contains"]
+        summary = run_matrix.qualify(report)
+        self.assertEqual({r["operation"] for r in summary}, {"contains"})
+        self.assertEqual(len(summary), 2)
+        report["samples"].pop()
+        with self.assertRaisesRegex(ValueError, "Incomplete"):
+            run_matrix.qualify(report)
+
+    def test_operation_scope_cannot_silently_drop_arbitrary_paths(self):
+        for scope in ([], ["count"], ["contains", "contains"], {"contains": True}, "contains"):
+            with self.subTest(scope=scope), self.assertRaisesRegex(ValueError, "scope"):
+                report = self.report()
+                report["protocol"]["operations"] = scope
+                run_matrix.qualify(report)
+
     def test_complete_controlled_matrix_passes(self):
         summary = run_matrix.qualify(self.report())
         self.assertEqual(len(summary), 6)

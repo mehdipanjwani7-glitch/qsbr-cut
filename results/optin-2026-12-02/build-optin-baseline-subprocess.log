@@ -1,0 +1,12 @@
+Using random seed: 2743992240
+0:00:00 load avg: 3.42 mem:   38.4 MiB Run 1 test in parallel using 1 worker process (timeout: 3 min, worker timeout: 4 min 30 sec)
+0:00:21 load avg: 3.26 mem:   39.7 MiB [1/1] test_subprocess passed
+
+== Tests result: SUCCESS ==
+
+1 test OK.
+
+Total duration: 21.0 sec
+Total tests: run=373 skipped=56
+Total test files: run=1/1
+Result: SUCCESS
